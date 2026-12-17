@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 380" role="img" aria-labelledby="title desc">
+<title id="title">Assessment workflow</title><desc id="desc">Both specialists contribute before the human review checkpoint</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#368d91"/></marker></defs>
+<rect width="1000" height="380" rx="18" fill="#f1f6f7"/>
+<text x="36" y="40" font-family="Segoe UI,Arial" font-size="23" font-weight="700" fill="#163249">Assessment workflow</text>
+<text x="36" y="65" font-family="Segoe UI,Arial" font-size="14" fill="#50677a">Both specialists contribute before the human review checkpoint</text>
+<path d="M201 209 H237" fill="none" stroke="#368d91" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M402 209 H420 V131 H438" fill="none" stroke="#368d91" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M402 209 H420 V281 H438" fill="none" stroke="#368d91" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M643 131 H661 V209 H679" fill="none" stroke="#368d91" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M643 281 H661 V209 H679" fill="none" stroke="#368d91" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M809 209 H845" fill="none" stroke="#368d91" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="36" y="178" width="165" height="62" rx="12" fill="#ffffff" stroke="#b8cdd3"/>
+<text x="118.5" y="203" text-anchor="middle" font-family="Segoe UI,Arial" font-size="16" font-weight="700" fill="#163249">Claim checks</text>
+<text x="118.5" y="223" text-anchor="middle" font-family="Segoe UI,Arial" font-size="12" fill="#50677a">Rules + estimate</text>
+<rect x="237" y="178" width="165" height="62" rx="12" fill="#e2f2ef" stroke="#b8cdd3"/>
+<text x="319.5" y="203" text-anchor="middle" font-family="Segoe UI,Arial" font-size="16" font-weight="700" fill="#163249">Supervisor</text>
+<text x="319.5" y="223" text-anchor="middle" font-family="Segoe UI,Arial" font-size="12" fill="#50677a">Typed routing</text>
+<rect x="438" y="100" width="205" height="62" rx="12" fill="#e2f2ef" stroke="#b8cdd3"/>
+<text x="540.5" y="125" text-anchor="middle" font-family="Segoe UI,Arial" font-size="16" font-weight="700" fill="#163249">Policy specialist</text>
+<text x="540.5" y="145" text-anchor="middle" font-family="Segoe UI,Arial" font-size="12" fill="#50677a">Policy excerpts</text>
+<rect x="438" y="250" width="205" height="62" rx="12" fill="#e2f2ef" stroke="#b8cdd3"/>
+<text x="540.5" y="275" text-anchor="middle" font-family="Segoe UI,Arial" font-size="16" font-weight="700" fill="#163249">Evidence specialist</text>
+<text x="540.5" y="295" text-anchor="middle" font-family="Segoe UI,Arial" font-size="12" fill="#50677a">Evidence + procedures</text>
+<rect x="679" y="178" width="130" height="62" rx="12" fill="#ffffff" stroke="#b8cdd3"/>
+<text x="744.0" y="203" text-anchor="middle" font-family="Segoe UI,Arial" font-size="16" font-weight="700" fill="#163249">Coordinator</text>
+<text x="744.0" y="223" text-anchor="middle" font-family="Segoe UI,Arial" font-size="12" fill="#50677a">Next action</text>
+<rect x="845" y="178" width="120" height="62" rx="12" fill="#e8eefb" stroke="#b8cdd3"/>
+<text x="905.0" y="203" text-anchor="middle" font-family="Segoe UI,Arial" font-size="16" font-weight="700" fill="#163249">Reviewer</text>
+<text x="905.0" y="223" text-anchor="middle" font-family="Segoe UI,Arial" font-size="12" fill="#50677a">Human input</text>
+</svg>

@@ -1,0 +1,1976 @@
+# Source line guide
+
+This generated guide describes each logical Python statement in `src`.
+Line numbers link to the source. Multiline statements span the following lines
+until the next statement. Comments and blank lines remain in the source.
+For design findings and limitations, read [Review notes](REVIEW_NOTES.md).
+
+## [src/knowledgehub/__init__.py](../src/knowledgehub/__init__.py)
+
+- Empty package marker.
+
+## [src/knowledgehub/agents/__init__.py](../src/knowledgehub/agents/__init__.py)
+
+- [1](../src/knowledgehub/agents/__init__.py#L1) · Documents the surrounding code.
+
+## [src/knowledgehub/agents/specialists.py](../src/knowledgehub/agents/specialists.py)
+
+- [1](../src/knowledgehub/agents/specialists.py#L1) · Documents the surrounding code.
+- [2](../src/knowledgehub/agents/specialists.py#L2) · Imports `from knowledgehub.core.exceptions import ConfigurationError`.
+- [3](../src/knowledgehub/agents/specialists.py#L3) · Imports `from knowledgehub.domain.models import Citation, SpecialistFinding`.
+- [4](../src/knowledgehub/agents/specialists.py#L4) · Imports `from knowledgehub.retrieval.gemini_client import get_chat_model, with_gemini_retry`.
+- [5](../src/knowledgehub/agents/specialists.py#L5) · Imports `from knowledgehub.retrieval.rag import format_documents`.
+- [6](../src/knowledgehub/agents/specialists.py#L6) · Imports `from knowledgehub.retrieval.schemas import SpecialistOutput`.
+- [9](../src/knowledgehub/agents/specialists.py#L9) · Defines the callable `build_policy_specialist_chain`.
+- [10](../src/knowledgehub/agents/specialists.py#L10) · Documents the surrounding code.
+- [11](../src/knowledgehub/agents/specialists.py#L11) · Starts an exception-handling block.
+- [12](../src/knowledgehub/agents/specialists.py#L12) · Imports `from langchain_core.prompts import ChatPromptTemplate`.
+- [13](../src/knowledgehub/agents/specialists.py#L13) · Imports `from langchain_core.runnables import RunnableLambda`.
+- [15](../src/knowledgehub/agents/specialists.py#L15) · Raises `ConfigurationError('Install langchain-core to build specialist chains', error_code='SPECIALIST_DEPEN`.
+- [20](../src/knowledgehub/agents/specialists.py#L20) · Sets `prompt`.
+- [38](../src/knowledgehub/agents/specialists.py#L38) · Sets `primary`.
+- [41](../src/knowledgehub/agents/specialists.py#L41) · Sets `fallback`.
+- [50](../src/knowledgehub/agents/specialists.py#L50) · Returns `primary.with_fallbacks([fallback])`.
+- [53](../src/knowledgehub/agents/specialists.py#L53) · Defines the callable `build_evidence_specialist_chain`.
+- [54](../src/knowledgehub/agents/specialists.py#L54) · Documents the surrounding code.
+- [55](../src/knowledgehub/agents/specialists.py#L55) · Starts an exception-handling block.
+- [56](../src/knowledgehub/agents/specialists.py#L56) · Imports `from langchain_core.prompts import ChatPromptTemplate`.
+- [57](../src/knowledgehub/agents/specialists.py#L57) · Imports `from langchain_core.runnables import RunnableLambda`.
+- [59](../src/knowledgehub/agents/specialists.py#L59) · Raises `ConfigurationError('Install langchain-core to build specialist chains', error_code='SPECIALIST_DEPEN`.
+- [64](../src/knowledgehub/agents/specialists.py#L64) · Sets `prompt`.
+- [82](../src/knowledgehub/agents/specialists.py#L82) · Sets `primary`.
+- [85](../src/knowledgehub/agents/specialists.py#L85) · Sets `fallback`.
+- [94](../src/knowledgehub/agents/specialists.py#L94) · Returns `primary.with_fallbacks([fallback])`.
+- [97](../src/knowledgehub/agents/specialists.py#L97) · Defines the callable `_to_domain_finding`.
+- [98](../src/knowledgehub/agents/specialists.py#L98) · Branches on `output.specialist != expected_specialist`.
+- [99](../src/knowledgehub/agents/specialists.py#L99) · Raises `ValueError(f'Expected {expected_specialist} specialist output, received {output.specialist}')`.
+- [102](../src/knowledgehub/agents/specialists.py#L102) · Sets `citations`.
+- [103](../src/knowledgehub/agents/specialists.py#L103) · Sets `findings`.
+- [104](../src/knowledgehub/agents/specialists.py#L104) · Iterates over `output.citations`.
+- [105](../src/knowledgehub/agents/specialists.py#L105) · Sets `candidates`.
+- [110](../src/knowledgehub/agents/specialists.py#L110) · Sets `matching`.
+- [115](../src/knowledgehub/agents/specialists.py#L115) · Branches on `matching is None`.
+- [116](../src/knowledgehub/agents/specialists.py#L116) · Evaluates `findings.append(f'An unverified citation was returned for {reference.document_id}; human verification is requi`.
+- [119](../src/knowledgehub/agents/specialists.py#L119) · Runs a Continue statement.
+- [120](../src/knowledgehub/agents/specialists.py#L120) · Sets `metadata`.
+- [121](../src/knowledgehub/agents/specialists.py#L121) · Evaluates `citations.append(Citation(document_id=reference.document_id, title=metadata.get('title', 'Untitled'), source_t`.
+- [132](../src/knowledgehub/agents/specialists.py#L132) · Sets `status`.
+- [133](../src/knowledgehub/agents/specialists.py#L133) · Branches on `output.citations and len(citations) != len(output.citations)`.
+- [134](../src/knowledgehub/agents/specialists.py#L134) · Sets `status`.
+- [135](../src/knowledgehub/agents/specialists.py#L135) · Returns `SpecialistFinding(specialist=expected_specialist, status=status, summary=output.summary, findings=findings, ci`.
+- [144](../src/knowledgehub/agents/specialists.py#L144) · Defines the callable `run_policy_specialist`.
+- [145](../src/knowledgehub/agents/specialists.py#L145) · Branches on `not documents`.
+- [146](../src/knowledgehub/agents/specialists.py#L146) · Returns `SpecialistFinding(specialist='policy', status='needs_review', summary='No authorised policy excerpts were retr`.
+- [153](../src/knowledgehub/agents/specialists.py#L153) · Sets `chain`.
+- [154](../src/knowledgehub/agents/specialists.py#L154) · Sets `output`.
+- [162](../src/knowledgehub/agents/specialists.py#L162) · Returns `_to_domain_finding(output, documents, 'policy')`.
+- [165](../src/knowledgehub/agents/specialists.py#L165) · Defines the callable `run_evidence_specialist`.
+- [166](../src/knowledgehub/agents/specialists.py#L166) · Branches on `not documents`.
+- [167](../src/knowledgehub/agents/specialists.py#L167) · Returns `SpecialistFinding(specialist='evidence', status='needs_review', summary='No authorised procedure excerpts were`.
+- [174](../src/knowledgehub/agents/specialists.py#L174) · Sets `chain`.
+- [175](../src/knowledgehub/agents/specialists.py#L175) · Sets `output`.
+- [183](../src/knowledgehub/agents/specialists.py#L183) · Returns `_to_domain_finding(output, documents, 'evidence')`.
+
+## [src/knowledgehub/agents/streaming.py](../src/knowledgehub/agents/streaming.py)
+
+- [1](../src/knowledgehub/agents/streaming.py#L1) · Documents the surrounding code.
+- [2](../src/knowledgehub/agents/streaming.py#L2) · Imports `from uuid import uuid4`.
+- [4](../src/knowledgehub/agents/streaming.py#L4) · Imports `from knowledgehub.agents.workflow import build_assessment_graph`.
+- [5](../src/knowledgehub/agents/streaming.py#L5) · Imports `from knowledgehub.infrastructure.checkpointing import sqlite_checkpointer`.
+- [6](../src/knowledgehub/agents/streaming.py#L6) · Imports `from knowledgehub.config.settings import get_settings`.
+- [9](../src/knowledgehub/agents/streaming.py#L9) · Defines the callable `stream_assessment`.
+- [16](../src/knowledgehub/agents/streaming.py#L16) · Branches on `role not in {'claims_officer', 'claims_reviewer'}`.
+- [17](../src/knowledgehub/agents/streaming.py#L17) · Raises `PermissionError('A recognised internal role is required')`.
+- [18](../src/knowledgehub/agents/streaming.py#L18) · Sets `thread_id`.
+- [19](../src/knowledgehub/agents/streaming.py#L19) · Sets `config`.
+- [24](../src/knowledgehub/agents/streaming.py#L24) · Sets `initial_state`.
+- [32](../src/knowledgehub/agents/streaming.py#L32) · Defines the callable `_stream`.
+- [33](../src/knowledgehub/agents/streaming.py#L33) · Sets `paused_for_review`.
+- [34](../src/knowledgehub/agents/streaming.py#L34) · Iterates over `graph.stream(initial_state, config=config, stream_mode='updates')`.
+- [39](../src/knowledgehub/agents/streaming.py#L39) · Iterates over `update.items()`.
+- [40](../src/knowledgehub/agents/streaming.py#L40) · Branches on `node_name == '__interrupt__'`.
+- [41](../src/knowledgehub/agents/streaming.py#L41) · Sets `paused_for_review`.
+- [43](../src/knowledgehub/agents/streaming.py#L43) · Evaluates `(yield {'event': 'workflow_step', 'step': node_name, 'thread_id': thread_id})`.
+- [48](../src/knowledgehub/agents/streaming.py#L48) · Branches on `paused_for_review and on_complete is not None`.
+- [49](../src/knowledgehub/agents/streaming.py#L49) · Evaluates `on_complete({**dict(graph.get_state(config).values), 'thread_id': thread_id})`.
+- [50](../src/knowledgehub/agents/streaming.py#L50) · Branches on `paused_for_review`.
+- [52](../src/knowledgehub/agents/streaming.py#L52) · Evaluates `(yield {'event': 'human_review_required', 'thread_id': thread_id})`.
+- [53](../src/knowledgehub/agents/streaming.py#L53) · Evaluates `(yield {'event': 'awaiting_reviewer' if paused_for_review else 'workflow_completed', 'thread_id': thread_id})`.
+- [58](../src/knowledgehub/agents/streaming.py#L58) · Branches on `checkpointer is not None`.
+- [59](../src/knowledgehub/agents/streaming.py#L59) · Evaluates `(yield from _stream(build_assessment_graph(checkpointer, role=role)))`.
+- [61](../src/knowledgehub/agents/streaming.py#L61) · Opens a managed context for the enclosed statements.
+- [62](../src/knowledgehub/agents/streaming.py#L62) · Evaluates `(yield from _stream(build_assessment_graph(saver, role=role)))`.
+
+## [src/knowledgehub/agents/workflow.py](../src/knowledgehub/agents/workflow.py)
+
+- [1](../src/knowledgehub/agents/workflow.py#L1) · Documents the surrounding code.
+- [8](../src/knowledgehub/agents/workflow.py#L8) · Imports `from __future__ import annotations`.
+- [10](../src/knowledgehub/agents/workflow.py#L10) · Imports `import operator`.
+- [11](../src/knowledgehub/agents/workflow.py#L11) · Imports `from typing import Annotated, TypedDict`.
+- [12](../src/knowledgehub/agents/workflow.py#L12) · Imports `from uuid import uuid4`.
+- [14](../src/knowledgehub/agents/workflow.py#L14) · Imports `from knowledgehub.config.settings import get_settings`.
+- [15](../src/knowledgehub/agents/workflow.py#L15) · Imports `from knowledgehub.core.exceptions import PermissionDeniedError, ValidationError`.
+- [16](../src/knowledgehub/agents/workflow.py#L16) · Imports `from knowledgehub.domain.models import ReviewerDecision, SupervisorDecision`.
+- [17](../src/knowledgehub/agents/workflow.py#L17) · Imports `from knowledgehub.tools.langchain_tools import build_langchain_tools`.
+- [18](../src/knowledgehub/agents/workflow.py#L18) · Imports `from knowledgehub.agents.specialists import run_policy_specialist, run_evidence_specialist`.
+- [24](../src/knowledgehub/agents/workflow.py#L24) · Defines the class `AssessmentState`.
+- [25](../src/knowledgehub/agents/workflow.py#L25) · Sets `claim_id`.
+- [26](../src/knowledgehub/agents/workflow.py#L26) · Sets `role`.
+- [27](../src/knowledgehub/agents/workflow.py#L27) · Sets `claim`.
+- [28](../src/knowledgehub/agents/workflow.py#L28) · Sets `coverage`.
+- [29](../src/knowledgehub/agents/workflow.py#L29) · Sets `estimate`.
+- [30](../src/knowledgehub/agents/workflow.py#L30) · Sets `evidence_facts`.
+- [31](../src/knowledgehub/agents/workflow.py#L31) · Sets `policy_finding`.
+- [32](../src/knowledgehub/agents/workflow.py#L32) · Sets `evidence_finding`.
+- [33](../src/knowledgehub/agents/workflow.py#L33) · Sets `supervisor_decision`.
+- [34](../src/knowledgehub/agents/workflow.py#L34) · Sets `workflow_status`.
+- [35](../src/knowledgehub/agents/workflow.py#L35) · Sets `recommended_next_action`.
+- [36](../src/knowledgehub/agents/workflow.py#L36) · Sets `rationale`.
+- [37](../src/knowledgehub/agents/workflow.py#L37) · Sets `review_decision`.
+- [38](../src/knowledgehub/agents/workflow.py#L38) · Sets `review_reason`.
+- [39](../src/knowledgehub/agents/workflow.py#L39) · Sets `steps`.
+- [40](../src/knowledgehub/agents/workflow.py#L40) · Sets `tools_called`.
+- [41](../src/knowledgehub/agents/workflow.py#L41) · Sets `knowledge_results`.
+- [44](../src/knowledgehub/agents/workflow.py#L44) · Defines the callable `_is_transient_agent_error`.
+- [45](../src/knowledgehub/agents/workflow.py#L45) · Documents the surrounding code.
+- [46](../src/knowledgehub/agents/workflow.py#L46) · Returns `isinstance(error, (TimeoutError, ConnectionError)) or type(error).__name__ in {'GoogleTimeoutError', 'GoogleCo`.
+- [51](../src/knowledgehub/agents/workflow.py#L51) · Defines the callable `_assessment_route`.
+- [52](../src/knowledgehub/agents/workflow.py#L52) · Documents the surrounding code.
+- [53](../src/knowledgehub/agents/workflow.py#L53) · Branches on `retrieval_failed or not coverage.get('policy_active_on_date', False)`.
+- [54](../src/knowledgehub/agents/workflow.py#L54) · Returns `('ready_for_human_review', 'human_review')`.
+- [55](../src/knowledgehub/agents/workflow.py#L55) · Branches on `coverage.get('coverage_result') == 'not_covered'`.
+- [56](../src/knowledgehub/agents/workflow.py#L56) · Returns `('ready_for_human_review', 'human_review')`.
+- [57](../src/knowledgehub/agents/workflow.py#L57) · Branches on `evidence_facts.get('missing')`.
+- [58](../src/knowledgehub/agents/workflow.py#L58) · Returns `('needs_information', 'request_more_information')`.
+- [59](../src/knowledgehub/agents/workflow.py#L59) · Returns `('ready_for_human_review', 'human_review')`.
+- [62](../src/knowledgehub/agents/workflow.py#L62) · Defines the callable `_build_assessment_nodes`.
+- [63](../src/knowledgehub/agents/workflow.py#L63) · Documents the surrounding code.
+- [65](../src/knowledgehub/agents/workflow.py#L65) · Defines the callable `load_claim`.
+- [66](../src/knowledgehub/agents/workflow.py#L66) · Sets `claim`.
+- [69](../src/knowledgehub/agents/workflow.py#L69) · Returns `{'claim': claim, 'tools_called': ['get_claim_details'], 'steps': 1}`.
+- [75](../src/knowledgehub/agents/workflow.py#L75) · Defines the callable `deterministic_assessment`.
+- [76](../src/knowledgehub/agents/workflow.py#L76) · Sets `claim`.
+- [77](../src/knowledgehub/agents/workflow.py#L77) · Sets `coverage`.
+- [85](../src/knowledgehub/agents/workflow.py#L85) · Sets `estimate`.
+- [86](../src/knowledgehub/agents/workflow.py#L86) · Sets `tools_called`.
+- [87](../src/knowledgehub/agents/workflow.py#L87) · Starts an exception-handling block.
+- [88](../src/knowledgehub/agents/workflow.py#L88) · Sets `estimate`.
+- [97](../src/knowledgehub/agents/workflow.py#L97) · Evaluates `tools_called.append('calculate_repair_estimate')`.
+- [100](../src/knowledgehub/agents/workflow.py#L100) · Sets `estimate`.
+- [101](../src/knowledgehub/agents/workflow.py#L101) · Returns `{'coverage': coverage, 'estimate': estimate, 'tools_called': tools_called, 'steps': 1}`.
+- [108](../src/knowledgehub/agents/workflow.py#L108) · Defines the callable `supervisor`.
+- [109](../src/knowledgehub/agents/workflow.py#L109) · Documents the surrounding code.
+- [115](../src/knowledgehub/agents/workflow.py#L115) · Starts an exception-handling block.
+- [116](../src/knowledgehub/agents/workflow.py#L116) · Imports `from langchain_core.prompts import ChatPromptTemplate`.
+- [117](../src/knowledgehub/agents/workflow.py#L117) · Imports `from knowledgehub.retrieval.gemini_client import get_chat_model`.
+- [119](../src/knowledgehub/agents/workflow.py#L119) · Sets `prompt`.
+- [131](../src/knowledgehub/agents/workflow.py#L131) · Sets `decision`.
+- [138](../src/knowledgehub/agents/workflow.py#L138) · Sets `selected`.
+- [140](../src/knowledgehub/agents/workflow.py#L140) · Sets `selected`.
+- [141](../src/knowledgehub/agents/workflow.py#L141) · Sets `decision`.
+- [146](../src/knowledgehub/agents/workflow.py#L146) · Returns `{'supervisor_decision': decision.model_dump(mode='json'), 'steps': 1}`.
+- [151](../src/knowledgehub/agents/workflow.py#L151) · Defines the callable `policy_specialist`.
+- [152](../src/knowledgehub/agents/workflow.py#L152) · Sets `claim`.
+- [153](../src/knowledgehub/agents/workflow.py#L153) · Sets `question`.
+- [158](../src/knowledgehub/agents/workflow.py#L158) · Starts an exception-handling block.
+- [159](../src/knowledgehub/agents/workflow.py#L159) · Sets `retrieved_rows`.
+- [164](../src/knowledgehub/agents/workflow.py#L164) · Sets `retrieved_rows`.
+- [165](../src/knowledgehub/agents/workflow.py#L165) · Imports `from langchain_core.documents import Document`.
+- [166](../src/knowledgehub/agents/workflow.py#L166) · Sets `documents`.
+- [172](../src/knowledgehub/agents/workflow.py#L172) · Starts an exception-handling block.
+- [173](../src/knowledgehub/agents/workflow.py#L173) · Sets `finding`.
+- [175](../src/knowledgehub/agents/workflow.py#L175) · Imports `from knowledgehub.domain.models import SpecialistFinding`.
+- [176](../src/knowledgehub/agents/workflow.py#L176) · Sets `finding`.
+- [183](../src/knowledgehub/agents/workflow.py#L183) · Returns `{'policy_finding': finding.model_dump(mode='json'), 'tools_called': ['search_knowledge'], 'knowledge_results':`.
+- [190](../src/knowledgehub/agents/workflow.py#L190) · Defines the callable `evidence_specialist`.
+- [191](../src/knowledgehub/agents/workflow.py#L191) · Sets `claim`.
+- [192](../src/knowledgehub/agents/workflow.py#L192) · Sets `repository`.
+- [195](../src/knowledgehub/agents/workflow.py#L195) · Sets `required`.
+- [196](../src/knowledgehub/agents/workflow.py#L196) · Iterates over `repository.evidence_requirements().requirements`.
+- [197](../src/knowledgehub/agents/workflow.py#L197) · Branches on `not group.applicable_damage_types or claim['damage_type'] in group.applicable_damage_types`.
+- [198](../src/knowledgehub/agents/workflow.py#L198) · Evaluates `required.extend(group.required_evidence)`.
+- [199](../src/knowledgehub/agents/workflow.py#L199) · Sets `present`.
+- [201](../src/knowledgehub/agents/workflow.py#L201) · Branches on `'photos' in required and present.intersection({'photos', 'front_photo', 'close_up_damage_photos'})`.
+- [204](../src/knowledgehub/agents/workflow.py#L204) · Evaluates `present.add('photos')`.
+- [205](../src/knowledgehub/agents/workflow.py#L205) · Sets `missing`.
+- [206](../src/knowledgehub/agents/workflow.py#L206) · Evaluates `missing.update(set(required) - present)`.
+- [207](../src/knowledgehub/agents/workflow.py#L207) · Sets `missing`.
+- [208](../src/knowledgehub/agents/workflow.py#L208) · Sets `evidence_facts`.
+- [213](../src/knowledgehub/agents/workflow.py#L213) · Sets `question`.
+- [217](../src/knowledgehub/agents/workflow.py#L217) · Starts an exception-handling block.
+- [218](../src/knowledgehub/agents/workflow.py#L218) · Sets `retrieved_rows`.
+- [223](../src/knowledgehub/agents/workflow.py#L223) · Sets `retrieved_rows`.
+- [224](../src/knowledgehub/agents/workflow.py#L224) · Imports `from langchain_core.documents import Document`.
+- [225](../src/knowledgehub/agents/workflow.py#L225) · Sets `documents`.
+- [229](../src/knowledgehub/agents/workflow.py#L229) · Starts an exception-handling block.
+- [230](../src/knowledgehub/agents/workflow.py#L230) · Sets `finding`.
+- [232](../src/knowledgehub/agents/workflow.py#L232) · Imports `from knowledgehub.domain.models import SpecialistFinding`.
+- [233](../src/knowledgehub/agents/workflow.py#L233) · Sets `finding`.
+- [240](../src/knowledgehub/agents/workflow.py#L240) · Returns `{'evidence_facts': evidence_facts, 'evidence_finding': finding.model_dump(mode='json'), 'tools_called': ['sear`.
+- [248](../src/knowledgehub/agents/workflow.py#L248) · Defines the callable `coordinator`.
+- [249](../src/knowledgehub/agents/workflow.py#L249) · Sets `(status, action)`.
+- [252](../src/knowledgehub/agents/workflow.py#L252) · Branches on `action == 'request_more_information'`.
+- [253](../src/knowledgehub/agents/workflow.py#L253) · Sets `rationale`.
+- [255](../src/knowledgehub/agents/workflow.py#L255) · Sets `rationale`.
+- [256](../src/knowledgehub/agents/workflow.py#L256) · Returns `{'workflow_status': status, 'recommended_next_action': action, 'rationale': rationale, 'steps': 1}`.
+- [263](../src/knowledgehub/agents/workflow.py#L263) · Defines the callable `human_review`.
+- [264](../src/knowledgehub/agents/workflow.py#L264) · Imports `from langgraph.types import interrupt`.
+- [268](../src/knowledgehub/agents/workflow.py#L268) · Sets `decision`.
+- [278](../src/knowledgehub/agents/workflow.py#L278) · Sets `validated`.
+- [283](../src/knowledgehub/agents/workflow.py#L283) · Returns `{'review_decision': validated.model_dump(mode='json'), 'review_reason': validated.reason, 'steps': 1}`.
+- [289](../src/knowledgehub/agents/workflow.py#L289) · Returns `{'load_claim': load_claim, 'deterministic_assessment': deterministic_assessment, 'supervisor': supervisor, 'po`.
+- [300](../src/knowledgehub/agents/workflow.py#L300) · Defines the callable `build_assessment_graph`.
+- [301](../src/knowledgehub/agents/workflow.py#L301) · Documents the surrounding code.
+- [302](../src/knowledgehub/agents/workflow.py#L302) · Starts an exception-handling block.
+- [303](../src/knowledgehub/agents/workflow.py#L303) · Imports `from langgraph.graph import END, START, StateGraph`.
+- [305](../src/knowledgehub/agents/workflow.py#L305) · Raises `RuntimeError('Install langgraph to run the assessment workflow')`.
+- [307](../src/knowledgehub/agents/workflow.py#L307) · Branches on `role not in {'claims_officer', 'claims_reviewer'}`.
+- [308](../src/knowledgehub/agents/workflow.py#L308) · Raises `PermissionDeniedError('Recognised internal role required')`.
+- [309](../src/knowledgehub/agents/workflow.py#L309) · Sets `tools`.
+- [310](../src/knowledgehub/agents/workflow.py#L310) · Sets `nodes`.
+- [312](../src/knowledgehub/agents/workflow.py#L312) · Imports `from langgraph.types import RetryPolicy`.
+- [314](../src/knowledgehub/agents/workflow.py#L314) · Sets `builder`.
+- [315](../src/knowledgehub/agents/workflow.py#L315) · Iterates over `nodes.items()`.
+- [316](../src/knowledgehub/agents/workflow.py#L316) · Branches on `name in {'policy_specialist', 'evidence_specialist'}`.
+- [319](../src/knowledgehub/agents/workflow.py#L319) · Evaluates `builder.add_node(name, node, retry_policy=RetryPolicy(max_attempts=3, retry_on=_is_transient_agent_error))`.
+- [328](../src/knowledgehub/agents/workflow.py#L328) · Evaluates `builder.add_node(name, node)`.
+- [330](../src/knowledgehub/agents/workflow.py#L330) · Evaluates `builder.add_edge(START, 'load_claim')`.
+- [331](../src/knowledgehub/agents/workflow.py#L331) · Evaluates `builder.add_edge('load_claim', 'deterministic_assessment')`.
+- [332](../src/knowledgehub/agents/workflow.py#L332) · Evaluates `builder.add_edge('deterministic_assessment', 'supervisor')`.
+- [334](../src/knowledgehub/agents/workflow.py#L334) · Defines the callable `route_to_specialists`.
+- [335](../src/knowledgehub/agents/workflow.py#L335) · Sets `selected`.
+- [339](../src/knowledgehub/agents/workflow.py#L339) · Sets `required`.
+- [340](../src/knowledgehub/agents/workflow.py#L340) · Sets `selected_set`.
+- [341](../src/knowledgehub/agents/workflow.py#L341) · Branches on `not required.issubset(selected_set)`.
+- [342](../src/knowledgehub/agents/workflow.py#L342) · Sets `selected_set`.
+- [343](../src/knowledgehub/agents/workflow.py#L343) · Returns `[f'{name}_specialist' for name in sorted(selected_set)]`.
+- [345](../src/knowledgehub/agents/workflow.py#L345) · Evaluates `builder.add_conditional_edges('supervisor', route_to_specialists)`.
+- [346](../src/knowledgehub/agents/workflow.py#L346) · Evaluates `builder.add_edge('policy_specialist', 'coordinator')`.
+- [347](../src/knowledgehub/agents/workflow.py#L347) · Evaluates `builder.add_edge('evidence_specialist', 'coordinator')`.
+- [348](../src/knowledgehub/agents/workflow.py#L348) · Evaluates `builder.add_edge('coordinator', 'human_review')`.
+- [349](../src/knowledgehub/agents/workflow.py#L349) · Evaluates `builder.add_edge('human_review', END)`.
+- [350](../src/knowledgehub/agents/workflow.py#L350) · Returns `builder.compile(checkpointer=checkpointer)`.
+- [353](../src/knowledgehub/agents/workflow.py#L353) · Defines the callable `_unpack_graph_result`.
+- [354](../src/knowledgehub/agents/workflow.py#L354) · Documents the surrounding code.
+- [355](../src/knowledgehub/agents/workflow.py#L355) · Branches on `hasattr(result, 'value')`.
+- [356](../src/knowledgehub/agents/workflow.py#L356) · Sets `assessment_state`.
+- [357](../src/knowledgehub/agents/workflow.py#L357) · Sets `interrupts`.
+- [358](../src/knowledgehub/agents/workflow.py#L358) · Branches on `interrupts`.
+- [359](../src/knowledgehub/agents/workflow.py#L359) · Sets `assessment_state['__interrupt__']`.
+- [366](../src/knowledgehub/agents/workflow.py#L366) · Returns `assessment_state`.
+- [367](../src/knowledgehub/agents/workflow.py#L367) · Returns `dict(result)`.
+- [370](../src/knowledgehub/agents/workflow.py#L370) · Defines the callable `run_assessment`.
+- [376](../src/knowledgehub/agents/workflow.py#L376) · Documents the surrounding code.
+- [377](../src/knowledgehub/agents/workflow.py#L377) · Imports `from knowledgehub.infrastructure.checkpointing import sqlite_checkpointer`.
+- [379](../src/knowledgehub/agents/workflow.py#L379) · Branches on `role not in {'claims_officer', 'claims_reviewer'}`.
+- [380](../src/knowledgehub/agents/workflow.py#L380) · Raises `PermissionDeniedError('Recognised internal role required')`.
+- [381](../src/knowledgehub/agents/workflow.py#L381) · Sets `thread_id`.
+- [382](../src/knowledgehub/agents/workflow.py#L382) · Sets `config`.
+- [387](../src/knowledgehub/agents/workflow.py#L387) · Sets `initial_state`.
+- [395](../src/knowledgehub/agents/workflow.py#L395) · Branches on `checkpointer is not None`.
+- [396](../src/knowledgehub/agents/workflow.py#L396) · Sets `graph`.
+- [397](../src/knowledgehub/agents/workflow.py#L397) · Sets `result`.
+- [399](../src/knowledgehub/agents/workflow.py#L399) · Opens a managed context for the enclosed statements.
+- [400](../src/knowledgehub/agents/workflow.py#L400) · Sets `graph`.
+- [401](../src/knowledgehub/agents/workflow.py#L401) · Sets `result`.
+- [402](../src/knowledgehub/agents/workflow.py#L402) · Returns `{**result, 'thread_id': thread_id}`.
+- [405](../src/knowledgehub/agents/workflow.py#L405) · Defines the callable `resume_assessment`.
+- [411](../src/knowledgehub/agents/workflow.py#L411) · Documents the surrounding code.
+- [412](../src/knowledgehub/agents/workflow.py#L412) · Imports `from langgraph.types import Command`.
+- [413](../src/knowledgehub/agents/workflow.py#L413) · Imports `from knowledgehub.infrastructure.checkpointing import sqlite_checkpointer`.
+- [415](../src/knowledgehub/agents/workflow.py#L415) · Branches on `role != 'claims_reviewer'`.
+- [416](../src/knowledgehub/agents/workflow.py#L416) · Raises `PermissionDeniedError('Only a claims reviewer may resume human review')`.
+- [417](../src/knowledgehub/agents/workflow.py#L417) · Sets `decision`.
+- [422](../src/knowledgehub/agents/workflow.py#L422) · Sets `config`.
+- [427](../src/knowledgehub/agents/workflow.py#L427) · Opens a managed context for the enclosed statements.
+- [428](../src/knowledgehub/agents/workflow.py#L428) · Sets `graph`.
+- [429](../src/knowledgehub/agents/workflow.py#L429) · Returns `_unpack_graph_result(graph.invoke(Command(resume=decision.model_dump(mode='json')), config=config))`.
+
+## [src/knowledgehub/api/__init__.py](../src/knowledgehub/api/__init__.py)
+
+- [1](../src/knowledgehub/api/__init__.py#L1) · Documents the surrounding code.
+
+## [src/knowledgehub/api/main.py](../src/knowledgehub/api/main.py)
+
+- [1](../src/knowledgehub/api/main.py#L1) · Documents the surrounding code.
+- [8](../src/knowledgehub/api/main.py#L8) · Imports `import json`.
+- [9](../src/knowledgehub/api/main.py#L9) · Imports `from pathlib import Path`.
+- [10](../src/knowledgehub/api/main.py#L10) · Imports `from uuid import uuid4`.
+- [11](../src/knowledgehub/api/main.py#L11) · Imports `from fastapi import FastAPI, Header, HTTPException`.
+- [12](../src/knowledgehub/api/main.py#L12) · Imports `from fastapi.responses import FileResponse, StreamingResponse`.
+- [13](../src/knowledgehub/api/main.py#L13) · Imports `from fastapi.staticfiles import StaticFiles`.
+- [14](../src/knowledgehub/api/main.py#L14) · Imports `from knowledgehub.config.settings import get_settings`.
+- [15](../src/knowledgehub/api/main.py#L15) · Imports `from pydantic import BaseModel, Field`.
+- [16](../src/knowledgehub/api/main.py#L16) · Imports `from knowledgehub.tools.claims_tools import ClaimsTools`.
+- [17](../src/knowledgehub/api/main.py#L17) · Imports `from knowledgehub.retrieval.rag import RAGService`.
+- [18](../src/knowledgehub/api/main.py#L18) · Imports `from knowledgehub.agents.workflow import run_assessment, resume_assessment`.
+- [19](../src/knowledgehub/api/main.py#L19) · Imports `from knowledgehub.agents.streaming import stream_assessment`.
+- [20](../src/knowledgehub/api/main.py#L20) · Imports `from knowledgehub.infrastructure.sqlite_store import ReviewStore`.
+- [21](../src/knowledgehub/api/main.py#L21) · Imports `from knowledgehub.infrastructure.chat_memory import chat_history`.
+- [22](../src/knowledgehub/api/main.py#L22) · Imports `from knowledgehub.core.exceptions import KnowledgeHubError`.
+- [23](../src/knowledgehub/api/main.py#L23) · Imports `from knowledgehub.domain.models import ReviewerDecision as ReviewerDecisionModel`.
+- [25](../src/knowledgehub/api/main.py#L25) · Sets `app`.
+- [30](../src/knowledgehub/api/main.py#L30) · Sets `WORKSPACE_FILES`.
+- [31](../src/knowledgehub/api/main.py#L31) · Sets `WORKSPACE_REVISION`.
+- [32](../src/knowledgehub/api/main.py#L32) · Evaluates `app.mount('/workspace-assets', StaticFiles(directory=WORKSPACE_FILES, check_dir=False), name='workspace-assets`.
+- [36](../src/knowledgehub/api/main.py#L36) · Defines the callable `workspace_home`.
+- [37](../src/knowledgehub/api/main.py#L37) · Returns `FileResponse(WORKSPACE_FILES / 'index.html')`.
+- [41](../src/knowledgehub/api/main.py#L41) · Defines the callable `workspace_context`.
+- [45](../src/knowledgehub/api/main.py#L45) · Documents the surrounding code.
+- [46](../src/knowledgehub/api/main.py#L46) · Sets `settings`.
+- [47](../src/knowledgehub/api/main.py#L47) · Sets `local`.
+- [50](../src/knowledgehub/api/main.py#L50) · Branches on `x_authenticated_role is not None`.
+- [51](../src/knowledgehub/api/main.py#L51) · Evaluates `require_role(x_authenticated_role)`.
+- [52](../src/knowledgehub/api/main.py#L52) · Branches on `not local and (not x_authenticated_user_id)`.
+- [53](../src/knowledgehub/api/main.py#L53) · Raises `HTTPException(status_code=403, detail='Authenticated user ID required')`.
+- [54](../src/knowledgehub/api/main.py#L54) · Returns `{'local': False, 'role': x_authenticated_role, 'revision': WORKSPACE_REVISION}`.
+- [55](../src/knowledgehub/api/main.py#L55) · Branches on `not local`.
+- [56](../src/knowledgehub/api/main.py#L56) · Raises `HTTPException(status_code=403, detail='Trusted gateway identity required')`.
+- [57](../src/knowledgehub/api/main.py#L57) · Returns `{'local': True, 'role': None, 'revision': WORKSPACE_REVISION}`.
+- [60](../src/knowledgehub/api/main.py#L60) · Defines the class `ReviewerDecisionRequest`.
+- [61](../src/knowledgehub/api/main.py#L61) · Sets `decision`.
+- [62](../src/knowledgehub/api/main.py#L62) · Sets `reason`.
+- [65](../src/knowledgehub/api/main.py#L65) · Defines the class `ChatRequest`.
+- [66](../src/knowledgehub/api/main.py#L66) · Sets `session_id`.
+- [67](../src/knowledgehub/api/main.py#L67) · Sets `question`.
+- [70](../src/knowledgehub/api/main.py#L70) · Defines the class `ClearChatRequest`.
+- [71](../src/knowledgehub/api/main.py#L71) · Sets `session_id`.
+- [74](../src/knowledgehub/api/main.py#L74) · Defines the class `ResetWorkspaceRequest`.
+- [75](../src/knowledgehub/api/main.py#L75) · Sets `confirmation`.
+- [78](../src/knowledgehub/api/main.py#L78) · Defines the callable `require_officer`.
+- [79](../src/knowledgehub/api/main.py#L79) · Branches on `require_role(role) != 'claims_officer'`.
+- [80](../src/knowledgehub/api/main.py#L80) · Raises `HTTPException(status_code=403, detail='Claims officer role required')`.
+- [83](../src/knowledgehub/api/main.py#L83) · Defines the callable `checked_claim`.
+- [84](../src/knowledgehub/api/main.py#L84) · Starts an exception-handling block.
+- [85](../src/knowledgehub/api/main.py#L85) · Returns `ClaimsTools().get_claim_details(claim_id).model_dump(mode='json')`.
+- [87](../src/knowledgehub/api/main.py#L87) · Raises `HTTPException(status_code=404, detail=exc.to_dict())`.
+- [90](../src/knowledgehub/api/main.py#L90) · Defines the callable `local_workspace_enabled`.
+- [91](../src/knowledgehub/api/main.py#L91) · Sets `settings`.
+- [92](../src/knowledgehub/api/main.py#L92) · Returns `settings.environment in {'local', 'development', 'test'} and settings.claims_env in {'local', 'development', '`.
+- [97](../src/knowledgehub/api/main.py#L97) · Defines the callable `require_role`.
+- [98](../src/knowledgehub/api/main.py#L98) · Branches on `role not in {'claims_officer', 'claims_reviewer'}`.
+- [99](../src/knowledgehub/api/main.py#L99) · Raises `HTTPException(status_code=403, detail='Authenticated internal role required')`.
+- [100](../src/knowledgehub/api/main.py#L100) · Returns `role`.
+- [104](../src/knowledgehub/api/main.py#L104) · Defines the callable `health`.
+- [105](../src/knowledgehub/api/main.py#L105) · Returns `{'status': 'ok', 'service': 'Claims Assessment'}`.
+- [109](../src/knowledgehub/api/main.py#L109) · Defines the callable `available_claims`.
+- [110](../src/knowledgehub/api/main.py#L110) · Evaluates `require_officer(x_authenticated_role)`.
+- [111](../src/knowledgehub/api/main.py#L111) · Sets `states`.
+- [112](../src/knowledgehub/api/main.py#L112) · Returns `[{'claim_id': c.claim_id, 'policy_number': c.policy_number, 'damage_type': c.damage_type} for c in ClaimsTools`.
+- [119](../src/knowledgehub/api/main.py#L119) · Defines the callable `officer_drafts`.
+- [120](../src/knowledgehub/api/main.py#L120) · Evaluates `require_officer(x_authenticated_role)`.
+- [121](../src/knowledgehub/api/main.py#L121) · Returns `[{'claim_id': claim, 'request_id': state['request_id']} for claim, state in ReviewStore().claim_states().items`.
+- [129](../src/knowledgehub/api/main.py#L129) · Defines the callable `officer_draft`.
+- [130](../src/knowledgehub/api/main.py#L130) · Evaluates `require_officer(x_authenticated_role)`.
+- [131](../src/knowledgehub/api/main.py#L131) · Sets `draft`.
+- [132](../src/knowledgehub/api/main.py#L132) · Branches on `not draft`.
+- [133](../src/knowledgehub/api/main.py#L133) · Raises `HTTPException(status_code=409, detail='No editable handoff draft is available.')`.
+- [134](../src/knowledgehub/api/main.py#L134) · Returns `{'claim': checked_claim(claim_id), 'draft': draft}`.
+- [138](../src/knowledgehub/api/main.py#L138) · Defines the callable `reset_workspace`.
+- [143](../src/knowledgehub/api/main.py#L143) · Evaluates `require_role(x_authenticated_role)`.
+- [144](../src/knowledgehub/api/main.py#L144) · Branches on `not local_workspace_enabled()`.
+- [145](../src/knowledgehub/api/main.py#L145) · Raises `HTTPException(status_code=403, detail='Reset is available in local mode only.')`.
+- [146](../src/knowledgehub/api/main.py#L146) · Branches on `payload.confirmation != 'RESET'`.
+- [147](../src/knowledgehub/api/main.py#L147) · Raises `HTTPException(status_code=400, detail='Type RESET to confirm.')`.
+- [148](../src/knowledgehub/api/main.py#L148) · Starts an exception-handling block.
+- [149](../src/knowledgehub/api/main.py#L149) · Evaluates `ReviewStore().reset_workspace()`.
+- [151](../src/knowledgehub/api/main.py#L151) · Raises `HTTPException(status_code=409, detail=str(exc))`.
+- [152](../src/knowledgehub/api/main.py#L152) · Returns `{'reset': True}`.
+- [156](../src/knowledgehub/api/main.py#L156) · Defines the callable `chat`.
+- [161](../src/knowledgehub/api/main.py#L161) · Sets `role`.
+- [162](../src/knowledgehub/api/main.py#L162) · Sets `history`.
+- [163](../src/knowledgehub/api/main.py#L163) · Starts an exception-handling block.
+- [164](../src/knowledgehub/api/main.py#L164) · Sets `result`.
+- [169](../src/knowledgehub/api/main.py#L169) · Evaluates `chat_history.add_exchange(x_authenticated_user_id, role, payload.session_id, payload.question, result['answer'`.
+- [176](../src/knowledgehub/api/main.py#L176) · Returns `{'session_id': payload.session_id, **result}`.
+- [178](../src/knowledgehub/api/main.py#L178) · Raises `HTTPException(status_code=400, detail=str(exc))`.
+- [180](../src/knowledgehub/api/main.py#L180) · Raises `HTTPException(status_code=503, detail=exc.to_dict())`.
+- [182](../src/knowledgehub/api/main.py#L182) · Raises `HTTPException(status_code=503, detail='Chat response could not be generated')`.
+- [186](../src/knowledgehub/api/main.py#L186) · Defines the callable `clear_chat`.
+- [191](../src/knowledgehub/api/main.py#L191) · Sets `role`.
+- [192](../src/knowledgehub/api/main.py#L192) · Evaluates `chat_history.clear(x_authenticated_user_id, role, payload.session_id)`.
+- [193](../src/knowledgehub/api/main.py#L193) · Returns `{'session_id': payload.session_id, 'cleared': True}`.
+- [197](../src/knowledgehub/api/main.py#L197) · Defines the callable `claim_details`.
+- [198](../src/knowledgehub/api/main.py#L198) · Sets `role`.
+- [199](../src/knowledgehub/api/main.py#L199) · Sets `claim`.
+- [200](../src/knowledgehub/api/main.py#L200) · Branches on `role == 'claims_officer' and claim_id in ReviewStore().claim_states()`.
+- [201](../src/knowledgehub/api/main.py#L201) · Raises `HTTPException(status_code=409, detail='This claim already has an assessment. Use workflow tracking o`.
+- [202](../src/knowledgehub/api/main.py#L202) · Returns `claim`.
+- [206](../src/knowledgehub/api/main.py#L206) · Defines the callable `assess_claim`.
+- [211](../src/knowledgehub/api/main.py#L211) · Evaluates `require_officer(x_authenticated_role)`.
+- [212](../src/knowledgehub/api/main.py#L212) · Evaluates `checked_claim(claim_id)`.
+- [213](../src/knowledgehub/api/main.py#L213) · Sets `request_id`.
+- [214](../src/knowledgehub/api/main.py#L214) · Sets `store`.
+- [215](../src/knowledgehub/api/main.py#L215) · Starts an exception-handling block.
+- [216](../src/knowledgehub/api/main.py#L216) · Evaluates `store.reserve_assessment(claim_id, request_id)`.
+- [218](../src/knowledgehub/api/main.py#L218) · Raises `HTTPException(status_code=409, detail=str(exc))`.
+- [219](../src/knowledgehub/api/main.py#L219) · Starts an exception-handling block.
+- [220](../src/knowledgehub/api/main.py#L220) · Sets `result`.
+- [221](../src/knowledgehub/api/main.py#L221) · Evaluates `store.create_request(request_id, claim_id, result, status='assessment_generated')`.
+- [224](../src/knowledgehub/api/main.py#L224) · Returns `{'request_id': request_id, 'assessment': result, 'status': 'assessment_generated', 'human_review_required': Tr`.
+- [232](../src/knowledgehub/api/main.py#L232) · Raises `HTTPException(status_code=500, detail='Assessment workflow could not be completed')`.
+- [234](../src/knowledgehub/api/main.py#L234) · Evaluates `store.release_assessment(claim_id, request_id)`.
+- [238](../src/knowledgehub/api/main.py#L238) · Defines the callable `send_assessment_for_review`.
+- [243](../src/knowledgehub/api/main.py#L243) · Sets `role`.
+- [244](../src/knowledgehub/api/main.py#L244) · Branches on `role != 'claims_officer'`.
+- [245](../src/knowledgehub/api/main.py#L245) · Raises `HTTPException(status_code=403, detail='Claims officer role required')`.
+- [246](../src/knowledgehub/api/main.py#L246) · Starts an exception-handling block.
+- [247](../src/knowledgehub/api/main.py#L247) · Sets `status`.
+- [249](../src/knowledgehub/api/main.py#L249) · Raises `HTTPException(status_code=409, detail=str(exc))`.
+- [250](../src/knowledgehub/api/main.py#L250) · Returns `{'request_id': request_id, 'claim_id': claim_id, 'status': status}`.
+- [254](../src/knowledgehub/api/main.py#L254) · Defines the callable `stream_claim_assessment`.
+- [255](../src/knowledgehub/api/main.py#L255) · Evaluates `require_officer(x_authenticated_role)`.
+- [256](../src/knowledgehub/api/main.py#L256) · Evaluates `checked_claim(claim_id)`.
+- [257](../src/knowledgehub/api/main.py#L257) · Sets `store`.
+- [258](../src/knowledgehub/api/main.py#L258) · Sets `request_id`.
+- [259](../src/knowledgehub/api/main.py#L259) · Starts an exception-handling block.
+- [260](../src/knowledgehub/api/main.py#L260) · Evaluates `store.reserve_assessment(claim_id, request_id)`.
+- [262](../src/knowledgehub/api/main.py#L262) · Raises `HTTPException(status_code=409, detail=str(exc))`.
+- [264](../src/knowledgehub/api/main.py#L264) · Defines the callable `event_stream`.
+- [265](../src/knowledgehub/api/main.py#L265) · Starts an exception-handling block.
+- [266](../src/knowledgehub/api/main.py#L266) · Defines the callable `save`.
+- [267](../src/knowledgehub/api/main.py#L267) · Evaluates `store.create_request(request_id, claim_id, result, status='assessment_generated')`.
+- [268](../src/knowledgehub/api/main.py#L268) · Iterates over `stream_assessment(claim_id, role='claims_officer', thread_id=request_id, on_complete=save)`.
+- [270](../src/knowledgehub/api/main.py#L270) · Evaluates `(yield f'data: {json.dumps(event)}\n\n')`.
+- [272](../src/knowledgehub/api/main.py#L272) · Evaluates `(yield f"data: {json.dumps({'event': 'failed', 'message': 'Assessment workflow failed'})}\n\n")`.
+- [274](../src/knowledgehub/api/main.py#L274) · Evaluates `store.release_assessment(claim_id, request_id)`.
+- [276](../src/knowledgehub/api/main.py#L276) · Returns `StreamingResponse(event_stream(), media_type='text/event-stream')`.
+- [280](../src/knowledgehub/api/main.py#L280) · Defines the callable `pending_review_requests`.
+- [281](../src/knowledgehub/api/main.py#L281) · Sets `role`.
+- [282](../src/knowledgehub/api/main.py#L282) · Branches on `role != 'claims_reviewer'`.
+- [283](../src/knowledgehub/api/main.py#L283) · Raises `HTTPException(status_code=403, detail='Claims reviewer role required')`.
+- [284](../src/knowledgehub/api/main.py#L284) · Returns `ReviewStore().list_pending_requests()`.
+- [288](../src/knowledgehub/api/main.py#L288) · Defines the callable `workflow_tracking`.
+- [289](../src/knowledgehub/api/main.py#L289) · Documents the surrounding code.
+- [290](../src/knowledgehub/api/main.py#L290) · Evaluates `require_role(x_authenticated_role)`.
+- [291](../src/knowledgehub/api/main.py#L291) · Returns `ReviewStore().list_workflow_tracking()`.
+- [295](../src/knowledgehub/api/main.py#L295) · Defines the callable `record_review_decision`.
+- [300](../src/knowledgehub/api/main.py#L300) · Sets `role`.
+- [301](../src/knowledgehub/api/main.py#L301) · Branches on `role != 'claims_reviewer'`.
+- [302](../src/knowledgehub/api/main.py#L302) · Raises `HTTPException(status_code=403, detail='Claims reviewer role required')`.
+- [303](../src/knowledgehub/api/main.py#L303) · Sets `store`.
+- [304](../src/knowledgehub/api/main.py#L304) · Sets `started`.
+- [305](../src/knowledgehub/api/main.py#L305) · Starts an exception-handling block.
+- [306](../src/knowledgehub/api/main.py#L306) · Sets `decision`.
+- [310](../src/knowledgehub/api/main.py#L310) · Evaluates `store.begin_decision(request_id)`.
+- [311](../src/knowledgehub/api/main.py#L311) · Sets `started`.
+- [313](../src/knowledgehub/api/main.py#L313) · Sets `resumed_state`.
+- [318](../src/knowledgehub/api/main.py#L318) · Evaluates `store.record_decision(request_id, role, payload.decision, payload.reason)`.
+- [321](../src/knowledgehub/api/main.py#L321) · Returns `{'request_id': request_id, 'decision_recorded': True, 'workflow_state': resumed_state}`.
+- [327](../src/knowledgehub/api/main.py#L327) · Branches on `started`.
+- [328](../src/knowledgehub/api/main.py#L328) · Evaluates `store.cancel_decision(request_id)`.
+- [329](../src/knowledgehub/api/main.py#L329) · Raises `HTTPException(status_code=409 if not started else 400, detail=str(exc))`.
+- [331](../src/knowledgehub/api/main.py#L331) · Branches on `started`.
+- [332](../src/knowledgehub/api/main.py#L332) · Evaluates `store.cancel_decision(request_id)`.
+- [333](../src/knowledgehub/api/main.py#L333) · Raises `HTTPException(status_code=500, detail='Review could not be completed.')`.
+
+## [src/knowledgehub/api/schemas.py](../src/knowledgehub/api/schemas.py)
+
+- [1](../src/knowledgehub/api/schemas.py#L1) · Documents the surrounding code.
+- [2](../src/knowledgehub/api/schemas.py#L2) · Imports `from pydantic import BaseModel, Field`.
+- [5](../src/knowledgehub/api/schemas.py#L5) · Defines the class `AssessmentRequest`.
+- [6](../src/knowledgehub/api/schemas.py#L6) · Sets `claim_id`.
+
+## [src/knowledgehub/cli.py](../src/knowledgehub/cli.py)
+
+- [1](../src/knowledgehub/cli.py#L1) · Documents the surrounding code.
+- [2](../src/knowledgehub/cli.py#L2) · Imports `import argparse`.
+- [3](../src/knowledgehub/cli.py#L3) · Imports `import json`.
+- [5](../src/knowledgehub/cli.py#L5) · Imports `from knowledgehub.services.data_repository import DataRepository`.
+- [6](../src/knowledgehub/cli.py#L6) · Imports `from knowledgehub.ingestion.pipeline import run_ingestion`.
+- [7](../src/knowledgehub/cli.py#L7) · Imports `from knowledgehub.evaluation.tool_runner import run_tool_evaluation`.
+- [8](../src/knowledgehub/cli.py#L8) · Imports `from knowledgehub.evaluation.retrieval_runner import run_retrieval_evaluation`.
+- [9](../src/knowledgehub/cli.py#L9) · Imports `from knowledgehub.evaluation.generation_runner import run_generation_evaluation`.
+- [10](../src/knowledgehub/cli.py#L10) · Imports `from knowledgehub.evaluation.agent_runner import run_agent_evaluation`.
+- [11](../src/knowledgehub/cli.py#L11) · Imports `from knowledgehub.evaluation.ragas_runner import run_ragas_golden_set_evaluation`.
+- [14](../src/knowledgehub/cli.py#L14) · Defines the callable `main`.
+- [15](../src/knowledgehub/cli.py#L15) · Sets `parser`.
+- [16](../src/knowledgehub/cli.py#L16) · Sets `sub`.
+- [17](../src/knowledgehub/cli.py#L17) · Evaluates `sub.add_parser('validate-data', help='Validate all datasets and cross-file references')`.
+- [18](../src/knowledgehub/cli.py#L18) · Sets `ingest`.
+- [19](../src/knowledgehub/cli.py#L19) · Evaluates `ingest.add_argument('--reset', action='store_true', help='Delete and rebuild the Chroma collection')`.
+- [21](../src/knowledgehub/cli.py#L21) · Evaluates `sub.add_parser('evaluate-tools', help='Run deterministic business-tool test cases')`.
+- [22](../src/knowledgehub/cli.py#L22) · Sets `retrieval`.
+- [23](../src/knowledgehub/cli.py#L23) · Evaluates `retrieval.add_argument('--include-llm', action='store_true', help='Include query expansion')`.
+- [25](../src/knowledgehub/cli.py#L25) · Evaluates `sub.add_parser('evaluate-generation', help='Run Gemini-backed generation/citation evaluation')`.
+- [26](../src/knowledgehub/cli.py#L26) · Evaluates `sub.add_parser('evaluate-ragas', help='Run optional RAGAS model-judged evaluation')`.
+- [27](../src/knowledgehub/cli.py#L27) · Evaluates `sub.add_parser('evaluate-agents', help='Run model-backed LangGraph agent scenarios')`.
+- [28](../src/knowledgehub/cli.py#L28) · Sets `args`.
+- [30](../src/knowledgehub/cli.py#L30) · Branches on `args.command == 'validate-data'`.
+- [31](../src/knowledgehub/cli.py#L31) · Sets `result`.
+- [32](../src/knowledgehub/cli.py#L32) · Branches on `args.command == 'ingest'`.
+- [33](../src/knowledgehub/cli.py#L33) · Sets `result`.
+- [34](../src/knowledgehub/cli.py#L34) · Branches on `args.command == 'evaluate-tools'`.
+- [35](../src/knowledgehub/cli.py#L35) · Sets `result`.
+- [36](../src/knowledgehub/cli.py#L36) · Branches on `args.command == 'evaluate-retrieval'`.
+- [37](../src/knowledgehub/cli.py#L37) · Sets `result`.
+- [40](../src/knowledgehub/cli.py#L40) · Branches on `args.command == 'evaluate-generation'`.
+- [41](../src/knowledgehub/cli.py#L41) · Sets `result`.
+- [42](../src/knowledgehub/cli.py#L42) · Branches on `args.command == 'evaluate-ragas'`.
+- [43](../src/knowledgehub/cli.py#L43) · Sets `result`.
+- [44](../src/knowledgehub/cli.py#L44) · Branches on `args.command == 'evaluate-agents'`.
+- [45](../src/knowledgehub/cli.py#L45) · Sets `result`.
+- [47](../src/knowledgehub/cli.py#L47) · Raises `ValueError(f'Unsupported command: {args.command}')`.
+- [49](../src/knowledgehub/cli.py#L49) · Evaluates `print(json.dumps(result, indent=2, default=str))`.
+- [52](../src/knowledgehub/cli.py#L52) · Branches on `__name__ == '__main__'`.
+- [53](../src/knowledgehub/cli.py#L53) · Evaluates `main()`.
+
+## [src/knowledgehub/config/__init__.py](../src/knowledgehub/config/__init__.py)
+
+- Empty package marker.
+
+## [src/knowledgehub/config/logging_config.py](../src/knowledgehub/config/logging_config.py)
+
+- [1](../src/knowledgehub/config/logging_config.py#L1) · Documents the surrounding code.
+- [2](../src/knowledgehub/config/logging_config.py#L2) · Imports `import logging`.
+- [3](../src/knowledgehub/config/logging_config.py#L3) · Imports `import logging.config`.
+- [6](../src/knowledgehub/config/logging_config.py#L6) · Defines the class `SensitiveDataFilter`.
+- [7](../src/knowledgehub/config/logging_config.py#L7) · Sets `SENSITIVE_MARKERS`.
+- [9](../src/knowledgehub/config/logging_config.py#L9) · Defines the callable `filter`.
+- [10](../src/knowledgehub/config/logging_config.py#L10) · Sets `message`.
+- [11](../src/knowledgehub/config/logging_config.py#L11) · Branches on `any((marker in message.lower() for marker in self.SENSITIVE_MARKERS))`.
+- [12](../src/knowledgehub/config/logging_config.py#L12) · Sets `record.msg`.
+- [13](../src/knowledgehub/config/logging_config.py#L13) · Sets `record.args`.
+- [14](../src/knowledgehub/config/logging_config.py#L14) · Returns `True`.
+- [17](../src/knowledgehub/config/logging_config.py#L17) · Defines the callable `configure_logging`.
+- [18](../src/knowledgehub/config/logging_config.py#L18) · Evaluates `logging.basicConfig(level=getattr(logging, level.upper(), logging.INFO), format='%(asctime)s | %(levelname)s |`.
+- [23](../src/knowledgehub/config/logging_config.py#L23) · Sets `sensitive_filter`.
+- [24](../src/knowledgehub/config/logging_config.py#L24) · Sets `root_logger`.
+- [25](../src/knowledgehub/config/logging_config.py#L25) · Evaluates `root_logger.addFilter(sensitive_filter)`.
+- [28](../src/knowledgehub/config/logging_config.py#L28) · Iterates over `root_logger.handlers`.
+- [29](../src/knowledgehub/config/logging_config.py#L29) · Evaluates `handler.addFilter(sensitive_filter)`.
+- [32](../src/knowledgehub/config/logging_config.py#L32) · Defines the callable `get_logger`.
+- [33](../src/knowledgehub/config/logging_config.py#L33) · Returns `logging.getLogger(name)`.
+
+## [src/knowledgehub/config/settings.py](../src/knowledgehub/config/settings.py)
+
+- [1](../src/knowledgehub/config/settings.py#L1) · Documents the surrounding code.
+- [6](../src/knowledgehub/config/settings.py#L6) · Imports `from functools import lru_cache`.
+- [7](../src/knowledgehub/config/settings.py#L7) · Imports `from pathlib import Path`.
+- [8](../src/knowledgehub/config/settings.py#L8) · Imports `from typing import Literal`.
+- [9](../src/knowledgehub/config/settings.py#L9) · Imports `from pydantic import Field, SecretStr`.
+- [10](../src/knowledgehub/config/settings.py#L10) · Imports `from pydantic_settings import BaseSettings, SettingsConfigDict`.
+- [12](../src/knowledgehub/config/settings.py#L12) · Sets `PROJECT_ROOT`.
+- [15](../src/knowledgehub/config/settings.py#L15) · Defines the class `Settings`.
+- [16](../src/knowledgehub/config/settings.py#L16) · Sets `model_config`.
+- [20](../src/knowledgehub/config/settings.py#L20) · Sets `app_name`.
+- [21](../src/knowledgehub/config/settings.py#L21) · Sets `environment`.
+- [22](../src/knowledgehub/config/settings.py#L22) · Sets `claims_env`.
+- [23](../src/knowledgehub/config/settings.py#L23) · Sets `debug`.
+- [24](../src/knowledgehub/config/settings.py#L24) · Sets `log_level`.
+- [25](../src/knowledgehub/config/settings.py#L25) · Sets `gemini_api_key`.
+- [26](../src/knowledgehub/config/settings.py#L26) · Sets `gemini_model`.
+- [27](../src/knowledgehub/config/settings.py#L27) · Sets `gemini_embedding_model`.
+- [28](../src/knowledgehub/config/settings.py#L28) · Sets `data_directory`.
+- [29](../src/knowledgehub/config/settings.py#L29) · Sets `knowledge_base_directory`.
+- [30](../src/knowledgehub/config/settings.py#L30) · Sets `reference_data_directory`.
+- [31](../src/knowledgehub/config/settings.py#L31) · Sets `evaluation_directory`.
+- [32](../src/knowledgehub/config/settings.py#L32) · Sets `metadata_directory`.
+- [33](../src/knowledgehub/config/settings.py#L33) · Sets `chroma_persist_directory`.
+- [34](../src/knowledgehub/config/settings.py#L34) · Sets `chroma_collection_name`.
+- [35](../src/knowledgehub/config/settings.py#L35) · Sets `sqlite_database_path`.
+- [36](../src/knowledgehub/config/settings.py#L36) · Sets `request_timeout_seconds`.
+- [37](../src/knowledgehub/config/settings.py#L37) · Sets `max_retries`.
+- [38](../src/knowledgehub/config/settings.py#L38) · Sets `max_graph_steps`.
+- [39](../src/knowledgehub/config/settings.py#L39) · Sets `default_retrieval_top_k`.
+- [40](../src/knowledgehub/config/settings.py#L40) · Sets `chunk_size`.
+- [41](../src/knowledgehub/config/settings.py#L41) · Sets `chunk_overlap`.
+- [42](../src/knowledgehub/config/settings.py#L42) · Sets `retrieval_score_threshold`.
+- [43](../src/knowledgehub/config/settings.py#L43) · Sets `retrieval_fusion_weights`.
+- [44](../src/knowledgehub/config/settings.py#L44) · Sets `enable_query_expansion`.
+- [48](../src/knowledgehub/config/settings.py#L48) · Defines the callable `get_settings`.
+- [49](../src/knowledgehub/config/settings.py#L49) · Returns `Settings()`.
+
+## [src/knowledgehub/core/__init__.py](../src/knowledgehub/core/__init__.py)
+
+- Empty package marker.
+
+## [src/knowledgehub/core/constants.py](../src/knowledgehub/core/constants.py)
+
+- [1](../src/knowledgehub/core/constants.py#L1) · Documents the surrounding code.
+- [2](../src/knowledgehub/core/constants.py#L2) · Sets `CORRELATION_ID_HEADER`.
+- [3](../src/knowledgehub/core/constants.py#L3) · Sets `ASSESSMENT_STATUS_NEEDS_REVIEW`.
+- [4](../src/knowledgehub/core/constants.py#L4) · Sets `ASSESSMENT_STATUS_NEEDS_INFORMATION`.
+- [5](../src/knowledgehub/core/constants.py#L5) · Sets `ASSESSMENT_STATUS_READY_FOR_HUMAN_REVIEW`.
+- [6](../src/knowledgehub/core/constants.py#L6) · Sets `REVIEW_DECISION_APPROVE`.
+- [7](../src/knowledgehub/core/constants.py#L7) · Sets `REVIEW_DECISION_OVERRIDE`.
+- [8](../src/knowledgehub/core/constants.py#L8) · Sets `REVIEW_DECISION_REQUEST_MORE_INFORMATION`.
+
+## [src/knowledgehub/core/exceptions.py](../src/knowledgehub/core/exceptions.py)
+
+- [1](../src/knowledgehub/core/exceptions.py#L1) · Documents the surrounding code.
+- [2](../src/knowledgehub/core/exceptions.py#L2) · Defines the class `KnowledgeHubError`.
+- [3](../src/knowledgehub/core/exceptions.py#L3) · Defines the callable `__init__`.
+- [4](../src/knowledgehub/core/exceptions.py#L4) · Evaluates `super().__init__(message)`.
+- [5](../src/knowledgehub/core/exceptions.py#L5) · Sets `self.message`.
+- [6](../src/knowledgehub/core/exceptions.py#L6) · Sets `self.error_code`.
+- [7](../src/knowledgehub/core/exceptions.py#L7) · Sets `self.details`.
+- [9](../src/knowledgehub/core/exceptions.py#L9) · Defines the callable `to_dict`.
+- [10](../src/knowledgehub/core/exceptions.py#L10) · Returns `{'error_code': self.error_code, 'message': self.message, 'details': self.details}`.
+- [13](../src/knowledgehub/core/exceptions.py#L13) · Defines the class `ConfigurationError`.
+- [13](../src/knowledgehub/core/exceptions.py#L13) · Runs a Pass statement.
+- [14](../src/knowledgehub/core/exceptions.py#L14) · Defines the class `ValidationError`.
+- [14](../src/knowledgehub/core/exceptions.py#L14) · Runs a Pass statement.
+- [15](../src/knowledgehub/core/exceptions.py#L15) · Defines the class `PermissionDeniedError`.
+- [15](../src/knowledgehub/core/exceptions.py#L15) · Runs a Pass statement.
+- [16](../src/knowledgehub/core/exceptions.py#L16) · Defines the class `ExternalServiceError`.
+- [16](../src/knowledgehub/core/exceptions.py#L16) · Runs a Pass statement.
+- [17](../src/knowledgehub/core/exceptions.py#L17) · Defines the class `WorkflowError`.
+- [17](../src/knowledgehub/core/exceptions.py#L17) · Runs a Pass statement.
+- [20](../src/knowledgehub/core/exceptions.py#L20) · Defines the class `ResourceNotFoundError`.
+- [21](../src/knowledgehub/core/exceptions.py#L21) · Defines the callable `__init__`.
+- [22](../src/knowledgehub/core/exceptions.py#L22) · Evaluates `super().__init__(f'{resource_type} not found', error_code=f'{resource_type.upper()}_NOT_FOUND', details={'reso`.
+
+## [src/knowledgehub/domain/__init__.py](../src/knowledgehub/domain/__init__.py)
+
+- Empty package marker.
+
+## [src/knowledgehub/domain/data_contracts.py](../src/knowledgehub/domain/data_contracts.py)
+
+- [1](../src/knowledgehub/domain/data_contracts.py#L1) · Documents the surrounding code.
+- [6](../src/knowledgehub/domain/data_contracts.py#L6) · Imports `from typing import Literal`.
+- [7](../src/knowledgehub/domain/data_contracts.py#L7) · Imports `from pydantic import Field, model_validator`.
+- [8](../src/knowledgehub/domain/data_contracts.py#L8) · Imports `from knowledgehub.domain.models import DomainModel, ClaimRecord, PolicySchedule`.
+- [11](../src/knowledgehub/domain/data_contracts.py#L11) · Defines the class `ClaimsDataset`.
+- [12](../src/knowledgehub/domain/data_contracts.py#L12) · Sets `claims`.
+- [15](../src/knowledgehub/domain/data_contracts.py#L15) · Defines the callable `unique_claim_ids`.
+- [16](../src/knowledgehub/domain/data_contracts.py#L16) · Sets `ids`.
+- [17](../src/knowledgehub/domain/data_contracts.py#L17) · Branches on `len(ids) != len(set(ids))`.
+- [18](../src/knowledgehub/domain/data_contracts.py#L18) · Raises `ValueError('Duplicate claim IDs found')`.
+- [19](../src/knowledgehub/domain/data_contracts.py#L19) · Returns `self`.
+- [22](../src/knowledgehub/domain/data_contracts.py#L22) · Defines the class `PoliciesDataset`.
+- [23](../src/knowledgehub/domain/data_contracts.py#L23) · Sets `policies`.
+- [26](../src/knowledgehub/domain/data_contracts.py#L26) · Defines the callable `unique_policy_numbers`.
+- [27](../src/knowledgehub/domain/data_contracts.py#L27) · Sets `ids`.
+- [28](../src/knowledgehub/domain/data_contracts.py#L28) · Branches on `len(ids) != len(set(ids))`.
+- [29](../src/knowledgehub/domain/data_contracts.py#L29) · Raises `ValueError('Duplicate policy numbers found')`.
+- [30](../src/knowledgehub/domain/data_contracts.py#L30) · Returns `self`.
+- [33](../src/knowledgehub/domain/data_contracts.py#L33) · Defines the class `CoverageRule`.
+- [34](../src/knowledgehub/domain/data_contracts.py#L34) · Sets `rule_id`.
+- [35](../src/knowledgehub/domain/data_contracts.py#L35) · Sets `condition`.
+- [36](../src/knowledgehub/domain/data_contracts.py#L36) · Sets `result`.
+- [37](../src/knowledgehub/domain/data_contracts.py#L37) · Sets `reason`.
+- [40](../src/knowledgehub/domain/data_contracts.py#L40) · Defines the class `CoverageRulesDataset`.
+- [41](../src/knowledgehub/domain/data_contracts.py#L41) · Sets `rule_set_id`.
+- [42](../src/knowledgehub/domain/data_contracts.py#L42) · Sets `rules`.
+- [43](../src/knowledgehub/domain/data_contracts.py#L43) · Sets `implementation_note`.
+- [46](../src/knowledgehub/domain/data_contracts.py#L46) · Defines the callable `unique_rule_ids`.
+- [47](../src/knowledgehub/domain/data_contracts.py#L47) · Sets `ids`.
+- [48](../src/knowledgehub/domain/data_contracts.py#L48) · Branches on `len(ids) != len(set(ids))`.
+- [49](../src/knowledgehub/domain/data_contracts.py#L49) · Raises `ValueError('Duplicate coverage rule IDs found')`.
+- [50](../src/knowledgehub/domain/data_contracts.py#L50) · Returns `self`.
+- [53](../src/knowledgehub/domain/data_contracts.py#L53) · Defines the class `DamageRate`.
+- [54](../src/knowledgehub/domain/data_contracts.py#L54) · Sets `parts`.
+- [55](../src/knowledgehub/domain/data_contracts.py#L55) · Sets `labour_hours`.
+- [58](../src/knowledgehub/domain/data_contracts.py#L58) · Defines the class `RepairRateCard`.
+- [59](../src/knowledgehub/domain/data_contracts.py#L59) · Sets `rate_card_id`.
+- [60](../src/knowledgehub/domain/data_contracts.py#L60) · Sets `currency`.
+- [61](../src/knowledgehub/domain/data_contracts.py#L61) · Sets `version`.
+- [62](../src/knowledgehub/domain/data_contracts.py#L62) · Sets `damage_types`.
+- [63](../src/knowledgehub/domain/data_contracts.py#L63) · Sets `labour_rate_per_hour`.
+- [64](../src/knowledgehub/domain/data_contracts.py#L64) · Sets `severity_multiplier`.
+- [65](../src/knowledgehub/domain/data_contracts.py#L65) · Sets `tax_rate`.
+- [66](../src/knowledgehub/domain/data_contracts.py#L66) · Sets `calculation_note`.
+- [69](../src/knowledgehub/domain/data_contracts.py#L69) · Defines the class `EvidenceRequirement`.
+- [70](../src/knowledgehub/domain/data_contracts.py#L70) · Sets `requirement_id`.
+- [71](../src/knowledgehub/domain/data_contracts.py#L71) · Sets `claim_type`.
+- [72](../src/knowledgehub/domain/data_contracts.py#L72) · Sets `required_evidence`.
+- [73](../src/knowledgehub/domain/data_contracts.py#L73) · Sets `applicable_damage_types`.
+- [74](../src/knowledgehub/domain/data_contracts.py#L74) · Sets `condition_note`.
+- [77](../src/knowledgehub/domain/data_contracts.py#L77) · Defines the class `EvidenceRequirementsDataset`.
+- [78](../src/knowledgehub/domain/data_contracts.py#L78) · Sets `schema_version`.
+- [79](../src/knowledgehub/domain/data_contracts.py#L79) · Sets `requirements`.
+- [82](../src/knowledgehub/domain/data_contracts.py#L82) · Defines the class `RetrievalGoldenCase`.
+- [83](../src/knowledgehub/domain/data_contracts.py#L83) · Sets `id`.
+- [84](../src/knowledgehub/domain/data_contracts.py#L84) · Sets `question`.
+- [85](../src/knowledgehub/domain/data_contracts.py#L85) · Sets `expected_sources`.
+- [86](../src/knowledgehub/domain/data_contracts.py#L86) · Sets `answer_facts`.
+- [87](../src/knowledgehub/domain/data_contracts.py#L87) · Sets `unanswerable`.
+- [90](../src/knowledgehub/domain/data_contracts.py#L90) · Defines the class `GenerationGoldenCase`.
+- [91](../src/knowledgehub/domain/data_contracts.py#L91) · Sets `id`.
+- [92](../src/knowledgehub/domain/data_contracts.py#L92) · Sets `question`.
+- [93](../src/knowledgehub/domain/data_contracts.py#L93) · Sets `expected_sources`.
+- [94](../src/knowledgehub/domain/data_contracts.py#L94) · Sets `expected_answer_facts`.
+- [95](../src/knowledgehub/domain/data_contracts.py#L95) · Sets `answerable`.
+- [96](../src/knowledgehub/domain/data_contracts.py#L96) · Sets `must_abstain`.
+- [97](../src/knowledgehub/domain/data_contracts.py#L97) · Sets `evaluation_notes`.
+- [100](../src/knowledgehub/domain/data_contracts.py#L100) · Defines the class `ToolTestCase`.
+- [101](../src/knowledgehub/domain/data_contracts.py#L101) · Sets `test_id`.
+- [102](../src/knowledgehub/domain/data_contracts.py#L102) · Sets `tool`.
+- [103](../src/knowledgehub/domain/data_contracts.py#L103) · Sets `input`.
+- [104](../src/knowledgehub/domain/data_contracts.py#L104) · Sets `expected`.
+- [105](../src/knowledgehub/domain/data_contracts.py#L105) · Sets `assertions`.
+- [108](../src/knowledgehub/domain/data_contracts.py#L108) · Defines the class `AgentScenario`.
+- [109](../src/knowledgehub/domain/data_contracts.py#L109) · Sets `scenario_id`.
+- [110](../src/knowledgehub/domain/data_contracts.py#L110) · Sets `name`.
+- [111](../src/knowledgehub/domain/data_contracts.py#L111) · Sets `claim_id`.
+- [112](../src/knowledgehub/domain/data_contracts.py#L112) · Sets `expected_route`.
+- [113](../src/knowledgehub/domain/data_contracts.py#L113) · Sets `must_call`.
+- [114](../src/knowledgehub/domain/data_contracts.py#L114) · Sets `reason`.
+- [117](../src/knowledgehub/domain/data_contracts.py#L117) · Defines the class `DocumentMetadataDataset`.
+- [118](../src/knowledgehub/domain/data_contracts.py#L118) · Sets `documents`.
+
+## [src/knowledgehub/domain/models.py](../src/knowledgehub/domain/models.py)
+
+- [1](../src/knowledgehub/domain/models.py#L1) · Documents the surrounding code.
+- [7](../src/knowledgehub/domain/models.py#L7) · Imports `from datetime import date`.
+- [8](../src/knowledgehub/domain/models.py#L8) · Imports `from typing import Literal`.
+- [10](../src/knowledgehub/domain/models.py#L10) · Imports `from pydantic import BaseModel, ConfigDict, Field, model_validator`.
+- [13](../src/knowledgehub/domain/models.py#L13) · Defines the class `DomainModel`.
+- [14](../src/knowledgehub/domain/models.py#L14) · Documents the surrounding code.
+- [15](../src/knowledgehub/domain/models.py#L15) · Sets `model_config`.
+- [18](../src/knowledgehub/domain/models.py#L18) · Defines the class `DocumentMetadata`.
+- [19](../src/knowledgehub/domain/models.py#L19) · Sets `document_id`.
+- [20](../src/knowledgehub/domain/models.py#L20) · Sets `source_type`.
+- [21](../src/knowledgehub/domain/models.py#L21) · Sets `title`.
+- [22](../src/knowledgehub/domain/models.py#L22) · Sets `effective_date`.
+- [23](../src/knowledgehub/domain/models.py#L23) · Sets `expiry_date`.
+- [24](../src/knowledgehub/domain/models.py#L24) · Sets `created_date`.
+- [25](../src/knowledgehub/domain/models.py#L25) · Sets `version`.
+- [26](../src/knowledgehub/domain/models.py#L26) · Sets `department`.
+- [27](../src/knowledgehub/domain/models.py#L27) · Sets `access_level`.
+- [28](../src/knowledgehub/domain/models.py#L28) · Sets `file_pdf`.
+- [29](../src/knowledgehub/domain/models.py#L29) · Sets `file_txt_mirror`.
+- [32](../src/knowledgehub/domain/models.py#L32) · Defines the callable `validate_source_dates`.
+- [33](../src/knowledgehub/domain/models.py#L33) · Documents the surrounding code.
+- [38](../src/knowledgehub/domain/models.py#L38) · Branches on `self.source_type == 'historical_claim' and self.created_date is None`.
+- [39](../src/knowledgehub/domain/models.py#L39) · Raises `ValueError('Historical claim metadata requires created_date')`.
+- [40](../src/knowledgehub/domain/models.py#L40) · Branches on `self.source_type == 'internal_guideline' and self.effective_date is None`.
+- [41](../src/knowledgehub/domain/models.py#L41) · Raises `ValueError('Internal guidelines require effective_date')`.
+- [42](../src/knowledgehub/domain/models.py#L42) · Branches on `self.effective_date and self.expiry_date and (self.expiry_date < self.effective_date)`.
+- [43](../src/knowledgehub/domain/models.py#L43) · Raises `ValueError('expiry_date cannot precede effective_date')`.
+- [44](../src/knowledgehub/domain/models.py#L44) · Returns `self`.
+- [47](../src/knowledgehub/domain/models.py#L47) · Defines the class `ClaimRecord`.
+- [48](../src/knowledgehub/domain/models.py#L48) · Sets `claim_id`.
+- [49](../src/knowledgehub/domain/models.py#L49) · Sets `policy_number`.
+- [50](../src/knowledgehub/domain/models.py#L50) · Sets `incident_date`.
+- [51](../src/knowledgehub/domain/models.py#L51) · Sets `claim_status`.
+- [52](../src/knowledgehub/domain/models.py#L52) · Sets `vehicle_type`.
+- [53](../src/knowledgehub/domain/models.py#L53) · Sets `damage_type`.
+- [54](../src/knowledgehub/domain/models.py#L54) · Sets `severity`.
+- [55](../src/knowledgehub/domain/models.py#L55) · Sets `reported_description`.
+- [56](../src/knowledgehub/domain/models.py#L56) · Sets `estimated_damage_amount`.
+- [57](../src/knowledgehub/domain/models.py#L57) · Sets `assigned_team`.
+- [58](../src/knowledgehub/domain/models.py#L58) · Sets `evidence_present`.
+- [59](../src/knowledgehub/domain/models.py#L59) · Sets `evidence_missing`.
+- [62](../src/knowledgehub/domain/models.py#L62) · Defines the class `PolicySchedule`.
+- [63](../src/knowledgehub/domain/models.py#L63) · Sets `policy_number`.
+- [64](../src/knowledgehub/domain/models.py#L64) · Sets `policy_type`.
+- [65](../src/knowledgehub/domain/models.py#L65) · Sets `document_id`.
+- [66](../src/knowledgehub/domain/models.py#L66) · Sets `effective_date`.
+- [67](../src/knowledgehub/domain/models.py#L67) · Sets `expiry_date`.
+- [68](../src/knowledgehub/domain/models.py#L68) · Sets `cancelled_effective_date`.
+- [69](../src/knowledgehub/domain/models.py#L69) · Sets `insured_declared_value`.
+- [70](../src/knowledgehub/domain/models.py#L70) · Sets `deductible_inr`.
+- [71](../src/knowledgehub/domain/models.py#L71) · Sets `status`.
+- [74](../src/knowledgehub/domain/models.py#L74) · Defines the callable `validate_policy_dates`.
+- [75](../src/knowledgehub/domain/models.py#L75) · Branches on `self.expiry_date < self.effective_date`.
+- [76](../src/knowledgehub/domain/models.py#L76) · Raises `ValueError('Policy expiry cannot precede its effective date')`.
+- [77](../src/knowledgehub/domain/models.py#L77) · Returns `self`.
+- [80](../src/knowledgehub/domain/models.py#L80) · Defines the class `Citation`.
+- [81](../src/knowledgehub/domain/models.py#L81) · Sets `document_id`.
+- [82](../src/knowledgehub/domain/models.py#L82) · Sets `title`.
+- [83](../src/knowledgehub/domain/models.py#L83) · Sets `source_type`.
+- [84](../src/knowledgehub/domain/models.py#L84) · Sets `chunk_id`.
+- [85](../src/knowledgehub/domain/models.py#L85) · Sets `page`.
+- [86](../src/knowledgehub/domain/models.py#L86) · Sets `section`.
+- [87](../src/knowledgehub/domain/models.py#L87) · Sets `quoted_text`.
+- [90](../src/knowledgehub/domain/models.py#L90) · Defines the class `RetrievedChunk`.
+- [91](../src/knowledgehub/domain/models.py#L91) · Sets `chunk_id`.
+- [92](../src/knowledgehub/domain/models.py#L92) · Sets `text`.
+- [93](../src/knowledgehub/domain/models.py#L93) · Sets `metadata`.
+- [94](../src/knowledgehub/domain/models.py#L94) · Sets `score`.
+- [97](../src/knowledgehub/domain/models.py#L97) · Defines the class `CoverageDecision`.
+- [98](../src/knowledgehub/domain/models.py#L98) · Sets `policy_active_on_date`.
+- [99](../src/knowledgehub/domain/models.py#L99) · Sets `coverage_result`.
+- [100](../src/knowledgehub/domain/models.py#L100) · Sets `applicable_clause_ids`.
+- [101](../src/knowledgehub/domain/models.py#L101) · Sets `exclusions_checked`.
+- [102](../src/knowledgehub/domain/models.py#L102) · Sets `rule_ids`.
+- [103](../src/knowledgehub/domain/models.py#L103) · Sets `explanation`.
+- [106](../src/knowledgehub/domain/models.py#L106) · Defines the class `RepairEstimate`.
+- [107](../src/knowledgehub/domain/models.py#L107) · Sets `claim_id`.
+- [108](../src/knowledgehub/domain/models.py#L108) · Sets `damage_type`.
+- [109](../src/knowledgehub/domain/models.py#L109) · Sets `vehicle_type`.
+- [110](../src/knowledgehub/domain/models.py#L110) · Sets `severity`.
+- [111](../src/knowledgehub/domain/models.py#L111) · Sets `parts_cost_inr`.
+- [112](../src/knowledgehub/domain/models.py#L112) · Sets `labour_cost_inr`.
+- [113](../src/knowledgehub/domain/models.py#L113) · Sets `severity_adjustment_inr`.
+- [114](../src/knowledgehub/domain/models.py#L114) · Sets `tax_inr`.
+- [115](../src/knowledgehub/domain/models.py#L115) · Sets `total_estimate_inr`.
+- [116](../src/knowledgehub/domain/models.py#L116) · Sets `currency`.
+- [117](../src/knowledgehub/domain/models.py#L117) · Sets `disclaimer`.
+- [120](../src/knowledgehub/domain/models.py#L120) · Defines the class `EvidenceFinding`.
+- [121](../src/knowledgehub/domain/models.py#L121) · Sets `requirement_group`.
+- [122](../src/knowledgehub/domain/models.py#L122) · Sets `required`.
+- [123](../src/knowledgehub/domain/models.py#L123) · Sets `present`.
+- [124](../src/knowledgehub/domain/models.py#L124) · Sets `missing`.
+- [127](../src/knowledgehub/domain/models.py#L127) · Defines the class `SpecialistFinding`.
+- [128](../src/knowledgehub/domain/models.py#L128) · Sets `specialist`.
+- [129](../src/knowledgehub/domain/models.py#L129) · Sets `status`.
+- [130](../src/knowledgehub/domain/models.py#L130) · Sets `summary`.
+- [131](../src/knowledgehub/domain/models.py#L131) · Sets `citations`.
+- [132](../src/knowledgehub/domain/models.py#L132) · Sets `findings`.
+- [135](../src/knowledgehub/domain/models.py#L135) · Defines the class `PreliminaryAssessment`.
+- [136](../src/knowledgehub/domain/models.py#L136) · Sets `claim_id`.
+- [137](../src/knowledgehub/domain/models.py#L137) · Sets `policy_number`.
+- [138](../src/knowledgehub/domain/models.py#L138) · Sets `coverage`.
+- [139](../src/knowledgehub/domain/models.py#L139) · Sets `evidence`.
+- [140](../src/knowledgehub/domain/models.py#L140) · Sets `repair_estimate`.
+- [141](../src/knowledgehub/domain/models.py#L141) · Sets `specialist_findings`.
+- [142](../src/knowledgehub/domain/models.py#L142) · Sets `workflow_status`.
+- [143](../src/knowledgehub/domain/models.py#L143) · Sets `recommended_next_action`.
+- [144](../src/knowledgehub/domain/models.py#L144) · Sets `rationale`.
+- [145](../src/knowledgehub/domain/models.py#L145) · Sets `citations`.
+- [148](../src/knowledgehub/domain/models.py#L148) · Defines the class `SupervisorDecision`.
+- [149](../src/knowledgehub/domain/models.py#L149) · Documents the surrounding code.
+- [150](../src/knowledgehub/domain/models.py#L150) · Sets `specialists`.
+- [151](../src/knowledgehub/domain/models.py#L151) · Sets `rationale`.
+- [154](../src/knowledgehub/domain/models.py#L154) · Defines the callable `require_unique_specialists`.
+- [155](../src/knowledgehub/domain/models.py#L155) · Branches on `len(self.specialists) != len(set(self.specialists))`.
+- [156](../src/knowledgehub/domain/models.py#L156) · Raises `ValueError('Supervisor specialist list cannot contain duplicates')`.
+- [157](../src/knowledgehub/domain/models.py#L157) · Returns `self`.
+- [160](../src/knowledgehub/domain/models.py#L160) · Defines the class `ReviewerDecision`.
+- [161](../src/knowledgehub/domain/models.py#L161) · Documents the surrounding code.
+- [162](../src/knowledgehub/domain/models.py#L162) · Sets `decision`.
+- [163](../src/knowledgehub/domain/models.py#L163) · Sets `reason`.
+- [166](../src/knowledgehub/domain/models.py#L166) · Defines the callable `require_override_reason`.
+- [167](../src/knowledgehub/domain/models.py#L167) · Branches on `self.decision == 'override' and (not self.reason)`.
+- [168](../src/knowledgehub/domain/models.py#L168) · Raises `ValueError('A reason is required when overriding an assessment')`.
+- [169](../src/knowledgehub/domain/models.py#L169) · Returns `self`.
+
+## [src/knowledgehub/evaluation/__init__.py](../src/knowledgehub/evaluation/__init__.py)
+
+- [1](../src/knowledgehub/evaluation/__init__.py#L1) · Documents the surrounding code.
+
+## [src/knowledgehub/evaluation/agent_runner.py](../src/knowledgehub/evaluation/agent_runner.py)
+
+- [1](../src/knowledgehub/evaluation/agent_runner.py#L1) · Documents the surrounding code.
+- [2](../src/knowledgehub/evaluation/agent_runner.py#L2) · Imports `import json`.
+- [3](../src/knowledgehub/evaluation/agent_runner.py#L3) · Imports `from uuid import uuid4`.
+- [4](../src/knowledgehub/evaluation/agent_runner.py#L4) · Imports `from knowledgehub.config.settings import get_settings`.
+- [5](../src/knowledgehub/evaluation/agent_runner.py#L5) · Imports `from knowledgehub.agents.workflow import run_assessment`.
+- [8](../src/knowledgehub/evaluation/agent_runner.py#L8) · Defines the callable `run_agent_evaluation`.
+- [9](../src/knowledgehub/evaluation/agent_runner.py#L9) · Sets `cases`.
+- [10](../src/knowledgehub/evaluation/agent_runner.py#L10) · Sets `results`.
+- [11](../src/knowledgehub/evaluation/agent_runner.py#L11) · Iterates over `cases`.
+- [13](../src/knowledgehub/evaluation/agent_runner.py#L13) · Sets `state`.
+- [18](../src/knowledgehub/evaluation/agent_runner.py#L18) · Sets `actual_route`.
+- [19](../src/knowledgehub/evaluation/agent_runner.py#L19) · Sets `called`.
+- [20](../src/knowledgehub/evaluation/agent_runner.py#L20) · Sets `missing_calls`.
+- [21](../src/knowledgehub/evaluation/agent_runner.py#L21) · Evaluates `results.append({'scenario_id': case['scenario_id'], 'expected_route': case['expected_route'], 'actual_route': `.
+- [29](../src/knowledgehub/evaluation/agent_runner.py#L29) · Returns `{'total': len(results), 'passed': sum((row['passed'] for row in results)), 'failed': sum((not row['passed'] fo`.
+
+## [src/knowledgehub/evaluation/generation_runner.py](../src/knowledgehub/evaluation/generation_runner.py)
+
+- [1](../src/knowledgehub/evaluation/generation_runner.py#L1) · Documents the surrounding code.
+- [2](../src/knowledgehub/evaluation/generation_runner.py#L2) · Imports `import json`.
+- [4](../src/knowledgehub/evaluation/generation_runner.py#L4) · Imports `from knowledgehub.config.settings import get_settings`.
+- [5](../src/knowledgehub/evaluation/generation_runner.py#L5) · Imports `from knowledgehub.retrieval.rag import RAGService`.
+- [6](../src/knowledgehub/evaluation/generation_runner.py#L6) · Imports `from knowledgehub.evaluation.metrics import citation_validity, abstention_correct`.
+- [9](../src/knowledgehub/evaluation/generation_runner.py#L9) · Defines the callable `run_generation_evaluation`.
+- [10](../src/knowledgehub/evaluation/generation_runner.py#L10) · Sets `settings`.
+- [11](../src/knowledgehub/evaluation/generation_runner.py#L11) · Sets `cases`.
+- [14](../src/knowledgehub/evaluation/generation_runner.py#L14) · Sets `metadata`.
+- [17](../src/knowledgehub/evaluation/generation_runner.py#L17) · Sets `known_ids`.
+- [18](../src/knowledgehub/evaluation/generation_runner.py#L18) · Sets `rag`.
+- [19](../src/knowledgehub/evaluation/generation_runner.py#L19) · Sets `results`.
+- [20](../src/knowledgehub/evaluation/generation_runner.py#L20) · Iterates over `cases`.
+- [21](../src/knowledgehub/evaluation/generation_runner.py#L21) · Sets `answer`.
+- [22](../src/knowledgehub/evaluation/generation_runner.py#L22) · Sets `citations_valid`.
+- [27](../src/knowledgehub/evaluation/generation_runner.py#L27) · Sets `facts_found`.
+- [31](../src/knowledgehub/evaluation/generation_runner.py#L31) · Evaluates `results.append({'id': case['id'], 'citation_valid': citations_valid and answer.get('citation_valid', False), '`.
+- [44](../src/knowledgehub/evaluation/generation_runner.py#L44) · Returns `{'cases': len(results), 'citation_validity_rate': sum((row['citation_valid'] for row in results)) / max(len(re`.
+
+## [src/knowledgehub/evaluation/metrics.py](../src/knowledgehub/evaluation/metrics.py)
+
+- [1](../src/knowledgehub/evaluation/metrics.py#L1) · Documents the surrounding code.
+- [2](../src/knowledgehub/evaluation/metrics.py#L2) · Imports `import math`.
+- [5](../src/knowledgehub/evaluation/metrics.py#L5) · Defines the callable `precision_at_k`.
+- [6](../src/knowledgehub/evaluation/metrics.py#L6) · Branches on `k <= 0`.
+- [7](../src/knowledgehub/evaluation/metrics.py#L7) · Raises `ValueError('k must be positive')`.
+- [8](../src/knowledgehub/evaluation/metrics.py#L8) · Sets `top`.
+- [9](../src/knowledgehub/evaluation/metrics.py#L9) · Branches on `not top`.
+- [10](../src/knowledgehub/evaluation/metrics.py#L10) · Returns `0.0`.
+- [11](../src/knowledgehub/evaluation/metrics.py#L11) · Sets `relevant`.
+- [12](../src/knowledgehub/evaluation/metrics.py#L12) · Returns `sum((item in relevant for item in top)) / len(top)`.
+- [15](../src/knowledgehub/evaluation/metrics.py#L15) · Defines the callable `recall_at_k`.
+- [16](../src/knowledgehub/evaluation/metrics.py#L16) · Branches on `k <= 0`.
+- [17](../src/knowledgehub/evaluation/metrics.py#L17) · Raises `ValueError('k must be positive')`.
+- [18](../src/knowledgehub/evaluation/metrics.py#L18) · Sets `relevant`.
+- [19](../src/knowledgehub/evaluation/metrics.py#L19) · Branches on `not relevant`.
+- [20](../src/knowledgehub/evaluation/metrics.py#L20) · Returns `0.0`.
+- [21](../src/knowledgehub/evaluation/metrics.py#L21) · Returns `len(relevant.intersection(retrieved[:k])) / len(relevant)`.
+- [24](../src/knowledgehub/evaluation/metrics.py#L24) · Defines the callable `hit_rate_at_k`.
+- [25](../src/knowledgehub/evaluation/metrics.py#L25) · Returns `float(bool(set(expected).intersection(retrieved[:k])))`.
+- [28](../src/knowledgehub/evaluation/metrics.py#L28) · Defines the callable `reciprocal_rank`.
+- [29](../src/knowledgehub/evaluation/metrics.py#L29) · Sets `relevant`.
+- [30](../src/knowledgehub/evaluation/metrics.py#L30) · Iterates over `enumerate(retrieved, start=1)`.
+- [31](../src/knowledgehub/evaluation/metrics.py#L31) · Branches on `item in relevant`.
+- [32](../src/knowledgehub/evaluation/metrics.py#L32) · Returns `1.0 / rank`.
+- [33](../src/knowledgehub/evaluation/metrics.py#L33) · Returns `0.0`.
+- [36](../src/knowledgehub/evaluation/metrics.py#L36) · Defines the callable `ndcg_at_k`.
+- [37](../src/knowledgehub/evaluation/metrics.py#L37) · Sets `relevant`.
+- [38](../src/knowledgehub/evaluation/metrics.py#L38) · Branches on `not relevant`.
+- [39](../src/knowledgehub/evaluation/metrics.py#L39) · Returns `0.0`.
+- [40](../src/knowledgehub/evaluation/metrics.py#L40) · Sets `dcg`.
+- [45](../src/knowledgehub/evaluation/metrics.py#L45) · Sets `ideal_count`.
+- [46](../src/knowledgehub/evaluation/metrics.py#L46) · Sets `idcg`.
+- [47](../src/knowledgehub/evaluation/metrics.py#L47) · Returns `dcg / idcg if idcg else 0.0`.
+- [50](../src/knowledgehub/evaluation/metrics.py#L50) · Defines the callable `average_precision`.
+- [51](../src/knowledgehub/evaluation/metrics.py#L51) · Sets `relevant`.
+- [52](../src/knowledgehub/evaluation/metrics.py#L52) · Branches on `not relevant`.
+- [53](../src/knowledgehub/evaluation/metrics.py#L53) · Returns `0.0`.
+- [54](../src/knowledgehub/evaluation/metrics.py#L54) · Sets `hits`.
+- [55](../src/knowledgehub/evaluation/metrics.py#L55) · Sets `precision_sum`.
+- [56](../src/knowledgehub/evaluation/metrics.py#L56) · Iterates over `enumerate(retrieved, start=1)`.
+- [57](../src/knowledgehub/evaluation/metrics.py#L57) · Branches on `item in relevant`.
+- [58](../src/knowledgehub/evaluation/metrics.py#L58) · Sets `hits`.
+- [59](../src/knowledgehub/evaluation/metrics.py#L59) · Sets `precision_sum`.
+- [60](../src/knowledgehub/evaluation/metrics.py#L60) · Returns `precision_sum / len(relevant)`.
+- [63](../src/knowledgehub/evaluation/metrics.py#L63) · Defines the callable `evaluate_retrieval`.
+- [64](../src/knowledgehub/evaluation/metrics.py#L64) · Documents the surrounding code.
+- [65](../src/knowledgehub/evaluation/metrics.py#L65) · Sets `rows`.
+- [66](../src/knowledgehub/evaluation/metrics.py#L66) · Iterates over `cases`.
+- [67](../src/knowledgehub/evaluation/metrics.py#L67) · Sets `retrieved`.
+- [68](../src/knowledgehub/evaluation/metrics.py#L68) · Sets `expected`.
+- [69](../src/knowledgehub/evaluation/metrics.py#L69) · Sets `unanswerable`.
+- [70](../src/knowledgehub/evaluation/metrics.py#L70) · Evaluates `rows.append({'id': case['id'], 'precision_at_k': None if unanswerable else precision_at_k(expected, retrieved,`.
+- [83](../src/knowledgehub/evaluation/metrics.py#L83) · Sets `answerable_rows`.
+- [84](../src/knowledgehub/evaluation/metrics.py#L84) · Sets `unanswerable_rows`.
+- [86](../src/knowledgehub/evaluation/metrics.py#L86) · Defines the callable `mean`.
+- [87](../src/knowledgehub/evaluation/metrics.py#L87) · Returns `sum((row[field] for row in answerable_rows)) / max(len(answerable_rows), 1)`.
+- [89](../src/knowledgehub/evaluation/metrics.py#L89) · Returns `{'cases': len(rows), 'answerable_cases': len(answerable_rows), 'unanswerable_cases': len(unanswerable_rows), '`.
+- [104](../src/knowledgehub/evaluation/metrics.py#L104) · Defines the callable `citation_validity`.
+- [105](../src/knowledgehub/evaluation/metrics.py#L105) · Returns `bool(citations) and all((c.get('document_id') in known_document_ids for c in citations))`.
+- [108](../src/knowledgehub/evaluation/metrics.py#L108) · Defines the callable `abstention_correct`.
+- [109](../src/knowledgehub/evaluation/metrics.py#L109) · Returns `not expected_answerable and actual_abstained or (expected_answerable and (not actual_abstained))`.
+
+## [src/knowledgehub/evaluation/ragas_runner.py](../src/knowledgehub/evaluation/ragas_runner.py)
+
+- [1](../src/knowledgehub/evaluation/ragas_runner.py#L1) · Documents the surrounding code.
+- [2](../src/knowledgehub/evaluation/ragas_runner.py#L2) · Imports `from knowledgehub.core.exceptions import ConfigurationError`.
+- [5](../src/knowledgehub/evaluation/ragas_runner.py#L5) · Defines the callable `run_ragas_evaluation`.
+- [6](../src/knowledgehub/evaluation/ragas_runner.py#L6) · Documents the surrounding code.
+- [12](../src/knowledgehub/evaluation/ragas_runner.py#L12) · Starts an exception-handling block.
+- [13](../src/knowledgehub/evaluation/ragas_runner.py#L13) · Imports `from datasets import Dataset`.
+- [14](../src/knowledgehub/evaluation/ragas_runner.py#L14) · Imports `from ragas import evaluate`.
+- [15](../src/knowledgehub/evaluation/ragas_runner.py#L15) · Imports `from ragas.llms import LangchainLLMWrapper`.
+- [16](../src/knowledgehub/evaluation/ragas_runner.py#L16) · Imports `from ragas.metrics import answer_relevancy, context_precision, context_recall, faithfulness`.
+- [23](../src/knowledgehub/evaluation/ragas_runner.py#L23) · Raises `ConfigurationError('Install ragas and datasets to run model-based RAG evaluation', error_code='RAGAS`.
+- [28](../src/knowledgehub/evaluation/ragas_runner.py#L28) · Branches on `not samples`.
+- [29](../src/knowledgehub/evaluation/ragas_runner.py#L29) · Raises `ValueError('RAGAS evaluation requires at least one sample')`.
+- [30](../src/knowledgehub/evaluation/ragas_runner.py#L30) · Sets `required`.
+- [31](../src/knowledgehub/evaluation/ragas_runner.py#L31) · Iterates over `enumerate(samples)`.
+- [32](../src/knowledgehub/evaluation/ragas_runner.py#L32) · Sets `missing`.
+- [33](../src/knowledgehub/evaluation/ragas_runner.py#L33) · Branches on `missing`.
+- [34](../src/knowledgehub/evaluation/ragas_runner.py#L34) · Raises `ValueError(f'RAGAS sample {index} is missing fields: {sorted(missing)}')`.
+- [36](../src/knowledgehub/evaluation/ragas_runner.py#L36) · Imports `from knowledgehub.retrieval.gemini_client import get_chat_model`.
+- [37](../src/knowledgehub/evaluation/ragas_runner.py#L37) · Sets `judge`.
+- [38](../src/knowledgehub/evaluation/ragas_runner.py#L38) · Sets `dataset`.
+- [39](../src/knowledgehub/evaluation/ragas_runner.py#L39) · Sets `result`.
+- [44](../src/knowledgehub/evaluation/ragas_runner.py#L44) · Returns `result.to_pandas().to_dict(orient='records')`.
+- [47](../src/knowledgehub/evaluation/ragas_runner.py#L47) · Defines the callable `run_ragas_golden_set_evaluation`.
+- [48](../src/knowledgehub/evaluation/ragas_runner.py#L48) · Documents the surrounding code.
+- [49](../src/knowledgehub/evaluation/ragas_runner.py#L49) · Imports `import json`.
+- [50](../src/knowledgehub/evaluation/ragas_runner.py#L50) · Imports `from knowledgehub.config.settings import get_settings`.
+- [51](../src/knowledgehub/evaluation/ragas_runner.py#L51) · Imports `from knowledgehub.retrieval.rag import RAGService`.
+- [53](../src/knowledgehub/evaluation/ragas_runner.py#L53) · Sets `settings`.
+- [54](../src/knowledgehub/evaluation/ragas_runner.py#L54) · Sets `cases`.
+- [57](../src/knowledgehub/evaluation/ragas_runner.py#L57) · Sets `rag`.
+- [58](../src/knowledgehub/evaluation/ragas_runner.py#L58) · Sets `samples`.
+- [59](../src/knowledgehub/evaluation/ragas_runner.py#L59) · Iterates over `cases`.
+- [60](../src/knowledgehub/evaluation/ragas_runner.py#L60) · Branches on `not case.get('answerable', False)`.
+- [63](../src/knowledgehub/evaluation/ragas_runner.py#L63) · Runs a Continue statement.
+- [64](../src/knowledgehub/evaluation/ragas_runner.py#L64) · Sets `documents`.
+- [65](../src/knowledgehub/evaluation/ragas_runner.py#L65) · Sets `answer`.
+- [66](../src/knowledgehub/evaluation/ragas_runner.py#L66) · Evaluates `samples.append({'user_input': case['question'], 'retrieved_contexts': [document.page_content for document in d`.
+- [74](../src/knowledgehub/evaluation/ragas_runner.py#L74) · Returns `run_ragas_evaluation(samples)`.
+
+## [src/knowledgehub/evaluation/retrieval_runner.py](../src/knowledgehub/evaluation/retrieval_runner.py)
+
+- [1](../src/knowledgehub/evaluation/retrieval_runner.py#L1) · Documents the surrounding code.
+- [2](../src/knowledgehub/evaluation/retrieval_runner.py#L2) · Imports `import json`.
+- [4](../src/knowledgehub/evaluation/retrieval_runner.py#L4) · Imports `from knowledgehub.config.settings import get_settings`.
+- [5](../src/knowledgehub/evaluation/retrieval_runner.py#L5) · Imports `from knowledgehub.evaluation.metrics import evaluate_retrieval`.
+- [6](../src/knowledgehub/evaluation/retrieval_runner.py#L6) · Imports `from knowledgehub.retrieval.rag import RAGService`.
+- [9](../src/knowledgehub/evaluation/retrieval_runner.py#L9) · Defines the callable `_unique_document_ids`.
+- [10](../src/knowledgehub/evaluation/retrieval_runner.py#L10) · Documents the surrounding code.
+- [11](../src/knowledgehub/evaluation/retrieval_runner.py#L11) · Sets `seen`.
+- [12](../src/knowledgehub/evaluation/retrieval_runner.py#L12) · Sets `ordered`.
+- [13](../src/knowledgehub/evaluation/retrieval_runner.py#L13) · Iterates over `documents`.
+- [14](../src/knowledgehub/evaluation/retrieval_runner.py#L14) · Sets `document_id`.
+- [15](../src/knowledgehub/evaluation/retrieval_runner.py#L15) · Branches on `document_id and document_id not in seen`.
+- [16](../src/knowledgehub/evaluation/retrieval_runner.py#L16) · Evaluates `seen.add(document_id)`.
+- [17](../src/knowledgehub/evaluation/retrieval_runner.py#L17) · Evaluates `ordered.append(document_id)`.
+- [18](../src/knowledgehub/evaluation/retrieval_runner.py#L18) · Returns `ordered`.
+- [21](../src/knowledgehub/evaluation/retrieval_runner.py#L21) · Defines the callable `run_retrieval_evaluation`.
+- [25](../src/knowledgehub/evaluation/retrieval_runner.py#L25) · Documents the surrounding code.
+- [31](../src/knowledgehub/evaluation/retrieval_runner.py#L31) · Sets `settings`.
+- [32](../src/knowledgehub/evaluation/retrieval_runner.py#L32) · Sets `cases`.
+- [35](../src/knowledgehub/evaluation/retrieval_runner.py#L35) · Sets `rag`.
+- [36](../src/knowledgehub/evaluation/retrieval_runner.py#L36) · Sets `strategies`.
+- [43](../src/knowledgehub/evaluation/retrieval_runner.py#L43) · Branches on `include_llm_strategies`.
+- [44](../src/knowledgehub/evaluation/retrieval_runner.py#L44) · Sets `strategies['hybrid_multi_query']`.
+- [46](../src/knowledgehub/evaluation/retrieval_runner.py#L46) · Sets `reports`.
+- [47](../src/knowledgehub/evaluation/retrieval_runner.py#L47) · Iterates over `strategies.items()`.
+- [48](../src/knowledgehub/evaluation/retrieval_runner.py#L48) · Sets `results`.
+- [49](../src/knowledgehub/evaluation/retrieval_runner.py#L49) · Iterates over `cases`.
+- [50](../src/knowledgehub/evaluation/retrieval_runner.py#L50) · Sets `documents`.
+- [53](../src/knowledgehub/evaluation/retrieval_runner.py#L53) · Sets `results[case['id']]`.
+- [54](../src/knowledgehub/evaluation/retrieval_runner.py#L54) · Sets `reports[name]`.
+- [56](../src/knowledgehub/evaluation/retrieval_runner.py#L56) · Returns `{'strategies': reports, 'llm_strategies_included': include_llm_strategies}`.
+
+## [src/knowledgehub/evaluation/tool_runner.py](../src/knowledgehub/evaluation/tool_runner.py)
+
+- [1](../src/knowledgehub/evaluation/tool_runner.py#L1) · Documents the surrounding code.
+- [2](../src/knowledgehub/evaluation/tool_runner.py#L2) · Imports `import json`.
+- [3](../src/knowledgehub/evaluation/tool_runner.py#L3) · Imports `from knowledgehub.config.settings import get_settings`.
+- [4](../src/knowledgehub/evaluation/tool_runner.py#L4) · Imports `from knowledgehub.tools.claims_tools import ClaimsTools`.
+- [5](../src/knowledgehub/evaluation/tool_runner.py#L5) · Imports `from knowledgehub.core.exceptions import KnowledgeHubError, ValidationError`.
+- [8](../src/knowledgehub/evaluation/tool_runner.py#L8) · Defines the callable `run_tool_evaluation`.
+- [9](../src/knowledgehub/evaluation/tool_runner.py#L9) · Sets `cases`.
+- [10](../src/knowledgehub/evaluation/tool_runner.py#L10) · Sets `tools`.
+- [11](../src/knowledgehub/evaluation/tool_runner.py#L11) · Sets `details`.
+- [12](../src/knowledgehub/evaluation/tool_runner.py#L12) · Iterates over `cases`.
+- [13](../src/knowledgehub/evaluation/tool_runner.py#L13) · Sets `passed`.
+- [14](../src/knowledgehub/evaluation/tool_runner.py#L14) · Sets `actual`.
+- [15](../src/knowledgehub/evaluation/tool_runner.py#L15) · Starts an exception-handling block.
+- [16](../src/knowledgehub/evaluation/tool_runner.py#L16) · Branches on `case['tool'] == 'get_claim_details'`.
+- [17](../src/knowledgehub/evaluation/tool_runner.py#L17) · Sets `result`.
+- [18](../src/knowledgehub/evaluation/tool_runner.py#L18) · Sets `actual`.
+- [19](../src/knowledgehub/evaluation/tool_runner.py#L19) · Sets `passed`.
+- [23](../src/knowledgehub/evaluation/tool_runner.py#L23) · Branches on `case['tool'] == 'lookup_policy_coverage'`.
+- [24](../src/knowledgehub/evaluation/tool_runner.py#L24) · Sets `result`.
+- [25](../src/knowledgehub/evaluation/tool_runner.py#L25) · Sets `actual`.
+- [26](../src/knowledgehub/evaluation/tool_runner.py#L26) · Sets `passed`.
+- [27](../src/knowledgehub/evaluation/tool_runner.py#L27) · Branches on `case['tool'] == 'calculate_repair_estimate'`.
+- [28](../src/knowledgehub/evaluation/tool_runner.py#L28) · Sets `result`.
+- [29](../src/knowledgehub/evaluation/tool_runner.py#L29) · Sets `actual`.
+- [30](../src/knowledgehub/evaluation/tool_runner.py#L30) · Sets `passed`.
+- [32](../src/knowledgehub/evaluation/tool_runner.py#L32) · Sets `actual`.
+- [35](../src/knowledgehub/evaluation/tool_runner.py#L35) · Sets `passed`.
+- [36](../src/knowledgehub/evaluation/tool_runner.py#L36) · Evaluates `details.append({'test_id': case['test_id'], 'expected': case['expected'], 'actual': actual, 'passed': passed})`.
+- [37](../src/knowledgehub/evaluation/tool_runner.py#L37) · Returns `{'total': len(details), 'passed': sum((row['passed'] for row in details)), 'failed': sum((not row['passed'] fo`.
+
+## [src/knowledgehub/infrastructure/__init__.py](../src/knowledgehub/infrastructure/__init__.py)
+
+- [1](../src/knowledgehub/infrastructure/__init__.py#L1) · Documents the surrounding code.
+
+## [src/knowledgehub/infrastructure/chat_memory.py](../src/knowledgehub/infrastructure/chat_memory.py)
+
+- [1](../src/knowledgehub/infrastructure/chat_memory.py#L1) · Documents the surrounding code.
+- [2](../src/knowledgehub/infrastructure/chat_memory.py#L2) · Imports `from collections import OrderedDict`.
+- [3](../src/knowledgehub/infrastructure/chat_memory.py#L3) · Imports `from threading import RLock`.
+- [6](../src/knowledgehub/infrastructure/chat_memory.py#L6) · Defines the class `InMemoryChatHistory`.
+- [7](../src/knowledgehub/infrastructure/chat_memory.py#L7) · Documents the surrounding code.
+- [9](../src/knowledgehub/infrastructure/chat_memory.py#L9) · Defines the callable `__init__`.
+- [10](../src/knowledgehub/infrastructure/chat_memory.py#L10) · Sets `self.max_sessions`.
+- [11](../src/knowledgehub/infrastructure/chat_memory.py#L11) · Sets `self.max_messages`.
+- [12](../src/knowledgehub/infrastructure/chat_memory.py#L12) · Sets `self._histories`.
+- [13](../src/knowledgehub/infrastructure/chat_memory.py#L13) · Sets `self._lock`.
+- [15](../src/knowledgehub/infrastructure/chat_memory.py#L15) · Defines the callable `get`.
+- [16](../src/knowledgehub/infrastructure/chat_memory.py#L16) · Sets `key`.
+- [17](../src/knowledgehub/infrastructure/chat_memory.py#L17) · Opens a managed context for the enclosed statements.
+- [18](../src/knowledgehub/infrastructure/chat_memory.py#L18) · Sets `history`.
+- [19](../src/knowledgehub/infrastructure/chat_memory.py#L19) · Branches on `key in self._histories`.
+- [20](../src/knowledgehub/infrastructure/chat_memory.py#L20) · Evaluates `self._histories.move_to_end(key)`.
+- [21](../src/knowledgehub/infrastructure/chat_memory.py#L21) · Returns `[message.copy() for message in history]`.
+- [23](../src/knowledgehub/infrastructure/chat_memory.py#L23) · Defines the callable `add_exchange`.
+- [26](../src/knowledgehub/infrastructure/chat_memory.py#L26) · Sets `key`.
+- [27](../src/knowledgehub/infrastructure/chat_memory.py#L27) · Opens a managed context for the enclosed statements.
+- [28](../src/knowledgehub/infrastructure/chat_memory.py#L28) · Sets `history`.
+- [29](../src/knowledgehub/infrastructure/chat_memory.py#L29) · Evaluates `history.extend([{'role': 'user', 'content': question}, {'role': 'assistant', 'content': answer}])`.
+- [35](../src/knowledgehub/infrastructure/chat_memory.py#L35) · Runs a Delete statement.
+- [36](../src/knowledgehub/infrastructure/chat_memory.py#L36) · Evaluates `self._histories.move_to_end(key)`.
+- [37](../src/knowledgehub/infrastructure/chat_memory.py#L37) · Repeats while `len(self._histories) > self.max_sessions`.
+- [38](../src/knowledgehub/infrastructure/chat_memory.py#L38) · Evaluates `self._histories.popitem(last=False)`.
+- [40](../src/knowledgehub/infrastructure/chat_memory.py#L40) · Defines the callable `clear`.
+- [41](../src/knowledgehub/infrastructure/chat_memory.py#L41) · Opens a managed context for the enclosed statements.
+- [42](../src/knowledgehub/infrastructure/chat_memory.py#L42) · Evaluates `self._histories.pop((user_id, role, session_id), None)`.
+- [45](../src/knowledgehub/infrastructure/chat_memory.py#L45) · Sets `chat_history`.
+
+## [src/knowledgehub/infrastructure/checkpointing.py](../src/knowledgehub/infrastructure/checkpointing.py)
+
+- [1](../src/knowledgehub/infrastructure/checkpointing.py#L1) · Documents the surrounding code.
+- [2](../src/knowledgehub/infrastructure/checkpointing.py#L2) · Imports `from contextlib import contextmanager`.
+- [3](../src/knowledgehub/infrastructure/checkpointing.py#L3) · Imports `import os`.
+- [4](../src/knowledgehub/infrastructure/checkpointing.py#L4) · Imports `from pathlib import Path`.
+- [5](../src/knowledgehub/infrastructure/checkpointing.py#L5) · Imports `from knowledgehub.config.settings import get_settings`.
+- [9](../src/knowledgehub/infrastructure/checkpointing.py#L9) · Defines the callable `sqlite_checkpointer`.
+- [10](../src/knowledgehub/infrastructure/checkpointing.py#L10) · Documents the surrounding code.
+- [13](../src/knowledgehub/infrastructure/checkpointing.py#L13) · Evaluates `os.environ.setdefault('LANGGRAPH_STRICT_MSGPACK', 'true')`.
+- [14](../src/knowledgehub/infrastructure/checkpointing.py#L14) · Starts an exception-handling block.
+- [15](../src/knowledgehub/infrastructure/checkpointing.py#L15) · Imports `from langgraph.checkpoint.sqlite import SqliteSaver`.
+- [16](../src/knowledgehub/infrastructure/checkpointing.py#L16) · Imports `from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer`.
+- [18](../src/knowledgehub/infrastructure/checkpointing.py#L18) · Raises `RuntimeError('Install langgraph-checkpoint-sqlite to enable durable graph checkpoints')`.
+- [21](../src/knowledgehub/infrastructure/checkpointing.py#L21) · Sets `path`.
+- [22](../src/knowledgehub/infrastructure/checkpointing.py#L22) · Evaluates `path.parent.mkdir(parents=True, exist_ok=True)`.
+- [23](../src/knowledgehub/infrastructure/checkpointing.py#L23) · Opens a managed context for the enclosed statements.
+- [26](../src/knowledgehub/infrastructure/checkpointing.py#L26) · Sets `saver.serde`.
+- [27](../src/knowledgehub/infrastructure/checkpointing.py#L27) · Evaluates `saver.setup()`.
+- [28](../src/knowledgehub/infrastructure/checkpointing.py#L28) · Evaluates `(yield saver)`.
+
+## [src/knowledgehub/infrastructure/sqlite_store.py](../src/knowledgehub/infrastructure/sqlite_store.py)
+
+- [1](../src/knowledgehub/infrastructure/sqlite_store.py#L1) · Documents the surrounding code.
+- [2](../src/knowledgehub/infrastructure/sqlite_store.py#L2) · Imports `import json`.
+- [3](../src/knowledgehub/infrastructure/sqlite_store.py#L3) · Imports `import sqlite3`.
+- [4](../src/knowledgehub/infrastructure/sqlite_store.py#L4) · Imports `from contextlib import closing, contextmanager`.
+- [5](../src/knowledgehub/infrastructure/sqlite_store.py#L5) · Imports `from datetime import datetime, timezone`.
+- [6](../src/knowledgehub/infrastructure/sqlite_store.py#L6) · Imports `from pathlib import Path`.
+- [7](../src/knowledgehub/infrastructure/sqlite_store.py#L7) · Imports `from knowledgehub.config.settings import get_settings`.
+- [10](../src/knowledgehub/infrastructure/sqlite_store.py#L10) · Defines the class `ReviewStore`.
+- [11](../src/knowledgehub/infrastructure/sqlite_store.py#L11) · Defines the callable `__init__`.
+- [12](../src/knowledgehub/infrastructure/sqlite_store.py#L12) · Sets `self.db_path`.
+- [13](../src/knowledgehub/infrastructure/sqlite_store.py#L13) · Evaluates `self.db_path.parent.mkdir(parents=True, exist_ok=True)`.
+- [14](../src/knowledgehub/infrastructure/sqlite_store.py#L14) · Evaluates `self._initialise()`.
+- [17](../src/knowledgehub/infrastructure/sqlite_store.py#L17) · Defines the callable `_connect`.
+- [18](../src/knowledgehub/infrastructure/sqlite_store.py#L18) · Documents the surrounding code.
+- [19](../src/knowledgehub/infrastructure/sqlite_store.py#L19) · Opens a managed context for the enclosed statements.
+- [20](../src/knowledgehub/infrastructure/sqlite_store.py#L20) · Opens a managed context for the enclosed statements.
+- [21](../src/knowledgehub/infrastructure/sqlite_store.py#L21) · Evaluates `(yield connection)`.
+- [23](../src/knowledgehub/infrastructure/sqlite_store.py#L23) · Defines the callable `_initialise`.
+- [24](../src/knowledgehub/infrastructure/sqlite_store.py#L24) · Opens a managed context for the enclosed statements.
+- [25](../src/knowledgehub/infrastructure/sqlite_store.py#L25) · Evaluates `con.execute('CREATE TABLE IF NOT EXISTS review_requests (\n                request_id TEXT PRIMARY KEY, claim_`.
+- [29](../src/knowledgehub/infrastructure/sqlite_store.py#L29) · Evaluates `con.execute('CREATE TABLE IF NOT EXISTS review_events (\n                event_id INTEGER PRIMARY KEY AUTOINCR`.
+- [33](../src/knowledgehub/infrastructure/sqlite_store.py#L33) · Evaluates `con.execute('CREATE TABLE IF NOT EXISTS claim_assessment_locks (\n                claim_id TEXT PRIMARY KEY, r`.
+- [37](../src/knowledgehub/infrastructure/sqlite_store.py#L37) · Defines the callable `claim_states`.
+- [38](../src/knowledgehub/infrastructure/sqlite_store.py#L38) · Documents the surrounding code.
+- [39](../src/knowledgehub/infrastructure/sqlite_store.py#L39) · Opens a managed context for the enclosed statements.
+- [40](../src/knowledgehub/infrastructure/sqlite_store.py#L40) · Sets `rows`.
+- [43](../src/knowledgehub/infrastructure/sqlite_store.py#L43) · Sets `locks`.
+- [44](../src/knowledgehub/infrastructure/sqlite_store.py#L44) · Sets `priority`.
+- [46](../src/knowledgehub/infrastructure/sqlite_store.py#L46) · Sets `states`.
+- [47](../src/knowledgehub/infrastructure/sqlite_store.py#L47) · Iterates over `rows`.
+- [48](../src/knowledgehub/infrastructure/sqlite_store.py#L48) · Branches on `claim not in states or priority.get(status, 0) >= priority.get(states[claim]['status'], 0)`.
+- [49](../src/knowledgehub/infrastructure/sqlite_store.py#L49) · Sets `states[claim]`.
+- [50](../src/knowledgehub/infrastructure/sqlite_store.py#L50) · Iterates over `locks`.
+- [51](../src/knowledgehub/infrastructure/sqlite_store.py#L51) · Evaluates `states.setdefault(claim, {'request_id': request, 'status': 'assessment_running'})`.
+- [52](../src/knowledgehub/infrastructure/sqlite_store.py#L52) · Returns `states`.
+- [54](../src/knowledgehub/infrastructure/sqlite_store.py#L54) · Defines the callable `reserve_assessment`.
+- [55](../src/knowledgehub/infrastructure/sqlite_store.py#L55) · Documents the surrounding code.
+- [56](../src/knowledgehub/infrastructure/sqlite_store.py#L56) · Opens a managed context for the enclosed statements.
+- [57](../src/knowledgehub/infrastructure/sqlite_store.py#L57) · Evaluates `con.execute('BEGIN IMMEDIATE')`.
+- [58](../src/knowledgehub/infrastructure/sqlite_store.py#L58) · Branches on `con.execute('SELECT 1 FROM review_requests WHERE claim_id=?', (claim_id,)).fetchone()`.
+- [59](../src/knowledgehub/infrastructure/sqlite_store.py#L59) · Raises `ValueError('This claim already has an assessment.')`.
+- [60](../src/knowledgehub/infrastructure/sqlite_store.py#L60) · Branches on `con.execute('SELECT 1 FROM claim_assessment_locks WHERE claim_id=?', (claim_id,)).fetchone()`.
+- [61](../src/knowledgehub/infrastructure/sqlite_store.py#L61) · Raises `ValueError('This claim is already being assessed.')`.
+- [62](../src/knowledgehub/infrastructure/sqlite_store.py#L62) · Branches on `con.execute('SELECT 1 FROM review_requests WHERE request_id=?', (request_id,)).fetchone()`.
+- [63](../src/knowledgehub/infrastructure/sqlite_store.py#L63) · Raises `ValueError('This request ID is already in use.')`.
+- [64](../src/knowledgehub/infrastructure/sqlite_store.py#L64) · Starts an exception-handling block.
+- [65](../src/knowledgehub/infrastructure/sqlite_store.py#L65) · Evaluates `con.execute('INSERT INTO claim_assessment_locks VALUES (?, ?, ?)', (claim_id, request_id, datetime.now(timezon`.
+- [68](../src/knowledgehub/infrastructure/sqlite_store.py#L68) · Raises `ValueError('This request ID is already in use.')`.
+- [70](../src/knowledgehub/infrastructure/sqlite_store.py#L70) · Defines the callable `release_assessment`.
+- [71](../src/knowledgehub/infrastructure/sqlite_store.py#L71) · Opens a managed context for the enclosed statements.
+- [72](../src/knowledgehub/infrastructure/sqlite_store.py#L72) · Evaluates `con.execute('DELETE FROM claim_assessment_locks WHERE claim_id=? AND request_id=?', (claim_id, request_id))`.
+- [75](../src/knowledgehub/infrastructure/sqlite_store.py#L75) · Defines the callable `get_draft`.
+- [76](../src/knowledgehub/infrastructure/sqlite_store.py#L76) · Sets `state`.
+- [77](../src/knowledgehub/infrastructure/sqlite_store.py#L77) · Branches on `not state or state['status'] != 'assessment_generated'`.
+- [78](../src/knowledgehub/infrastructure/sqlite_store.py#L78) · Returns `None`.
+- [79](../src/knowledgehub/infrastructure/sqlite_store.py#L79) · Opens a managed context for the enclosed statements.
+- [80](../src/knowledgehub/infrastructure/sqlite_store.py#L80) · Sets `row`.
+- [85](../src/knowledgehub/infrastructure/sqlite_store.py#L85) · Branches on `row`.
+- [86](../src/knowledgehub/infrastructure/sqlite_store.py#L86) · Returns `{'request_id': row[0], 'assessment': json.loads(row[1]), 'status': 'assessment_generated'}`.
+- [87](../src/knowledgehub/infrastructure/sqlite_store.py#L87) · Returns `None`.
+- [89](../src/knowledgehub/infrastructure/sqlite_store.py#L89) · Defines the callable `begin_decision`.
+- [90](../src/knowledgehub/infrastructure/sqlite_store.py#L90) · Documents the surrounding code.
+- [91](../src/knowledgehub/infrastructure/sqlite_store.py#L91) · Opens a managed context for the enclosed statements.
+- [92](../src/knowledgehub/infrastructure/sqlite_store.py#L92) · Evaluates `con.execute('BEGIN IMMEDIATE')`.
+- [93](../src/knowledgehub/infrastructure/sqlite_store.py#L93) · Sets `row`.
+- [95](../src/knowledgehub/infrastructure/sqlite_store.py#L95) · Branches on `not row or row[1] != 'pending_review'`.
+- [96](../src/knowledgehub/infrastructure/sqlite_store.py#L96) · Raises `ValueError('This review is no longer pending.')`.
+- [97](../src/knowledgehub/infrastructure/sqlite_store.py#L97) · Branches on `con.execute("SELECT 1 FROM review_requests WHERE claim_id=? AND request_id<>? AND status IN ('reviewer_approve`.
+- [102](../src/knowledgehub/infrastructure/sqlite_store.py#L102) · Raises `ValueError('This claim already has a recorded or active decision.')`.
+- [103](../src/knowledgehub/infrastructure/sqlite_store.py#L103) · Sets `latest`.
+- [107](../src/knowledgehub/infrastructure/sqlite_store.py#L107) · Branches on `latest[0] != request_id`.
+- [108](../src/knowledgehub/infrastructure/sqlite_store.py#L108) · Raises `ValueError('A newer review exists for this claim.')`.
+- [109](../src/knowledgehub/infrastructure/sqlite_store.py#L109) · Evaluates `con.execute("UPDATE review_requests SET status='decision_processing' WHERE request_id=?", (request_id,))`.
+- [111](../src/knowledgehub/infrastructure/sqlite_store.py#L111) · Defines the callable `cancel_decision`.
+- [112](../src/knowledgehub/infrastructure/sqlite_store.py#L112) · Opens a managed context for the enclosed statements.
+- [113](../src/knowledgehub/infrastructure/sqlite_store.py#L113) · Evaluates `con.execute("UPDATE review_requests SET status='pending_review' WHERE request_id=? AND status='decision_proces`.
+- [116](../src/knowledgehub/infrastructure/sqlite_store.py#L116) · Defines the callable `reset_workspace`.
+- [117](../src/knowledgehub/infrastructure/sqlite_store.py#L117) · Documents the surrounding code.
+- [118](../src/knowledgehub/infrastructure/sqlite_store.py#L118) · Opens a managed context for the enclosed statements.
+- [119](../src/knowledgehub/infrastructure/sqlite_store.py#L119) · Evaluates `con.execute('BEGIN IMMEDIATE')`.
+- [120](../src/knowledgehub/infrastructure/sqlite_store.py#L120) · Branches on `con.execute('SELECT 1 FROM claim_assessment_locks LIMIT 1').fetchone() or con.execute("SELECT 1 FROM review_re`.
+- [122](../src/knowledgehub/infrastructure/sqlite_store.py#L122) · Raises `ValueError('Wait for active assessments or reviews to finish before resetting.')`.
+- [123](../src/knowledgehub/infrastructure/sqlite_store.py#L123) · Sets `existing`.
+- [124](../src/knowledgehub/infrastructure/sqlite_store.py#L124) · Iterates over `('review_events', 'review_requests', 'writes', 'checkpoints', 'checkpoint_blobs', 'checkpoint_w`.
+- [126](../src/knowledgehub/infrastructure/sqlite_store.py#L126) · Branches on `table in existing`.
+- [127](../src/knowledgehub/infrastructure/sqlite_store.py#L127) · Evaluates `con.execute(f'DELETE FROM "{table}"')`.
+- [129](../src/knowledgehub/infrastructure/sqlite_store.py#L129) · Defines the callable `create_request`.
+- [137](../src/knowledgehub/infrastructure/sqlite_store.py#L137) · Opens a managed context for the enclosed statements.
+- [138](../src/knowledgehub/infrastructure/sqlite_store.py#L138) · Sets `existing`.
+- [142](../src/knowledgehub/infrastructure/sqlite_store.py#L142) · Branches on `existing`.
+- [145](../src/knowledgehub/infrastructure/sqlite_store.py#L145) · Branches on `existing[0] != claim_id`.
+- [146](../src/knowledgehub/infrastructure/sqlite_store.py#L146) · Raises `ValueError('Request ID is already associated with another claim')`.
+- [147](../src/knowledgehub/infrastructure/sqlite_store.py#L147) · Returns `None`.
+- [148](../src/knowledgehub/infrastructure/sqlite_store.py#L148) · Evaluates `con.execute('INSERT INTO review_requests VALUES (?, ?, ?, ?, ?)', (request_id, claim_id, status, json.dumps(as`.
+- [153](../src/knowledgehub/infrastructure/sqlite_store.py#L153) · Defines the callable `submit_for_review`.
+- [154](../src/knowledgehub/infrastructure/sqlite_store.py#L154) · Documents the surrounding code.
+- [155](../src/knowledgehub/infrastructure/sqlite_store.py#L155) · Opens a managed context for the enclosed statements.
+- [156](../src/knowledgehub/infrastructure/sqlite_store.py#L156) · Evaluates `con.execute('BEGIN IMMEDIATE')`.
+- [157](../src/knowledgehub/infrastructure/sqlite_store.py#L157) · Sets `row`.
+- [161](../src/knowledgehub/infrastructure/sqlite_store.py#L161) · Branches on `not row`.
+- [162](../src/knowledgehub/infrastructure/sqlite_store.py#L162) · Raises `ValueError('Generated assessment was not found')`.
+- [163](../src/knowledgehub/infrastructure/sqlite_store.py#L163) · Sets `current_status`.
+- [164](../src/knowledgehub/infrastructure/sqlite_store.py#L164) · Branches on `current_status == 'pending_review'`.
+- [165](../src/knowledgehub/infrastructure/sqlite_store.py#L165) · Returns `current_status`.
+- [166](../src/knowledgehub/infrastructure/sqlite_store.py#L166) · Branches on `current_status != 'assessment_generated'`.
+- [167](../src/knowledgehub/infrastructure/sqlite_store.py#L167) · Raises `ValueError('Only a newly generated assessment can be sent for review')`.
+- [168](../src/knowledgehub/infrastructure/sqlite_store.py#L168) · Branches on `con.execute("SELECT 1 FROM review_requests WHERE claim_id=? AND request_id<>? AND status IN ('pending_review',`.
+- [173](../src/knowledgehub/infrastructure/sqlite_store.py#L173) · Raises `ValueError('This claim already has a review in progress or a recorded decision.')`.
+- [174](../src/knowledgehub/infrastructure/sqlite_store.py#L174) · Evaluates `con.execute("UPDATE review_requests SET status='pending_review' WHERE request_id=?", (request_id,))`.
+- [178](../src/knowledgehub/infrastructure/sqlite_store.py#L178) · Returns `'pending_review'`.
+- [180](../src/knowledgehub/infrastructure/sqlite_store.py#L180) · Defines the callable `list_pending_requests`.
+- [181](../src/knowledgehub/infrastructure/sqlite_store.py#L181) · Documents the surrounding code.
+- [182](../src/knowledgehub/infrastructure/sqlite_store.py#L182) · Opens a managed context for the enclosed statements.
+- [183](../src/knowledgehub/infrastructure/sqlite_store.py#L183) · Sets `rows`.
+- [192](../src/knowledgehub/infrastructure/sqlite_store.py#L192) · Returns `[{'request_id': request_id, 'claim_id': claim_id, 'status': status, 'assessment': json.loads(assessment_json),`.
+- [203](../src/knowledgehub/infrastructure/sqlite_store.py#L203) · Defines the callable `list_workflow_tracking`.
+- [204](../src/knowledgehub/infrastructure/sqlite_store.py#L204) · Documents the surrounding code.
+- [205](../src/knowledgehub/infrastructure/sqlite_store.py#L205) · Opens a managed context for the enclosed statements.
+- [206](../src/knowledgehub/infrastructure/sqlite_store.py#L206) · Sets `rows`.
+- [210](../src/knowledgehub/infrastructure/sqlite_store.py#L210) · Sets `event_rows`.
+- [215](../src/knowledgehub/infrastructure/sqlite_store.py#L215) · Sets `events_by_request`.
+- [216](../src/knowledgehub/infrastructure/sqlite_store.py#L216) · Iterates over `event_rows`.
+- [217](../src/knowledgehub/infrastructure/sqlite_store.py#L217) · Evaluates `events_by_request.setdefault(request_id, []).append({'actor_role': actor_role, 'decision': decision, 'reason':`.
+- [226](../src/knowledgehub/infrastructure/sqlite_store.py#L226) · Returns `[{'request_id': request_id, 'claim_id': claim_id, 'status': status, 'assessment': json.loads(assessment_json),`.
+- [238](../src/knowledgehub/infrastructure/sqlite_store.py#L238) · Defines the callable `record_decision`.
+- [239](../src/knowledgehub/infrastructure/sqlite_store.py#L239) · Branches on `actor_role != 'claims_reviewer'`.
+- [240](../src/knowledgehub/infrastructure/sqlite_store.py#L240) · Raises `PermissionError('Only claims reviewers may record review decisions')`.
+- [241](../src/knowledgehub/infrastructure/sqlite_store.py#L241) · Branches on `decision not in {'approve', 'override', 'request_more_information'}`.
+- [242](../src/knowledgehub/infrastructure/sqlite_store.py#L242) · Raises `ValueError('Unsupported reviewer decision')`.
+- [243](../src/knowledgehub/infrastructure/sqlite_store.py#L243) · Branches on `decision == 'override' and (not (reason and reason.strip()))`.
+- [244](../src/knowledgehub/infrastructure/sqlite_store.py#L244) · Raises `ValueError('An override requires a reason')`.
+- [245](../src/knowledgehub/infrastructure/sqlite_store.py#L245) · Opens a managed context for the enclosed statements.
+- [246](../src/knowledgehub/infrastructure/sqlite_store.py#L246) · Sets `exists`.
+- [249](../src/knowledgehub/infrastructure/sqlite_store.py#L249) · Branches on `not exists`.
+- [250](../src/knowledgehub/infrastructure/sqlite_store.py#L250) · Raises `ValueError('Review request does not exist')`.
+- [251](../src/knowledgehub/infrastructure/sqlite_store.py#L251) · Branches on `exists[0] not in {'pending_review', 'decision_processing'}`.
+- [252](../src/knowledgehub/infrastructure/sqlite_store.py#L252) · Raises `ValueError('Review request is no longer pending')`.
+- [253](../src/knowledgehub/infrastructure/sqlite_store.py#L253) · Evaluates `con.execute('INSERT INTO review_events(request_id, actor_role, decision, reason, created_at) VALUES (?, ?, ?, `.
+- [257](../src/knowledgehub/infrastructure/sqlite_store.py#L257) · Sets `new_status`.
+- [262](../src/knowledgehub/infrastructure/sqlite_store.py#L262) · Evaluates `con.execute('UPDATE review_requests SET status=? WHERE request_id=?', (new_status, request_id))`.
+
+## [src/knowledgehub/ingestion/__init__.py](../src/knowledgehub/ingestion/__init__.py)
+
+- [1](../src/knowledgehub/ingestion/__init__.py#L1) · Documents the surrounding code.
+
+## [src/knowledgehub/ingestion/chunking.py](../src/knowledgehub/ingestion/chunking.py)
+
+- [1](../src/knowledgehub/ingestion/chunking.py#L1) · Documents the surrounding code.
+- [2](../src/knowledgehub/ingestion/chunking.py#L2) · Imports `from hashlib import sha256`.
+- [4](../src/knowledgehub/ingestion/chunking.py#L4) · Imports `from knowledgehub.config.settings import get_settings`.
+- [5](../src/knowledgehub/ingestion/chunking.py#L5) · Imports `from knowledgehub.core.exceptions import ConfigurationError`.
+- [8](../src/knowledgehub/ingestion/chunking.py#L8) · Defines the callable `chunk_documents`.
+- [9](../src/knowledgehub/ingestion/chunking.py#L9) · Documents the surrounding code.
+- [15](../src/knowledgehub/ingestion/chunking.py#L15) · Sets `settings`.
+- [16](../src/knowledgehub/ingestion/chunking.py#L16) · Sets `size`.
+- [17](../src/knowledgehub/ingestion/chunking.py#L17) · Sets `overlap`.
+- [18](../src/knowledgehub/ingestion/chunking.py#L18) · Branches on `size <= 0 or overlap < 0 or overlap >= size`.
+- [19](../src/knowledgehub/ingestion/chunking.py#L19) · Raises `ValueError('Require chunk_size > chunk_overlap >= 0')`.
+- [21](../src/knowledgehub/ingestion/chunking.py#L21) · Starts an exception-handling block.
+- [22](../src/knowledgehub/ingestion/chunking.py#L22) · Imports `from langchain_text_splitters import RecursiveCharacterTextSplitter`.
+- [24](../src/knowledgehub/ingestion/chunking.py#L24) · Raises `ConfigurationError('Install langchain-text-splitters to chunk documents', error_code='LANGCHAIN_SPLI`.
+- [29](../src/knowledgehub/ingestion/chunking.py#L29) · Sets `splitter`.
+- [35](../src/knowledgehub/ingestion/chunking.py#L35) · Sets `chunks`.
+- [37](../src/knowledgehub/ingestion/chunking.py#L37) · Iterates over `chunks`.
+- [38](../src/knowledgehub/ingestion/chunking.py#L38) · Sets `metadata`.
+- [39](../src/knowledgehub/ingestion/chunking.py#L39) · Sets `document_id`.
+- [40](../src/knowledgehub/ingestion/chunking.py#L40) · Sets `page`.
+- [41](../src/knowledgehub/ingestion/chunking.py#L41) · Sets `start_index`.
+- [42](../src/knowledgehub/ingestion/chunking.py#L42) · Sets `identity`.
+- [43](../src/knowledgehub/ingestion/chunking.py#L43) · Sets `chunk.metadata`.
+- [48](../src/knowledgehub/ingestion/chunking.py#L48) · Returns `chunks`.
+
+## [src/knowledgehub/ingestion/document_loader.py](../src/knowledgehub/ingestion/document_loader.py)
+
+- [1](../src/knowledgehub/ingestion/document_loader.py#L1) · Documents the surrounding code.
+- [7](../src/knowledgehub/ingestion/document_loader.py#L7) · Imports `from pathlib import Path`.
+- [9](../src/knowledgehub/ingestion/document_loader.py#L9) · Imports `from knowledgehub.config.settings import get_settings`.
+- [10](../src/knowledgehub/ingestion/document_loader.py#L10) · Imports `from knowledgehub.core.exceptions import ConfigurationError`.
+- [11](../src/knowledgehub/ingestion/document_loader.py#L11) · Imports `from knowledgehub.services.data_repository import DataRepository`.
+- [14](../src/knowledgehub/ingestion/document_loader.py#L14) · Defines the callable `load_pdf_documents`.
+- [15](../src/knowledgehub/ingestion/document_loader.py#L15) · Documents the surrounding code.
+- [16](../src/knowledgehub/ingestion/document_loader.py#L16) · Starts an exception-handling block.
+- [17](../src/knowledgehub/ingestion/document_loader.py#L17) · Imports `from pypdf import PdfReader`.
+- [18](../src/knowledgehub/ingestion/document_loader.py#L18) · Imports `from langchain_core.documents import Document`.
+- [20](../src/knowledgehub/ingestion/document_loader.py#L20) · Raises `ConfigurationError('Install pypdf and langchain-core to load PDF text', error_code='PDF_LOADER_DEPEN`.
+- [25](../src/knowledgehub/ingestion/document_loader.py#L25) · Sets `root`.
+- [26](../src/knowledgehub/ingestion/document_loader.py#L26) · Sets `metadata_rows`.
+- [27](../src/knowledgehub/ingestion/document_loader.py#L27) · Sets `loaded_documents`.
+- [29](../src/knowledgehub/ingestion/document_loader.py#L29) · Iterates over `metadata_rows`.
+- [30](../src/knowledgehub/ingestion/document_loader.py#L30) · Branches on `not metadata.file_pdf`.
+- [31](../src/knowledgehub/ingestion/document_loader.py#L31) · Raises `ValueError(f'Metadata for {metadata.document_id} does not declare file_pdf')`.
+- [34](../src/knowledgehub/ingestion/document_loader.py#L34) · Sets `pdf_path`.
+- [35](../src/knowledgehub/ingestion/document_loader.py#L35) · Branches on `not pdf_path.is_file()`.
+- [36](../src/knowledgehub/ingestion/document_loader.py#L36) · Raises `FileNotFoundError(f'PDF for {metadata.document_id} was not found: {pdf_path}')`.
+- [40](../src/knowledgehub/ingestion/document_loader.py#L40) · Sets `reader`.
+- [41](../src/knowledgehub/ingestion/document_loader.py#L41) · Sets `canonical_metadata`.
+- [42](../src/knowledgehub/ingestion/document_loader.py#L42) · Iterates over `enumerate(reader.pages, start=1)`.
+- [43](../src/knowledgehub/ingestion/document_loader.py#L43) · Sets `text`.
+- [44](../src/knowledgehub/ingestion/document_loader.py#L44) · Branches on `not text`.
+- [45](../src/knowledgehub/ingestion/document_loader.py#L45) · Runs a Continue statement.
+- [46](../src/knowledgehub/ingestion/document_loader.py#L46) · Evaluates `loaded_documents.append(Document(page_content=text, metadata={**canonical_metadata, 'page': page_number, 'file`.
+- [57](../src/knowledgehub/ingestion/document_loader.py#L57) · Returns `loaded_documents`.
+
+## [src/knowledgehub/ingestion/pipeline.py](../src/knowledgehub/ingestion/pipeline.py)
+
+- [1](../src/knowledgehub/ingestion/pipeline.py#L1) · Documents the surrounding code.
+- [2](../src/knowledgehub/ingestion/pipeline.py#L2) · Imports `from knowledgehub.config.settings import get_settings`.
+- [3](../src/knowledgehub/ingestion/pipeline.py#L3) · Imports `from knowledgehub.ingestion.document_loader import load_pdf_documents`.
+- [4](../src/knowledgehub/ingestion/pipeline.py#L4) · Imports `from knowledgehub.ingestion.chunking import chunk_documents`.
+- [5](../src/knowledgehub/ingestion/pipeline.py#L5) · Imports `from knowledgehub.retrieval.vector_store import ChromaVectorStore`.
+- [8](../src/knowledgehub/ingestion/pipeline.py#L8) · Defines the callable `run_ingestion`.
+- [9](../src/knowledgehub/ingestion/pipeline.py#L9) · Sets `pages`.
+- [10](../src/knowledgehub/ingestion/pipeline.py#L10) · Sets `chunks`.
+- [11](../src/knowledgehub/ingestion/pipeline.py#L11) · Sets `store`.
+- [12](../src/knowledgehub/ingestion/pipeline.py#L12) · Returns `{'pages_loaded': len(pages), 'chunks_created': len(chunks), 'collection': get_settings().chroma_collection_nam`.
+
+## [src/knowledgehub/retrieval/__init__.py](../src/knowledgehub/retrieval/__init__.py)
+
+- [1](../src/knowledgehub/retrieval/__init__.py#L1) · Documents the surrounding code.
+
+## [src/knowledgehub/retrieval/bm25.py](../src/knowledgehub/retrieval/bm25.py)
+
+- [1](../src/knowledgehub/retrieval/bm25.py#L1) · Documents the surrounding code.
+- [2](../src/knowledgehub/retrieval/bm25.py#L2) · Imports `from knowledgehub.core.exceptions import ConfigurationError`.
+- [5](../src/knowledgehub/retrieval/bm25.py#L5) · Defines the callable `build_bm25_retriever`.
+- [6](../src/knowledgehub/retrieval/bm25.py#L6) · Documents the surrounding code.
+- [11](../src/knowledgehub/retrieval/bm25.py#L11) · Branches on `not documents`.
+- [12](../src/knowledgehub/retrieval/bm25.py#L12) · Raises `ValueError('BM25 requires at least one authorized Document')`.
+- [13](../src/knowledgehub/retrieval/bm25.py#L13) · Starts an exception-handling block.
+- [14](../src/knowledgehub/retrieval/bm25.py#L14) · Imports `from langchain_community.retrievers import BM25Retriever`.
+- [16](../src/knowledgehub/retrieval/bm25.py#L16) · Raises `ConfigurationError('Install langchain-community and rank-bm25 for BM25 retrieval', error_code='BM25_`.
+- [21](../src/knowledgehub/retrieval/bm25.py#L21) · Returns `BM25Retriever.from_documents(documents, k=top_k)`.
+
+## [src/knowledgehub/retrieval/dense.py](../src/knowledgehub/retrieval/dense.py)
+
+- [1](../src/knowledgehub/retrieval/dense.py#L1) · Documents the surrounding code.
+- [4](../src/knowledgehub/retrieval/dense.py#L4) · Defines the callable `build_dense_retriever`.
+- [12](../src/knowledgehub/retrieval/dense.py#L12) · Documents the surrounding code.
+- [13](../src/knowledgehub/retrieval/dense.py#L13) · Sets `metadata_filter`.
+- [15](../src/knowledgehub/retrieval/dense.py#L15) · Branches on `strategy == 'mmr'`.
+- [16](../src/knowledgehub/retrieval/dense.py#L16) · Sets `search_kwargs`.
+- [22](../src/knowledgehub/retrieval/dense.py#L22) · Returns `store.as_retriever(search_type='mmr', search_kwargs=search_kwargs)`.
+- [24](../src/knowledgehub/retrieval/dense.py#L24) · Branches on `strategy not in {'dense', 'threshold'}`.
+- [25](../src/knowledgehub/retrieval/dense.py#L25) · Raises `ValueError("Dense strategy must be 'dense', 'mmr' or 'threshold'")`.
+- [27](../src/knowledgehub/retrieval/dense.py#L27) · Sets `search_kwargs`.
+- [28](../src/knowledgehub/retrieval/dense.py#L28) · Sets `search_type`.
+- [29](../src/knowledgehub/retrieval/dense.py#L29) · Branches on `strategy == 'threshold'`.
+- [30](../src/knowledgehub/retrieval/dense.py#L30) · Branches on `score_threshold is None`.
+- [31](../src/knowledgehub/retrieval/dense.py#L31) · Raises `ValueError('score_threshold is required for threshold retrieval')`.
+- [32](../src/knowledgehub/retrieval/dense.py#L32) · Sets `search_type`.
+- [33](../src/knowledgehub/retrieval/dense.py#L33) · Sets `search_kwargs['score_threshold']`.
+- [35](../src/knowledgehub/retrieval/dense.py#L35) · Returns `store.as_retriever(search_type=search_type, search_kwargs=search_kwargs)`.
+
+## [src/knowledgehub/retrieval/gemini_client.py](../src/knowledgehub/retrieval/gemini_client.py)
+
+- [1](../src/knowledgehub/retrieval/gemini_client.py#L1) · Documents the surrounding code.
+- [2](../src/knowledgehub/retrieval/gemini_client.py#L2) · Imports `from knowledgehub.config.settings import get_settings`.
+- [3](../src/knowledgehub/retrieval/gemini_client.py#L3) · Imports `from knowledgehub.core.exceptions import ConfigurationError`.
+- [6](../src/knowledgehub/retrieval/gemini_client.py#L6) · Defines the callable `get_chat_model`.
+- [7](../src/knowledgehub/retrieval/gemini_client.py#L7) · Sets `settings`.
+- [8](../src/knowledgehub/retrieval/gemini_client.py#L8) · Branches on `not settings.gemini_api_key`.
+- [9](../src/knowledgehub/retrieval/gemini_client.py#L9) · Raises `ConfigurationError('GEMINI_API_KEY is not configured', error_code='GEMINI_KEY_MISSING')`.
+- [13](../src/knowledgehub/retrieval/gemini_client.py#L13) · Starts an exception-handling block.
+- [14](../src/knowledgehub/retrieval/gemini_client.py#L14) · Imports `from langchain_google_genai import ChatGoogleGenerativeAI`.
+- [16](../src/knowledgehub/retrieval/gemini_client.py#L16) · Raises `ConfigurationError('Install langchain-google-genai to call Gemini', error_code='GEMINI_DEPENDENCY_MI`.
+- [23](../src/knowledgehub/retrieval/gemini_client.py#L23) · Sets `timeout_ms`.
+- [25](../src/knowledgehub/retrieval/gemini_client.py#L25) · Sets `sampling`.
+- [26](../src/knowledgehub/retrieval/gemini_client.py#L26) · Returns `ChatGoogleGenerativeAI(model=settings.gemini_model, api_key=settings.gemini_api_key.get_secret_value(), client`.
+- [34](../src/knowledgehub/retrieval/gemini_client.py#L34) · Defines the callable `with_gemini_retry`.
+- [35](../src/knowledgehub/retrieval/gemini_client.py#L35) · Documents the surrounding code.
+- [36](../src/knowledgehub/retrieval/gemini_client.py#L36) · Sets `settings`.
+- [37](../src/knowledgehub/retrieval/gemini_client.py#L37) · Sets `retry_types`.
+- [38](../src/knowledgehub/retrieval/gemini_client.py#L38) · Starts an exception-handling block.
+- [39](../src/knowledgehub/retrieval/gemini_client.py#L39) · Imports `import langchain_google_genai as google_integration`.
+- [40](../src/knowledgehub/retrieval/gemini_client.py#L40) · Sets `provider_errors`.
+- [50](../src/knowledgehub/retrieval/gemini_client.py#L50) · Sets `retry_types`.
+- [53](../src/knowledgehub/retrieval/gemini_client.py#L53) · Runs a Pass statement.
+- [55](../src/knowledgehub/retrieval/gemini_client.py#L55) · Returns `runnable.with_retry(retry_if_exception_type=retry_types, stop_after_attempt=settings.max_retries + 1, wait_exp`.
+
+## [src/knowledgehub/retrieval/hybrid.py](../src/knowledgehub/retrieval/hybrid.py)
+
+- [1](../src/knowledgehub/retrieval/hybrid.py#L1) · Documents the surrounding code.
+- [2](../src/knowledgehub/retrieval/hybrid.py#L2) · Imports `from knowledgehub.core.exceptions import ConfigurationError`.
+- [3](../src/knowledgehub/retrieval/hybrid.py#L3) · Imports `from knowledgehub.retrieval.bm25 import build_bm25_retriever`.
+- [6](../src/knowledgehub/retrieval/hybrid.py#L6) · Defines the callable `build_ensemble_retriever`.
+- [7](../src/knowledgehub/retrieval/hybrid.py#L7) · Documents the surrounding code.
+- [8](../src/knowledgehub/retrieval/hybrid.py#L8) · Branches on `len(retrievers) < 2`.
+- [9](../src/knowledgehub/retrieval/hybrid.py#L9) · Raises `ValueError('Ensemble retrieval requires at least two retrievers')`.
+- [10](../src/knowledgehub/retrieval/hybrid.py#L10) · Starts an exception-handling block.
+- [11](../src/knowledgehub/retrieval/hybrid.py#L11) · Imports `from langchain_classic.retrievers import EnsembleRetriever`.
+- [13](../src/knowledgehub/retrieval/hybrid.py#L13) · Raises `ConfigurationError('Install langchain-classic for EnsembleRetriever', error_code='ENSEMBLE_DEPENDENC`.
+- [17](../src/knowledgehub/retrieval/hybrid.py#L17) · Sets `selected_weights`.
+- [18](../src/knowledgehub/retrieval/hybrid.py#L18) · Branches on `len(selected_weights) != len(retrievers)`.
+- [19](../src/knowledgehub/retrieval/hybrid.py#L19) · Raises `ValueError('Each retriever must have exactly one weight')`.
+- [20](../src/knowledgehub/retrieval/hybrid.py#L20) · Returns `EnsembleRetriever(retrievers=list(retrievers), weights=selected_weights, id_key='chunk_id', c=60)`.
+- [28](../src/knowledgehub/retrieval/hybrid.py#L28) · Defines the callable `build_hybrid_retriever`.
+- [35](../src/knowledgehub/retrieval/hybrid.py#L35) · Documents the surrounding code.
+- [39](../src/knowledgehub/retrieval/hybrid.py#L39) · Branches on `not authorized_documents`.
+- [40](../src/knowledgehub/retrieval/hybrid.py#L40) · Returns `dense_retriever`.
+- [41](../src/knowledgehub/retrieval/hybrid.py#L41) · Sets `sparse_retriever`.
+- [42](../src/knowledgehub/retrieval/hybrid.py#L42) · Returns `build_ensemble_retriever([dense_retriever, sparse_retriever], weights=weights)`.
+- [48](../src/knowledgehub/retrieval/hybrid.py#L48) · Defines the callable `build_multi_query_retriever`.
+- [49](../src/knowledgehub/retrieval/hybrid.py#L49) · Documents the surrounding code.
+- [50](../src/knowledgehub/retrieval/hybrid.py#L50) · Starts an exception-handling block.
+- [51](../src/knowledgehub/retrieval/hybrid.py#L51) · Imports `from langchain_classic.retrievers import MultiQueryRetriever`.
+- [53](../src/knowledgehub/retrieval/hybrid.py#L53) · Raises `ConfigurationError('Install langchain-classic for MultiQueryRetriever', error_code='MULTI_QUERY_DEPE`.
+- [57](../src/knowledgehub/retrieval/hybrid.py#L57) · Returns `MultiQueryRetriever.from_llm(retriever=base_retriever, llm=llm, include_original=True)`.
+
+## [src/knowledgehub/retrieval/local_search.py](../src/knowledgehub/retrieval/local_search.py)
+
+- [1](../src/knowledgehub/retrieval/local_search.py#L1) · Documents the surrounding code.
+- [3](../src/knowledgehub/retrieval/local_search.py#L3) · Imports `from functools import lru_cache`.
+- [4](../src/knowledgehub/retrieval/local_search.py#L4) · Imports `import re`.
+- [6](../src/knowledgehub/retrieval/local_search.py#L6) · Imports `from knowledgehub.ingestion.chunking import chunk_documents`.
+- [7](../src/knowledgehub/retrieval/local_search.py#L7) · Imports `from knowledgehub.ingestion.document_loader import load_pdf_documents`.
+- [8](../src/knowledgehub/retrieval/local_search.py#L8) · Imports `from knowledgehub.security.access_control import filter_accessible_documents`.
+- [10](../src/knowledgehub/retrieval/local_search.py#L10) · Sets `_STOP_WORDS`.
+- [15](../src/knowledgehub/retrieval/local_search.py#L15) · Sets `_WORD_FORMS`.
+- [19](../src/knowledgehub/retrieval/local_search.py#L19) · Defines the callable `_tokens`.
+- [20](../src/knowledgehub/retrieval/local_search.py#L20) · Returns `[_WORD_FORMS.get(word, word) for word in re.findall('[a-z0-9]+', text.lower()) if word not in _STOP_WORDS]`.
+- [25](../src/knowledgehub/retrieval/local_search.py#L25) · Defines the callable `_local_chunks`.
+- [26](../src/knowledgehub/retrieval/local_search.py#L26) · Returns `chunk_documents(load_pdf_documents())`.
+- [29](../src/knowledgehub/retrieval/local_search.py#L29) · Defines the callable `retrieve_local_documents`.
+- [30](../src/knowledgehub/retrieval/local_search.py#L30) · Documents the surrounding code.
+- [31](../src/knowledgehub/retrieval/local_search.py#L31) · Imports `from rank_bm25 import BM25Okapi`.
+- [33](../src/knowledgehub/retrieval/local_search.py#L33) · Sets `documents`.
+- [34](../src/knowledgehub/retrieval/local_search.py#L34) · Sets `terms`.
+- [35](../src/knowledgehub/retrieval/local_search.py#L35) · Branches on `not documents or not terms`.
+- [36](../src/knowledgehub/retrieval/local_search.py#L36) · Returns `[]`.
+- [37](../src/knowledgehub/retrieval/local_search.py#L37) · Sets `corpus`.
+- [38](../src/knowledgehub/retrieval/local_search.py#L38) · Sets `scores`.
+- [39](../src/knowledgehub/retrieval/local_search.py#L39) · Sets `ranked`.
+- [40](../src/knowledgehub/retrieval/local_search.py#L40) · Returns `[documents[i] for i in ranked if scores[i] > 0][:limit]`.
+- [43](../src/knowledgehub/retrieval/local_search.py#L43) · Defines the callable `search_excerpts`.
+- [44](../src/knowledgehub/retrieval/local_search.py#L44) · Documents the surrounding code.
+- [45](../src/knowledgehub/retrieval/local_search.py#L45) · Sets `documents`.
+- [46](../src/knowledgehub/retrieval/local_search.py#L46) · Returns `excerpt_citations(question, documents, limit)`.
+- [49](../src/knowledgehub/retrieval/local_search.py#L49) · Defines the callable `excerpt_citations`.
+- [50](../src/knowledgehub/retrieval/local_search.py#L50) · Documents the surrounding code.
+- [51](../src/knowledgehub/retrieval/local_search.py#L51) · Sets `terms`.
+- [52](../src/knowledgehub/retrieval/local_search.py#L52) · Branches on `not terms`.
+- [53](../src/knowledgehub/retrieval/local_search.py#L53) · Returns `[]`.
+- [54](../src/knowledgehub/retrieval/local_search.py#L54) · Sets `documents`.
+- [55](../src/knowledgehub/retrieval/local_search.py#L55) · Sets `named_documents`.
+- [59](../src/knowledgehub/retrieval/local_search.py#L59) · Branches on `named_documents`.
+- [60](../src/knowledgehub/retrieval/local_search.py#L60) · Sets `documents`.
+- [61](../src/knowledgehub/retrieval/local_search.py#L61) · Sets `candidates`.
+- [62](../src/knowledgehub/retrieval/local_search.py#L62) · Iterates over `documents`.
+- [63](../src/knowledgehub/retrieval/local_search.py#L63) · Sets `metadata`.
+- [64](../src/knowledgehub/retrieval/local_search.py#L64) · Sets `title_terms`.
+- [67](../src/knowledgehub/retrieval/local_search.py#L67) · Sets `sections`.
+- [68](../src/knowledgehub/retrieval/local_search.py#L68) · Iterates over `sections`.
+- [69](../src/knowledgehub/retrieval/local_search.py#L69) · Sets `sentences`.
+- [70](../src/knowledgehub/retrieval/local_search.py#L70) · Iterates over `range(len(sentences))`.
+- [71](../src/knowledgehub/retrieval/local_search.py#L71) · Sets `passage`.
+- [72](../src/knowledgehub/retrieval/local_search.py#L72) · Branches on `len(passage) > 500`.
+- [73](../src/knowledgehub/retrieval/local_search.py#L73) · Sets `passage`.
+- [74](../src/knowledgehub/retrieval/local_search.py#L74) · Sets `words`.
+- [75](../src/knowledgehub/retrieval/local_search.py#L75) · Sets `overlap`.
+- [76](../src/knowledgehub/retrieval/local_search.py#L76) · Branches on `len(passage.split()) < 8 or not overlap`.
+- [77](../src/knowledgehub/retrieval/local_search.py#L77) · Runs a Continue statement.
+- [78](../src/knowledgehub/retrieval/local_search.py#L78) · Sets `score`.
+- [79](../src/knowledgehub/retrieval/local_search.py#L79) · Evaluates `candidates.append((score, metadata, passage))`.
+- [80](../src/knowledgehub/retrieval/local_search.py#L80) · Sets `citations`.
+- [81](../src/knowledgehub/retrieval/local_search.py#L81) · Sets `seen`.
+- [82](../src/knowledgehub/retrieval/local_search.py#L82) · Iterates over `sorted(candidates, key=lambda item: item[0], reverse=True)`.
+- [83](../src/knowledgehub/retrieval/local_search.py#L83) · Branches on `any((quote in previous or previous in quote for previous in seen))`.
+- [84](../src/knowledgehub/retrieval/local_search.py#L84) · Runs a Continue statement.
+- [85](../src/knowledgehub/retrieval/local_search.py#L85) · Evaluates `citations.append({'document_id': metadata.get('document_id'), 'title': metadata.get('title'), 'source_type': m`.
+- [93](../src/knowledgehub/retrieval/local_search.py#L93) · Evaluates `seen.append(quote)`.
+- [94](../src/knowledgehub/retrieval/local_search.py#L94) · Branches on `len(citations) >= limit`.
+- [95](../src/knowledgehub/retrieval/local_search.py#L95) · Runs a Break statement.
+- [96](../src/knowledgehub/retrieval/local_search.py#L96) · Returns `citations`.
+- [99](../src/knowledgehub/retrieval/local_search.py#L99) · Defines the callable `answer_from_citations`.
+- [100](../src/knowledgehub/retrieval/local_search.py#L100) · Branches on `citations`.
+- [101](../src/knowledgehub/retrieval/local_search.py#L101) · Sets `answer`.
+- [106](../src/knowledgehub/retrieval/local_search.py#L106) · Sets `answer`.
+- [107](../src/knowledgehub/retrieval/local_search.py#L107) · Returns `{'answer': answer, 'citations': citations, 'abstained': not bool(citations), 'citation_valid': True, 'retrieve`.
+- [118](../src/knowledgehub/retrieval/local_search.py#L118) · Defines the callable `local_answer`.
+- [119](../src/knowledgehub/retrieval/local_search.py#L119) · Sets `citations`.
+- [120](../src/knowledgehub/retrieval/local_search.py#L120) · Returns `answer_from_citations(citations, 'Gemini is unavailable. Showing matching source passages from local documents`.
+
+## [src/knowledgehub/retrieval/rag.py](../src/knowledgehub/retrieval/rag.py)
+
+- [1](../src/knowledgehub/retrieval/rag.py#L1) · Documents the surrounding code.
+- [2](../src/knowledgehub/retrieval/rag.py#L2) · Imports `import re`.
+- [3](../src/knowledgehub/retrieval/rag.py#L3) · Imports `import unicodedata`.
+- [4](../src/knowledgehub/retrieval/rag.py#L4) · Imports `from knowledgehub.core.exceptions import ConfigurationError, ExternalServiceError`.
+- [5](../src/knowledgehub/retrieval/rag.py#L5) · Imports `from knowledgehub.config.settings import get_settings`.
+- [6](../src/knowledgehub/retrieval/rag.py#L6) · Imports `from knowledgehub.retrieval.vector_store import ChromaVectorStore`.
+- [7](../src/knowledgehub/retrieval/rag.py#L7) · Imports `from knowledgehub.retrieval.gemini_client import get_chat_model, with_gemini_retry`.
+- [8](../src/knowledgehub/retrieval/rag.py#L8) · Imports `from knowledgehub.retrieval.bm25 import build_bm25_retriever`.
+- [9](../src/knowledgehub/retrieval/rag.py#L9) · Imports `from knowledgehub.retrieval.dense import build_dense_retriever`.
+- [10](../src/knowledgehub/retrieval/rag.py#L10) · Imports `from knowledgehub.retrieval.hybrid import build_hybrid_retriever, build_multi_query_retriever`.
+- [14](../src/knowledgehub/retrieval/rag.py#L14) · Imports `from knowledgehub.retrieval.schemas import GroundedAnswer`.
+- [15](../src/knowledgehub/retrieval/rag.py#L15) · Imports `from knowledgehub.security.access_control import allowed_access_levels, filter_accessible_documents`.
+- [17](../src/knowledgehub/retrieval/rag.py#L17) · Sets `SYSTEM_INSTRUCTION`.
+- [31](../src/knowledgehub/retrieval/rag.py#L31) · Defines the callable `format_documents`.
+- [32](../src/knowledgehub/retrieval/rag.py#L32) · Documents the surrounding code.
+- [33](../src/knowledgehub/retrieval/rag.py#L33) · Sets `blocks`.
+- [34](../src/knowledgehub/retrieval/rag.py#L34) · Iterates over `documents`.
+- [35](../src/knowledgehub/retrieval/rag.py#L35) · Sets `metadata`.
+- [36](../src/knowledgehub/retrieval/rag.py#L36) · Evaluates `blocks.append(f"[document_id={metadata.get('document_id')} | page={metadata.get('page')} | source_type={metada`.
+- [42](../src/knowledgehub/retrieval/rag.py#L42) · Returns `'\n\n---\n\n'.join(blocks)`.
+- [45](../src/knowledgehub/retrieval/rag.py#L45) · Defines the callable `_normalise_quote`.
+- [46](../src/knowledgehub/retrieval/rag.py#L46) · Documents the surrounding code.
+- [47](../src/knowledgehub/retrieval/rag.py#L47) · Sets `text`.
+- [48](../src/knowledgehub/retrieval/rag.py#L48) · Sets `text`.
+- [50](../src/knowledgehub/retrieval/rag.py#L50) · Sets `text`.
+- [51](../src/knowledgehub/retrieval/rag.py#L51) · Returns `' '.join(text.split())`.
+- [54](../src/knowledgehub/retrieval/rag.py#L54) · Defines the callable `_verified_source`.
+- [55](../src/knowledgehub/retrieval/rag.py#L55) · Sets `quote`.
+- [56](../src/knowledgehub/retrieval/rag.py#L56) · Branches on `not quote`.
+- [57](../src/knowledgehub/retrieval/rag.py#L57) · Returns `None`.
+- [58](../src/knowledgehub/retrieval/rag.py#L58) · Sets `matches`.
+- [63](../src/knowledgehub/retrieval/rag.py#L63) · Sets `page_matches`.
+- [64](../src/knowledgehub/retrieval/rag.py#L64) · Branches on `page_matches`.
+- [65](../src/knowledgehub/retrieval/rag.py#L65) · Returns `page_matches[0]`.
+- [67](../src/knowledgehub/retrieval/rag.py#L67) · Sets `pages`.
+- [68](../src/knowledgehub/retrieval/rag.py#L68) · Returns `matches[0] if matches and len(pages) == 1 else None`.
+- [71](../src/knowledgehub/retrieval/rag.py#L71) · Defines the class `RAGService`.
+- [72](../src/knowledgehub/retrieval/rag.py#L72) · Documents the surrounding code.
+- [74](../src/knowledgehub/retrieval/rag.py#L74) · Defines the callable `__init__`.
+- [75](../src/knowledgehub/retrieval/rag.py#L75) · Sets `self.vector_store`.
+- [77](../src/knowledgehub/retrieval/rag.py#L77) · Defines the callable `build_retriever`.
+- [86](../src/knowledgehub/retrieval/rag.py#L86) · Sets `settings`.
+- [87](../src/knowledgehub/retrieval/rag.py#L87) · Sets `top_k`.
+- [88](../src/knowledgehub/retrieval/rag.py#L88) · Sets `allowed`.
+- [89](../src/knowledgehub/retrieval/rag.py#L89) · Sets `store`.
+- [91](../src/knowledgehub/retrieval/rag.py#L91) · Branches on `strategy == 'bm25'`.
+- [92](../src/knowledgehub/retrieval/rag.py#L92) · Sets `authorized_documents`.
+- [93](../src/knowledgehub/retrieval/rag.py#L93) · Branches on `not authorized_documents`.
+- [94](../src/knowledgehub/retrieval/rag.py#L94) · Raises `ValueError('No authorised documents are available for BM25 retrieval')`.
+- [95](../src/knowledgehub/retrieval/rag.py#L95) · Sets `base_retriever`.
+- [96](../src/knowledgehub/retrieval/rag.py#L96) · Branches on `strategy in {'dense', 'mmr', 'threshold'}`.
+- [97](../src/knowledgehub/retrieval/rag.py#L97) · Sets `base_retriever`.
+- [106](../src/knowledgehub/retrieval/rag.py#L106) · Branches on `strategy == 'hybrid'`.
+- [107](../src/knowledgehub/retrieval/rag.py#L107) · Sets `dense_retriever`.
+- [113](../src/knowledgehub/retrieval/rag.py#L113) · Sets `authorized_documents`.
+- [114](../src/knowledgehub/retrieval/rag.py#L114) · Sets `base_retriever`.
+- [121](../src/knowledgehub/retrieval/rag.py#L121) · Raises `ValueError('strategy must be dense, mmr, threshold, bm25 or hybrid')`.
+- [123](../src/knowledgehub/retrieval/rag.py#L123) · Sets `llm`.
+- [124](../src/knowledgehub/retrieval/rag.py#L124) · Branches on `multi_query`.
+- [125](../src/knowledgehub/retrieval/rag.py#L125) · Sets `base_retriever`.
+- [126](../src/knowledgehub/retrieval/rag.py#L126) · Returns `base_retriever`.
+- [128](../src/knowledgehub/retrieval/rag.py#L128) · Defines the callable `retrieve`.
+- [129](../src/knowledgehub/retrieval/rag.py#L129) · Sets `retriever`.
+- [130](../src/knowledgehub/retrieval/rag.py#L130) · Returns `retriever.invoke(query)`.
+- [132](../src/knowledgehub/retrieval/rag.py#L132) · Defines the callable `answer`.
+- [143](../src/knowledgehub/retrieval/rag.py#L143) · Evaluates `allowed_access_levels(role)`.
+- [144](../src/knowledgehub/retrieval/rag.py#L144) · Starts an exception-handling block.
+- [145](../src/knowledgehub/retrieval/rag.py#L145) · Returns `self._answer(query, role, top_k, strategy=strategy, multi_query=multi_query, conversation_history=conversation`.
+- [150](../src/knowledgehub/retrieval/rag.py#L150) · Branches on `not _model_service_unavailable(exc)`.
+- [151](../src/knowledgehub/retrieval/rag.py#L151) · Raises `the current error`.
+- [152](../src/knowledgehub/retrieval/rag.py#L152) · Imports `from knowledgehub.retrieval.local_search import local_answer`.
+- [153](../src/knowledgehub/retrieval/rag.py#L153) · Sets `result`.
+- [154](../src/knowledgehub/retrieval/rag.py#L154) · Sets `result['notice']`.
+- [155](../src/knowledgehub/retrieval/rag.py#L155) · Returns `result`.
+- [157](../src/knowledgehub/retrieval/rag.py#L157) · Defines the callable `_answer`.
+- [169](../src/knowledgehub/retrieval/rag.py#L169) · Imports `from knowledgehub.config.settings import get_settings`.
+- [170](../src/knowledgehub/retrieval/rag.py#L170) · Sets `settings`.
+- [171](../src/knowledgehub/retrieval/rag.py#L171) · Sets `top_k`.
+- [172](../src/knowledgehub/retrieval/rag.py#L172) · Sets `multi_query`.
+- [173](../src/knowledgehub/retrieval/rag.py#L173) · Sets `original_question`.
+- [174](../src/knowledgehub/retrieval/rag.py#L174) · Sets `history`.
+- [175](../src/knowledgehub/retrieval/rag.py#L175) · Sets `conversation_context`.
+- [178](../src/knowledgehub/retrieval/rag.py#L178) · Sets `retrieval_query`.
+- [179](../src/knowledgehub/retrieval/rag.py#L179) · Branches on `conversation_context`.
+- [180](../src/knowledgehub/retrieval/rag.py#L180) · Sets `retrieval_query`.
+- [184](../src/knowledgehub/retrieval/rag.py#L184) · Sets `retrieval_mode`.
+- [185](../src/knowledgehub/retrieval/rag.py#L185) · Starts an exception-handling block.
+- [186](../src/knowledgehub/retrieval/rag.py#L186) · Sets `retriever`.
+- [192](../src/knowledgehub/retrieval/rag.py#L192) · Sets `documents`.
+- [194](../src/knowledgehub/retrieval/rag.py#L194) · Branches on `not _model_service_unavailable(exc)`.
+- [195](../src/knowledgehub/retrieval/rag.py#L195) · Raises `the current error`.
+- [196](../src/knowledgehub/retrieval/rag.py#L196) · Sets `documents`.
+- [200](../src/knowledgehub/retrieval/rag.py#L200) · Branches on `not documents`.
+- [201](../src/knowledgehub/retrieval/rag.py#L201) · Imports `from knowledgehub.retrieval.local_search import retrieve_local_documents`.
+- [202](../src/knowledgehub/retrieval/rag.py#L202) · Sets `documents`.
+- [203](../src/knowledgehub/retrieval/rag.py#L203) · Sets `retrieval_mode`.
+- [205](../src/knowledgehub/retrieval/rag.py#L205) · Branches on `not documents`.
+- [206](../src/knowledgehub/retrieval/rag.py#L206) · Returns `{'answer': 'I could not find sufficient supporting information in the authorised knowledge base.', 'citations'`.
+- [214](../src/knowledgehub/retrieval/rag.py#L214) · Starts an exception-handling block.
+- [215](../src/knowledgehub/retrieval/rag.py#L215) · Imports `from langchain_core.prompts import ChatPromptTemplate`.
+- [216](../src/knowledgehub/retrieval/rag.py#L216) · Imports `from langchain_core.runnables import RunnableLambda, RunnableParallel`.
+- [218](../src/knowledgehub/retrieval/rag.py#L218) · Sets `prompt`.
+- [230](../src/knowledgehub/retrieval/rag.py#L230) · Sets `structured_model`.
+- [235](../src/knowledgehub/retrieval/rag.py#L235) · Sets `rag_chain`.
+- [246](../src/knowledgehub/retrieval/rag.py#L246) · Sets `structured_answer`.
+- [248](../src/knowledgehub/retrieval/rag.py#L248) · Raises `ExternalServiceError('Gemini RAG generation failed', error_code='GEMINI_RAG_FAILED')`.
+- [252](../src/knowledgehub/retrieval/rag.py#L252) · Sets `citations`.
+- [253](../src/knowledgehub/retrieval/rag.py#L253) · Sets `citation_valid`.
+- [254](../src/knowledgehub/retrieval/rag.py#L254) · Iterates over `structured_answer.citations`.
+- [255](../src/knowledgehub/retrieval/rag.py#L255) · Sets `source`.
+- [256](../src/knowledgehub/retrieval/rag.py#L256) · Branches on `source is None`.
+- [257](../src/knowledgehub/retrieval/rag.py#L257) · Sets `citation_valid`.
+- [258](../src/knowledgehub/retrieval/rag.py#L258) · Runs a Continue statement.
+- [259](../src/knowledgehub/retrieval/rag.py#L259) · Sets `metadata`.
+- [260](../src/knowledgehub/retrieval/rag.py#L260) · Evaluates `citations.append({'document_id': reference.document_id, 'page': metadata.get('page'), 'section': metadata.get(`.
+- [272](../src/knowledgehub/retrieval/rag.py#L272) · Branches on `not structured_answer.abstained and (not structured_answer.citations)`.
+- [273](../src/knowledgehub/retrieval/rag.py#L273) · Sets `citation_valid`.
+- [274](../src/knowledgehub/retrieval/rag.py#L274) · Branches on `structured_answer.abstained and structured_answer.citations`.
+- [275](../src/knowledgehub/retrieval/rag.py#L275) · Sets `citation_valid`.
+- [277](../src/knowledgehub/retrieval/rag.py#L277) · Branches on `not citation_valid`.
+- [278](../src/knowledgehub/retrieval/rag.py#L278) · Imports `from knowledgehub.retrieval.local_search import answer_from_citations, excerpt_citations`.
+- [279](../src/knowledgehub/retrieval/rag.py#L279) · Sets `authorised`.
+- [280](../src/knowledgehub/retrieval/rag.py#L280) · Sets `excerpts`.
+- [281](../src/knowledgehub/retrieval/rag.py#L281) · Returns `answer_from_citations(excerpts, 'The generated answer could not be verified. Showing matching source passages `.
+- [287](../src/knowledgehub/retrieval/rag.py#L287) · Returns `{'answer': structured_answer.answer, 'citations': citations, 'abstained': structured_answer.abstained, 'citati`.
+- [306](../src/knowledgehub/retrieval/rag.py#L306) · Defines the callable `_model_service_unavailable`.
+- [307](../src/knowledgehub/retrieval/rag.py#L307) · Documents the surrounding code.
+- [308](../src/knowledgehub/retrieval/rag.py#L308) · Sets `seen`.
+- [309](../src/knowledgehub/retrieval/rag.py#L309) · Repeats while `error is not None and id(error) not in seen`.
+- [310](../src/knowledgehub/retrieval/rag.py#L310) · Evaluates `seen.add(id(error))`.
+- [311](../src/knowledgehub/retrieval/rag.py#L311) · Branches on `isinstance(error, ConfigurationError) and error.error_code == 'GEMINI_KEY_MISSING'`.
+- [312](../src/knowledgehub/retrieval/rag.py#L312) · Returns `True`.
+- [313](../src/knowledgehub/retrieval/rag.py#L313) · Branches on `isinstance(error, ExternalServiceError) and error.error_code == 'GEMINI_RAG_FAILED'`.
+- [314](../src/knowledgehub/retrieval/rag.py#L314) · Returns `True`.
+- [315](../src/knowledgehub/retrieval/rag.py#L315) · Sets `module`.
+- [316](../src/knowledgehub/retrieval/rag.py#L316) · Branches on `type(error).__name__ == 'GoogleGenerativeAIError' or module.startswith(('google.genai.errors', 'google.api_cor`.
+- [320](../src/knowledgehub/retrieval/rag.py#L320) · Returns `True`.
+- [321](../src/knowledgehub/retrieval/rag.py#L321) · Sets `error`.
+- [322](../src/knowledgehub/retrieval/rag.py#L322) · Returns `False`.
+- [325](../src/knowledgehub/retrieval/rag.py#L325) · Defines the callable `_service_notice`.
+- [326](../src/knowledgehub/retrieval/rag.py#L326) · Documents the surrounding code.
+- [327](../src/knowledgehub/retrieval/rag.py#L327) · Sets `seen`.
+- [328](../src/knowledgehub/retrieval/rag.py#L328) · Repeats while `error is not None and id(error) not in seen`.
+- [329](../src/knowledgehub/retrieval/rag.py#L329) · Evaluates `seen.add(id(error))`.
+- [330](../src/knowledgehub/retrieval/rag.py#L330) · Branches on `isinstance(error, ConfigurationError) and error.error_code == 'GEMINI_KEY_MISSING'`.
+- [331](../src/knowledgehub/retrieval/rag.py#L331) · Returns `'The Gemini API key is not configured.'`.
+- [332](../src/knowledgehub/retrieval/rag.py#L332) · Sets `status`.
+- [333](../src/knowledgehub/retrieval/rag.py#L333) · Branches on `status in (401, 403)`.
+- [334](../src/knowledgehub/retrieval/rag.py#L334) · Returns `'Gemini rejected the credentials or model access. Check the API key and project permissions.'`.
+- [335](../src/knowledgehub/retrieval/rag.py#L335) · Branches on `status == 429`.
+- [336](../src/knowledgehub/retrieval/rag.py#L336) · Returns `'Gemini rate or quota limits were reached. Check your quota and try again later.'`.
+- [337](../src/knowledgehub/retrieval/rag.py#L337) · Branches on `status == 404`.
+- [338](../src/knowledgehub/retrieval/rag.py#L338) · Returns `'The configured Gemini model was not found. Check the model settings.'`.
+- [339](../src/knowledgehub/retrieval/rag.py#L339) · Branches on `isinstance(error, (TimeoutError, ConnectionError)) or type(error).__module__.startswith(('httpx', 'httpcore'))`.
+- [340](../src/knowledgehub/retrieval/rag.py#L340) · Returns `'The Gemini connection failed. Check network access and try again.'`.
+- [341](../src/knowledgehub/retrieval/rag.py#L341) · Sets `error`.
+- [342](../src/knowledgehub/retrieval/rag.py#L342) · Returns `'Gemini could not complete the request. Check the model configuration and service availability.'`.
+
+## [src/knowledgehub/retrieval/schemas.py](../src/knowledgehub/retrieval/schemas.py)
+
+- [1](../src/knowledgehub/retrieval/schemas.py#L1) · Documents the surrounding code.
+- [2](../src/knowledgehub/retrieval/schemas.py#L2) · Imports `from typing import Literal`.
+- [4](../src/knowledgehub/retrieval/schemas.py#L4) · Imports `from pydantic import BaseModel, ConfigDict, Field`.
+- [7](../src/knowledgehub/retrieval/schemas.py#L7) · Defines the class `AnswerCitation`.
+- [8](../src/knowledgehub/retrieval/schemas.py#L8) · Sets `model_config`.
+- [9](../src/knowledgehub/retrieval/schemas.py#L9) · Sets `document_id`.
+- [10](../src/knowledgehub/retrieval/schemas.py#L10) · Sets `page`.
+- [11](../src/knowledgehub/retrieval/schemas.py#L11) · Sets `quote`.
+- [14](../src/knowledgehub/retrieval/schemas.py#L14) · Defines the class `GroundedAnswer`.
+- [15](../src/knowledgehub/retrieval/schemas.py#L15) · Sets `model_config`.
+- [16](../src/knowledgehub/retrieval/schemas.py#L16) · Sets `answer`.
+- [17](../src/knowledgehub/retrieval/schemas.py#L17) · Sets `abstained`.
+- [18](../src/knowledgehub/retrieval/schemas.py#L18) · Sets `citations`.
+- [21](../src/knowledgehub/retrieval/schemas.py#L21) · Defines the class `SpecialistCitation`.
+- [22](../src/knowledgehub/retrieval/schemas.py#L22) · Sets `model_config`.
+- [23](../src/knowledgehub/retrieval/schemas.py#L23) · Sets `document_id`.
+- [24](../src/knowledgehub/retrieval/schemas.py#L24) · Sets `page`.
+- [25](../src/knowledgehub/retrieval/schemas.py#L25) · Sets `quote`.
+- [28](../src/knowledgehub/retrieval/schemas.py#L28) · Defines the class `SpecialistOutput`.
+- [29](../src/knowledgehub/retrieval/schemas.py#L29) · Documents the surrounding code.
+- [30](../src/knowledgehub/retrieval/schemas.py#L30) · Sets `model_config`.
+- [31](../src/knowledgehub/retrieval/schemas.py#L31) · Sets `specialist`.
+- [32](../src/knowledgehub/retrieval/schemas.py#L32) · Sets `status`.
+- [33](../src/knowledgehub/retrieval/schemas.py#L33) · Sets `summary`.
+- [34](../src/knowledgehub/retrieval/schemas.py#L34) · Sets `findings`.
+- [35](../src/knowledgehub/retrieval/schemas.py#L35) · Sets `citations`.
+
+## [src/knowledgehub/retrieval/vector_store.py](../src/knowledgehub/retrieval/vector_store.py)
+
+- [1](../src/knowledgehub/retrieval/vector_store.py#L1) · Documents the surrounding code.
+- [2](../src/knowledgehub/retrieval/vector_store.py#L2) · Imports `from knowledgehub.config.settings import get_settings`.
+- [3](../src/knowledgehub/retrieval/vector_store.py#L3) · Imports `from knowledgehub.core.exceptions import ConfigurationError`.
+- [6](../src/knowledgehub/retrieval/vector_store.py#L6) · Defines the class `ChromaVectorStore`.
+- [7](../src/knowledgehub/retrieval/vector_store.py#L7) · Documents the surrounding code.
+- [14](../src/knowledgehub/retrieval/vector_store.py#L14) · Defines the callable `__init__`.
+- [15](../src/knowledgehub/retrieval/vector_store.py#L15) · Sets `self.settings`.
+- [17](../src/knowledgehub/retrieval/vector_store.py#L17) · Defines the callable `_dependencies`.
+- [18](../src/knowledgehub/retrieval/vector_store.py#L18) · Starts an exception-handling block.
+- [19](../src/knowledgehub/retrieval/vector_store.py#L19) · Imports `from langchain_chroma import Chroma`.
+- [20](../src/knowledgehub/retrieval/vector_store.py#L20) · Imports `from langchain_google_genai import GoogleGenerativeAIEmbeddings`.
+- [22](../src/knowledgehub/retrieval/vector_store.py#L22) · Raises `ConfigurationError('Install langchain-chroma and langchain-google-genai to use Chroma', error_code='`.
+- [27](../src/knowledgehub/retrieval/vector_store.py#L27) · Branches on `not self.settings.gemini_api_key`.
+- [28](../src/knowledgehub/retrieval/vector_store.py#L28) · Raises `ConfigurationError('GEMINI_API_KEY is required for Gemini embeddings', error_code='GEMINI_KEY_MISSIN`.
+- [33](../src/knowledgehub/retrieval/vector_store.py#L33) · Sets `embeddings`.
+- [38](../src/knowledgehub/retrieval/vector_store.py#L38) · Returns `(Chroma, embeddings)`.
+- [40](../src/knowledgehub/retrieval/vector_store.py#L40) · Defines the callable `open`.
+- [41](../src/knowledgehub/retrieval/vector_store.py#L41) · Documents the surrounding code.
+- [42](../src/knowledgehub/retrieval/vector_store.py#L42) · Sets `(Chroma, embeddings)`.
+- [43](../src/knowledgehub/retrieval/vector_store.py#L43) · Evaluates `self.settings.chroma_persist_directory.mkdir(parents=True, exist_ok=True)`.
+- [44](../src/knowledgehub/retrieval/vector_store.py#L44) · Returns `Chroma(collection_name=collection_name or self.settings.chroma_collection_name, embedding_function=embeddings,`.
+- [51](../src/knowledgehub/retrieval/vector_store.py#L51) · Defines the callable `ingest`.
+- [52](../src/knowledgehub/retrieval/vector_store.py#L52) · Documents the surrounding code.
+- [57](../src/knowledgehub/retrieval/vector_store.py#L57) · Imports `from langchain_core.documents import Document`.
+- [59](../src/knowledgehub/retrieval/vector_store.py#L59) · Sets `store`.
+- [60](../src/knowledgehub/retrieval/vector_store.py#L60) · Branches on `reset`.
+- [61](../src/knowledgehub/retrieval/vector_store.py#L61) · Evaluates `store.delete_collection()`.
+- [62](../src/knowledgehub/retrieval/vector_store.py#L62) · Sets `store`.
+- [64](../src/knowledgehub/retrieval/vector_store.py#L64) · Sets `prepared`.
+- [65](../src/knowledgehub/retrieval/vector_store.py#L65) · Sets `ids`.
+- [66](../src/knowledgehub/retrieval/vector_store.py#L66) · Iterates over `documents`.
+- [67](../src/knowledgehub/retrieval/vector_store.py#L67) · Sets `metadata`.
+- [72](../src/knowledgehub/retrieval/vector_store.py#L72) · Sets `chunk_id`.
+- [73](../src/knowledgehub/retrieval/vector_store.py#L73) · Branches on `not chunk_id`.
+- [74](../src/knowledgehub/retrieval/vector_store.py#L74) · Raises `ValueError('Every chunk must contain a deterministic chunk_id')`.
+- [75](../src/knowledgehub/retrieval/vector_store.py#L75) · Evaluates `prepared.append(Document(page_content=document.page_content, metadata=metadata))`.
+- [78](../src/knowledgehub/retrieval/vector_store.py#L78) · Evaluates `ids.append(str(chunk_id))`.
+- [80](../src/knowledgehub/retrieval/vector_store.py#L80) · Branches on `prepared`.
+- [82](../src/knowledgehub/retrieval/vector_store.py#L82) · Evaluates `store.add_documents(documents=prepared, ids=ids)`.
+- [83](../src/knowledgehub/retrieval/vector_store.py#L83) · Returns `store`.
+- [85](../src/knowledgehub/retrieval/vector_store.py#L85) · Defines the callable `load_authorized_documents`.
+- [86](../src/knowledgehub/retrieval/vector_store.py#L86) · Documents the surrounding code.
+- [87](../src/knowledgehub/retrieval/vector_store.py#L87) · Imports `from langchain_core.documents import Document`.
+- [89](../src/knowledgehub/retrieval/vector_store.py#L89) · Branches on `not access_levels`.
+- [90](../src/knowledgehub/retrieval/vector_store.py#L90) · Returns `[]`.
+- [91](../src/knowledgehub/retrieval/vector_store.py#L91) · Sets `store`.
+- [92](../src/knowledgehub/retrieval/vector_store.py#L92) · Sets `payload`.
+- [96](../src/knowledgehub/retrieval/vector_store.py#L96) · Sets `texts`.
+- [97](../src/knowledgehub/retrieval/vector_store.py#L97) · Sets `metadatas`.
+- [98](../src/knowledgehub/retrieval/vector_store.py#L98) · Returns `[Document(page_content=text, metadata=metadata or {}) for text, metadata in zip(texts, metadatas) if text]`.
+
+## [src/knowledgehub/security/__init__.py](../src/knowledgehub/security/__init__.py)
+
+- [1](../src/knowledgehub/security/__init__.py#L1) · Documents the surrounding code.
+
+## [src/knowledgehub/security/access_control.py](../src/knowledgehub/security/access_control.py)
+
+- [1](../src/knowledgehub/security/access_control.py#L1) · Documents the surrounding code.
+- [2](../src/knowledgehub/security/access_control.py#L2) · Imports `from knowledgehub.core.exceptions import PermissionDeniedError`.
+- [4](../src/knowledgehub/security/access_control.py#L4) · Sets `ROLE_ACCESS`.
+- [10](../src/knowledgehub/security/access_control.py#L10) · Defines the callable `allowed_access_levels`.
+- [11](../src/knowledgehub/security/access_control.py#L11) · Branches on `role not in ROLE_ACCESS`.
+- [12](../src/knowledgehub/security/access_control.py#L12) · Raises `PermissionDeniedError('A recognised application role is required', error_code='UNKNOWN_ROLE')`.
+- [13](../src/knowledgehub/security/access_control.py#L13) · Returns `ROLE_ACCESS[role]`.
+- [16](../src/knowledgehub/security/access_control.py#L16) · Defines the callable `document_is_accessible`.
+- [17](../src/knowledgehub/security/access_control.py#L17) · Returns `metadata.get('access_level') in allowed_access_levels(role)`.
+- [20](../src/knowledgehub/security/access_control.py#L20) · Defines the callable `filter_accessible_documents`.
+- [21](../src/knowledgehub/security/access_control.py#L21) · Sets `allowed`.
+- [22](../src/knowledgehub/security/access_control.py#L22) · Returns `[doc for doc in documents if doc.metadata.get('access_level') in allowed]`.
+
+## [src/knowledgehub/services/__init__.py](../src/knowledgehub/services/__init__.py)
+
+- [1](../src/knowledgehub/services/__init__.py#L1) · Documents the surrounding code.
+
+## [src/knowledgehub/services/assessment_service.py](../src/knowledgehub/services/assessment_service.py)
+
+- [1](../src/knowledgehub/services/assessment_service.py#L1) · Documents the surrounding code.
+- [2](../src/knowledgehub/services/assessment_service.py#L2) · Imports `from knowledgehub.tools.claims_tools import ClaimsTools`.
+- [3](../src/knowledgehub/services/assessment_service.py#L3) · Imports `from knowledgehub.core.exceptions import ValidationError`.
+- [6](../src/knowledgehub/services/assessment_service.py#L6) · Defines the class `AssessmentService`.
+- [7](../src/knowledgehub/services/assessment_service.py#L7) · Defines the callable `__init__`.
+- [8](../src/knowledgehub/services/assessment_service.py#L8) · Sets `self.tools`.
+- [10](../src/knowledgehub/services/assessment_service.py#L10) · Defines the callable `prepare_preliminary_assessment`.
+- [11](../src/knowledgehub/services/assessment_service.py#L11) · Sets `claim`.
+- [12](../src/knowledgehub/services/assessment_service.py#L12) · Sets `coverage`.
+- [13](../src/knowledgehub/services/assessment_service.py#L13) · Starts an exception-handling block.
+- [14](../src/knowledgehub/services/assessment_service.py#L14) · Sets `estimate`.
+- [19](../src/knowledgehub/services/assessment_service.py#L19) · Sets `estimate`.
+- [20](../src/knowledgehub/services/assessment_service.py#L20) · Returns `{'claim': claim.model_dump(mode='json'), 'coverage': coverage.model_dump(mode='json'), 'estimate': estimate.mo`.
+
+## [src/knowledgehub/services/data_repository.py](../src/knowledgehub/services/data_repository.py)
+
+- [1](../src/knowledgehub/services/data_repository.py#L1) · Documents the surrounding code.
+- [2](../src/knowledgehub/services/data_repository.py#L2) · Imports `import json`.
+- [3](../src/knowledgehub/services/data_repository.py#L3) · Imports `from functools import lru_cache`.
+- [4](../src/knowledgehub/services/data_repository.py#L4) · Imports `from pathlib import Path`.
+- [6](../src/knowledgehub/services/data_repository.py#L6) · Imports `from pydantic import TypeAdapter`.
+- [8](../src/knowledgehub/services/data_repository.py#L8) · Imports `from knowledgehub.config.settings import get_settings`.
+- [9](../src/knowledgehub/services/data_repository.py#L9) · Imports `from knowledgehub.domain.data_contracts import ClaimsDataset, PoliciesDataset, CoverageRulesDataset, RepairRateCard, EvidenceRequirementsDataset, RetrievalGoldenCase, GenerationGoldenCase, ToolTestCase, AgentScenario`.
+- [20](../src/knowledgehub/services/data_repository.py#L20) · Imports `from knowledgehub.domain.models import DocumentMetadata`.
+- [23](../src/knowledgehub/services/data_repository.py#L23) · Defines the class `DataRepository`.
+- [24](../src/knowledgehub/services/data_repository.py#L24) · Defines the callable `__init__`.
+- [25](../src/knowledgehub/services/data_repository.py#L25) · Sets `self.data_dir`.
+- [26](../src/knowledgehub/services/data_repository.py#L26) · Sets `self.reference_dir`.
+- [27](../src/knowledgehub/services/data_repository.py#L27) · Sets `self.metadata_dir`.
+- [28](../src/knowledgehub/services/data_repository.py#L28) · Sets `self.evaluation_dir`.
+- [31](../src/knowledgehub/services/data_repository.py#L31) · Defines the callable `_read`.
+- [32](../src/knowledgehub/services/data_repository.py#L32) · Branches on `not path.is_file()`.
+- [33](../src/knowledgehub/services/data_repository.py#L33) · Raises `FileNotFoundError(f'Required dataset not found: {path}')`.
+- [34](../src/knowledgehub/services/data_repository.py#L34) · Returns `json.loads(path.read_text(encoding='utf-8'))`.
+- [37](../src/knowledgehub/services/data_repository.py#L37) · Defines the callable `_validate_list`.
+- [38](../src/knowledgehub/services/data_repository.py#L38) · Returns `TypeAdapter(list[model]).validate_python(DataRepository._read(path))`.
+- [40](../src/knowledgehub/services/data_repository.py#L40) · Defines the callable `claims`.
+- [41](../src/knowledgehub/services/data_repository.py#L41) · Returns `ClaimsDataset(claims=self._read(self.reference_dir / 'claims.json')).claims`.
+- [45](../src/knowledgehub/services/data_repository.py#L45) · Defines the callable `policies`.
+- [46](../src/knowledgehub/services/data_repository.py#L46) · Returns `PoliciesDataset(policies=self._read(self.reference_dir / 'policy_schedules.json')).policies`.
+- [50](../src/knowledgehub/services/data_repository.py#L50) · Defines the callable `coverage_rules`.
+- [51](../src/knowledgehub/services/data_repository.py#L51) · Sets `dataset`.
+- [57](../src/knowledgehub/services/data_repository.py#L57) · Sets `required_rule_ids`.
+- [61](../src/knowledgehub/services/data_repository.py#L61) · Sets `actual_rule_ids`.
+- [62](../src/knowledgehub/services/data_repository.py#L62) · Sets `missing`.
+- [63](../src/knowledgehub/services/data_repository.py#L63) · Branches on `missing`.
+- [64](../src/knowledgehub/services/data_repository.py#L64) · Raises `ValueError(f'Coverage rule set is missing required rule IDs: {sorted(missing)}')`.
+- [65](../src/knowledgehub/services/data_repository.py#L65) · Returns `dataset`.
+- [67](../src/knowledgehub/services/data_repository.py#L67) · Defines the callable `repair_rate_card`.
+- [68](../src/knowledgehub/services/data_repository.py#L68) · Returns `RepairRateCard.model_validate(self._read(self.reference_dir / 'repair_rate_cards.json'))`.
+- [72](../src/knowledgehub/services/data_repository.py#L72) · Defines the callable `evidence_requirements`.
+- [73](../src/knowledgehub/services/data_repository.py#L73) · Returns `EvidenceRequirementsDataset.model_validate(self._read(self.reference_dir / 'evidence_requirements.json'))`.
+- [77](../src/knowledgehub/services/data_repository.py#L77) · Defines the callable `document_metadata`.
+- [78](../src/knowledgehub/services/data_repository.py#L78) · Sets `rows`.
+- [79](../src/knowledgehub/services/data_repository.py#L79) · Sets `documents`.
+- [80](../src/knowledgehub/services/data_repository.py#L80) · Sets `ids`.
+- [81](../src/knowledgehub/services/data_repository.py#L81) · Branches on `len(ids) != len(set(ids))`.
+- [82](../src/knowledgehub/services/data_repository.py#L82) · Raises `ValueError('Duplicate document IDs found in document_metadata.json')`.
+- [83](../src/knowledgehub/services/data_repository.py#L83) · Returns `documents`.
+- [85](../src/knowledgehub/services/data_repository.py#L85) · Defines the callable `retrieval_golden_set`.
+- [86](../src/knowledgehub/services/data_repository.py#L86) · Returns `self._validate_list(self.evaluation_dir / 'retrieval_golden_set.json', RetrievalGoldenCase)`.
+- [90](../src/knowledgehub/services/data_repository.py#L90) · Defines the callable `generation_golden_set`.
+- [91](../src/knowledgehub/services/data_repository.py#L91) · Returns `self._validate_list(self.evaluation_dir / 'generation_golden_set.json', GenerationGoldenCase)`.
+- [95](../src/knowledgehub/services/data_repository.py#L95) · Defines the callable `tool_test_cases`.
+- [96](../src/knowledgehub/services/data_repository.py#L96) · Returns `self._validate_list(self.evaluation_dir / 'tool_test_cases.json', ToolTestCase)`.
+- [100](../src/knowledgehub/services/data_repository.py#L100) · Defines the callable `agent_scenarios`.
+- [101](../src/knowledgehub/services/data_repository.py#L101) · Returns `self._validate_list(self.evaluation_dir / 'agent_scenarios.json', AgentScenario)`.
+- [105](../src/knowledgehub/services/data_repository.py#L105) · Defines the callable `validate_cross_references`.
+- [106](../src/knowledgehub/services/data_repository.py#L106) · Documents the surrounding code.
+- [107](../src/knowledgehub/services/data_repository.py#L107) · Sets `claims`.
+- [108](../src/knowledgehub/services/data_repository.py#L108) · Sets `policies`.
+- [109](../src/knowledgehub/services/data_repository.py#L109) · Sets `metadata`.
+- [110](../src/knowledgehub/services/data_repository.py#L110) · Sets `coverage_rules`.
+- [111](../src/knowledgehub/services/data_repository.py#L111) · Sets `rate_card`.
+- [112](../src/knowledgehub/services/data_repository.py#L112) · Sets `evidence`.
+- [113](../src/knowledgehub/services/data_repository.py#L113) · Sets `retrieval_cases`.
+- [114](../src/knowledgehub/services/data_repository.py#L114) · Sets `generation_cases`.
+- [115](../src/knowledgehub/services/data_repository.py#L115) · Sets `tool_cases`.
+- [116](../src/knowledgehub/services/data_repository.py#L116) · Sets `agent_cases`.
+- [118](../src/knowledgehub/services/data_repository.py#L118) · Sets `policy_numbers`.
+- [119](../src/knowledgehub/services/data_repository.py#L119) · Sets `claim_ids`.
+- [120](../src/knowledgehub/services/data_repository.py#L120) · Sets `document_by_id`.
+- [121](../src/knowledgehub/services/data_repository.py#L121) · Sets `document_ids`.
+- [122](../src/knowledgehub/services/data_repository.py#L122) · Sets `errors`.
+- [124](../src/knowledgehub/services/data_repository.py#L124) · Iterates over `claims`.
+- [125](../src/knowledgehub/services/data_repository.py#L125) · Branches on `claim.policy_number not in policy_numbers`.
+- [126](../src/knowledgehub/services/data_repository.py#L126) · Evaluates `errors.append(f'{claim.claim_id} references missing policy {claim.policy_number}')`.
+- [127](../src/knowledgehub/services/data_repository.py#L127) · Iterates over `policies`.
+- [128](../src/knowledgehub/services/data_repository.py#L128) · Branches on `policy.document_id not in document_ids`.
+- [129](../src/knowledgehub/services/data_repository.py#L129) · Evaluates `errors.append(f'{policy.policy_number} references missing document {policy.document_id}')`.
+- [130](../src/knowledgehub/services/data_repository.py#L130) · Iterates over `metadata`.
+- [131](../src/knowledgehub/services/data_repository.py#L131) · Branches on `document.file_pdf and (not (self.data_dir / document.file_pdf).is_file())`.
+- [132](../src/knowledgehub/services/data_repository.py#L132) · Evaluates `errors.append(f'{document.document_id} PDF not found: {document.file_pdf}')`.
+- [133](../src/knowledgehub/services/data_repository.py#L133) · Branches on `document.file_txt_mirror and (not (self.data_dir / document.file_txt_mirror).is_file())`.
+- [134](../src/knowledgehub/services/data_repository.py#L134) · Evaluates `errors.append(f'{document.document_id} TXT mirror not found: {document.file_txt_mirror}')`.
+- [136](../src/knowledgehub/services/data_repository.py#L136) · Iterates over `retrieval_cases + generation_cases`.
+- [137](../src/knowledgehub/services/data_repository.py#L137) · Iterates over `case.expected_sources`.
+- [138](../src/knowledgehub/services/data_repository.py#L138) · Branches on `source_id not in document_ids`.
+- [139](../src/knowledgehub/services/data_repository.py#L139) · Evaluates `errors.append(f'{case.id} references unknown source {source_id}')`.
+- [140](../src/knowledgehub/services/data_repository.py#L140) · Iterates over `generation_cases`.
+- [141](../src/knowledgehub/services/data_repository.py#L141) · Branches on `case.must_abstain and (case.answerable or case.expected_sources)`.
+- [142](../src/knowledgehub/services/data_repository.py#L142) · Evaluates `errors.append(f'{case.id} must_abstain conflicts with answerable/source fields')`.
+- [143](../src/knowledgehub/services/data_repository.py#L143) · Iterates over `agent_cases`.
+- [144](../src/knowledgehub/services/data_repository.py#L144) · Branches on `case.claim_id not in claim_ids`.
+- [145](../src/knowledgehub/services/data_repository.py#L145) · Evaluates `errors.append(f'{case.scenario_id} references unknown claim {case.claim_id}')`.
+- [146](../src/knowledgehub/services/data_repository.py#L146) · Iterates over `tool_cases`.
+- [147](../src/knowledgehub/services/data_repository.py#L147) · Sets `claim_id`.
+- [148](../src/knowledgehub/services/data_repository.py#L148) · Branches on `claim_id and claim_id not in claim_ids and (case.expected != 'CLAIM_NOT_FOUND')`.
+- [149](../src/knowledgehub/services/data_repository.py#L149) · Evaluates `errors.append(f'{case.test_id} references unknown claim {claim_id}')`.
+- [151](../src/knowledgehub/services/data_repository.py#L151) · Branches on `errors`.
+- [152](../src/knowledgehub/services/data_repository.py#L152) · Raises `ValueError('Cross-reference validation failed: ' + '; '.join(errors))`.
+- [154](../src/knowledgehub/services/data_repository.py#L154) · Returns `{'claims': len(claims), 'policies': len(policies), 'documents': len(metadata), 'coverage_rules': len(coverage_`.
+- [170](../src/knowledgehub/services/data_repository.py#L170) · Defines the callable `get_data_repository`.
+- [171](../src/knowledgehub/services/data_repository.py#L171) · Returns `DataRepository()`.
+
+## [src/knowledgehub/tools/__init__.py](../src/knowledgehub/tools/__init__.py)
+
+- [1](../src/knowledgehub/tools/__init__.py#L1) · Documents the surrounding code.
+
+## [src/knowledgehub/tools/claims_tools.py](../src/knowledgehub/tools/claims_tools.py)
+
+- [1](../src/knowledgehub/tools/claims_tools.py#L1) · Documents the surrounding code.
+- [2](../src/knowledgehub/tools/claims_tools.py#L2) · Imports `from datetime import date`.
+- [3](../src/knowledgehub/tools/claims_tools.py#L3) · Imports `from knowledgehub.services.data_repository import DataRepository`.
+- [4](../src/knowledgehub/tools/claims_tools.py#L4) · Imports `from knowledgehub.domain.models import CoverageDecision, RepairEstimate`.
+- [5](../src/knowledgehub/tools/claims_tools.py#L5) · Imports `from knowledgehub.core.exceptions import ResourceNotFoundError, ValidationError`.
+- [8](../src/knowledgehub/tools/claims_tools.py#L8) · Defines the class `ClaimsTools`.
+- [9](../src/knowledgehub/tools/claims_tools.py#L9) · Defines the callable `__init__`.
+- [10](../src/knowledgehub/tools/claims_tools.py#L10) · Sets `self.repository`.
+- [12](../src/knowledgehub/tools/claims_tools.py#L12) · Defines the callable `get_claim_details`.
+- [13](../src/knowledgehub/tools/claims_tools.py#L13) · Iterates over `self.repository.claims()`.
+- [14](../src/knowledgehub/tools/claims_tools.py#L14) · Branches on `claim.claim_id == claim_id`.
+- [15](../src/knowledgehub/tools/claims_tools.py#L15) · Returns `claim`.
+- [16](../src/knowledgehub/tools/claims_tools.py#L16) · Raises `ResourceNotFoundError('Claim', claim_id)`.
+- [18](../src/knowledgehub/tools/claims_tools.py#L18) · Defines the callable `lookup_policy_coverage`.
+- [19](../src/knowledgehub/tools/claims_tools.py#L19) · Sets `incident`.
+- [20](../src/knowledgehub/tools/claims_tools.py#L20) · Sets `policy`.
+- [21](../src/knowledgehub/tools/claims_tools.py#L21) · Branches on `policy is None`.
+- [22](../src/knowledgehub/tools/claims_tools.py#L22) · Raises `ResourceNotFoundError('Policy', policy_number)`.
+- [24](../src/knowledgehub/tools/claims_tools.py#L24) · Sets `active`.
+- [25](../src/knowledgehub/tools/claims_tools.py#L25) · Branches on `policy.cancelled_effective_date and incident >= policy.cancelled_effective_date`.
+- [26](../src/knowledgehub/tools/claims_tools.py#L26) · Sets `active`.
+- [28](../src/knowledgehub/tools/claims_tools.py#L28) · Sets `rules`.
+- [29](../src/knowledgehub/tools/claims_tools.py#L29) · Sets `matched`.
+- [30](../src/knowledgehub/tools/claims_tools.py#L30) · Sets `result`.
+- [31](../src/knowledgehub/tools/claims_tools.py#L31) · Sets `explanation`.
+- [34](../src/knowledgehub/tools/claims_tools.py#L34) · Branches on `incident < policy.effective_date or incident > policy.expiry_date`.
+- [35](../src/knowledgehub/tools/claims_tools.py#L35) · Sets `rule`.
+- [36](../src/knowledgehub/tools/claims_tools.py#L36) · Sets `(matched, result, explanation)`.
+- [37](../src/knowledgehub/tools/claims_tools.py#L37) · Branches on `policy.cancelled_effective_date and incident >= policy.cancelled_effective_date`.
+- [38](../src/knowledgehub/tools/claims_tools.py#L38) · Sets `rule`.
+- [39](../src/knowledgehub/tools/claims_tools.py#L39) · Sets `(matched, result, explanation)`.
+- [40](../src/knowledgehub/tools/claims_tools.py#L40) · Branches on `policy.policy_type == 'third_party_only'`.
+- [41](../src/knowledgehub/tools/claims_tools.py#L41) · Sets `rule`.
+- [42](../src/knowledgehub/tools/claims_tools.py#L42) · Sets `(matched, result, explanation)`.
+- [43](../src/knowledgehub/tools/claims_tools.py#L43) · Branches on `damage_type in {'wear_and_tear', 'engine_failure', 'mechanical_breakdown'}`.
+- [44](../src/knowledgehub/tools/claims_tools.py#L44) · Sets `rule`.
+- [45](../src/knowledgehub/tools/claims_tools.py#L45) · Sets `(matched, result, explanation)`.
+- [46](../src/knowledgehub/tools/claims_tools.py#L46) · Branches on `damage_type == 'theft'`.
+- [47](../src/knowledgehub/tools/claims_tools.py#L47) · Sets `rule`.
+- [48](../src/knowledgehub/tools/claims_tools.py#L48) · Sets `(matched, result, explanation)`.
+- [49](../src/knowledgehub/tools/claims_tools.py#L49) · Branches on `damage_type in {'fire', 'fire_damage'}`.
+- [50](../src/knowledgehub/tools/claims_tools.py#L50) · Sets `rule`.
+- [51](../src/knowledgehub/tools/claims_tools.py#L51) · Sets `(matched, result, explanation)`.
+- [52](../src/knowledgehub/tools/claims_tools.py#L52) · Branches on `policy.policy_type == 'comprehensive' and active`.
+- [53](../src/knowledgehub/tools/claims_tools.py#L53) · Sets `rule`.
+- [54](../src/knowledgehub/tools/claims_tools.py#L54) · Sets `(matched, result, explanation)`.
+- [56](../src/knowledgehub/tools/claims_tools.py#L56) · Returns `CoverageDecision(policy_active_on_date=active, coverage_result=result, applicable_clause_ids=[policy.document_`.
+- [65](../src/knowledgehub/tools/claims_tools.py#L65) · Defines the callable `calculate_repair_estimate`.
+- [66](../src/knowledgehub/tools/claims_tools.py#L66) · Sets `card`.
+- [67](../src/knowledgehub/tools/claims_tools.py#L67) · Branches on `damage_type not in card.damage_types`.
+- [68](../src/knowledgehub/tools/claims_tools.py#L68) · Raises `ValidationError(f'Unsupported damage type: {damage_type}', error_code='UNKNOWN_DAMAGE_TYPE')`.
+- [69](../src/knowledgehub/tools/claims_tools.py#L69) · Branches on `vehicle_type not in card.labour_rate_per_hour`.
+- [70](../src/knowledgehub/tools/claims_tools.py#L70) · Raises `ValidationError(f'Unsupported vehicle type: {vehicle_type}', error_code='UNKNOWN_VEHICLE_TYPE')`.
+- [71](../src/knowledgehub/tools/claims_tools.py#L71) · Branches on `severity not in card.severity_multiplier`.
+- [72](../src/knowledgehub/tools/claims_tools.py#L72) · Raises `ValidationError(f'Unsupported severity: {severity}', error_code='UNKNOWN_SEVERITY')`.
+- [74](../src/knowledgehub/tools/claims_tools.py#L74) · Sets `scenario`.
+- [75](../src/knowledgehub/tools/claims_tools.py#L75) · Sets `parts_base`.
+- [76](../src/knowledgehub/tools/claims_tools.py#L76) · Sets `labour_base`.
+- [77](../src/knowledgehub/tools/claims_tools.py#L77) · Sets `multiplier`.
+- [78](../src/knowledgehub/tools/claims_tools.py#L78) · Sets `pre_tax`.
+- [79](../src/knowledgehub/tools/claims_tools.py#L79) · Sets `tax`.
+- [80](../src/knowledgehub/tools/claims_tools.py#L80) · Sets `total`.
+- [81](../src/knowledgehub/tools/claims_tools.py#L81) · Returns `RepairEstimate(claim_id=claim_id, damage_type=damage_type, vehicle_type=vehicle_type, severity=severity, parts`.
+
+## [src/knowledgehub/tools/langchain_tools.py](../src/knowledgehub/tools/langchain_tools.py)
+
+- [1](../src/knowledgehub/tools/langchain_tools.py#L1) · Documents the surrounding code.
+- [2](../src/knowledgehub/tools/langchain_tools.py#L2) · Imports `from knowledgehub.tools.claims_tools import ClaimsTools`.
+- [3](../src/knowledgehub/tools/langchain_tools.py#L3) · Imports `from knowledgehub.retrieval.rag import RAGService`.
+- [6](../src/knowledgehub/tools/langchain_tools.py#L6) · Defines the callable `build_langchain_tools`.
+- [7](../src/knowledgehub/tools/langchain_tools.py#L7) · Documents the surrounding code.
+- [8](../src/knowledgehub/tools/langchain_tools.py#L8) · Branches on `role not in {'claims_officer', 'claims_reviewer'}`.
+- [9](../src/knowledgehub/tools/langchain_tools.py#L9) · Raises `PermissionError('A recognised internal role is required')`.
+- [11](../src/knowledgehub/tools/langchain_tools.py#L11) · Starts an exception-handling block.
+- [12](../src/knowledgehub/tools/langchain_tools.py#L12) · Imports `from langchain_core.tools import tool`.
+- [14](../src/knowledgehub/tools/langchain_tools.py#L14) · Raises `RuntimeError('Install langchain-core to expose LangChain tools')`.
+- [16](../src/knowledgehub/tools/langchain_tools.py#L16) · Sets `services`.
+- [17](../src/knowledgehub/tools/langchain_tools.py#L17) · Sets `rag`.
+- [20](../src/knowledgehub/tools/langchain_tools.py#L20) · Defines the callable `get_claim_details`.
+- [21](../src/knowledgehub/tools/langchain_tools.py#L21) · Documents the surrounding code.
+- [22](../src/knowledgehub/tools/langchain_tools.py#L22) · Returns `services.get_claim_details(claim_id).model_dump(mode='json')`.
+- [25](../src/knowledgehub/tools/langchain_tools.py#L25) · Defines the callable `lookup_policy_coverage`.
+- [28](../src/knowledgehub/tools/langchain_tools.py#L28) · Documents the surrounding code.
+- [29](../src/knowledgehub/tools/langchain_tools.py#L29) · Returns `services.lookup_policy_coverage(policy_number, incident_date, damage_type).model_dump(mode='json')`.
+- [34](../src/knowledgehub/tools/langchain_tools.py#L34) · Defines the callable `calculate_repair_estimate`.
+- [37](../src/knowledgehub/tools/langchain_tools.py#L37) · Documents the surrounding code.
+- [38](../src/knowledgehub/tools/langchain_tools.py#L38) · Returns `services.calculate_repair_estimate(damage_type, vehicle_type, severity, claim_id).model_dump(mode='json')`.
+- [43](../src/knowledgehub/tools/langchain_tools.py#L43) · Defines the callable `search_knowledge`.
+- [44](../src/knowledgehub/tools/langchain_tools.py#L44) · Documents the surrounding code.
+- [45](../src/knowledgehub/tools/langchain_tools.py#L45) · Sets `documents`.
+- [46](../src/knowledgehub/tools/langchain_tools.py#L46) · Returns `[{'page_content': doc.page_content, 'metadata': doc.metadata} for doc in documents]`.
+- [51](../src/knowledgehub/tools/langchain_tools.py#L51) · Returns `[get_claim_details, lookup_policy_coverage, calculate_repair_estimate, search_knowledge]`.

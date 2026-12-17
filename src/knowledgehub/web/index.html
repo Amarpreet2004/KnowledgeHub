@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102a36">
+  <title>KnowledgeHub | Claims workspace</title>
+  <link rel="icon" type="image/svg+xml" href="/workspace-assets/favicon.svg">
+  <link rel="stylesheet" href="/workspace-assets/workspace.css">
+  <script src="/workspace-assets/workspace.js" defer></script>
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-mark" viewBox="0 0 32 32"><path d="M3 10 16 3l13 7-13 7z"/><path d="m3 16 13 7 13-7M3 22l13 7 13-7"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6zM14 3v6h5M9 13h7M9 17h7"/></symbol>
+    <symbol id="i-review" viewBox="0 0 24 24"><path d="M8 5H5v16h14V5h-3M9 3h6v4H9zM8 14l3 3 5-6"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 4h16v13H9l-5 4zM8 9h8M8 12h5"/></symbol>
+    <symbol id="i-track" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2"/><circle cx="18" cy="12" r="2"/><circle cx="6" cy="19" r="2"/><path d="M8 5h4a4 4 0 0 1 4 4v1M16 14v1a4 4 0 0 1-4 4H8"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+  </svg>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#overview" data-page="overview">
+        <span class="brand-mark"><svg class="icon"><use href="#i-mark"/></svg></span>
+        <span><strong>KnowledgeHub</strong><small>Claims intelligence</small></span>
+      </a>
+      <div class="nav-label">WORKSPACE</div>
+      <nav id="navigation">
+        <button data-page="overview"><svg class="icon"><use href="#i-grid"/></svg>Overview</button>
+        <button data-page="officer"><svg class="icon"><use href="#i-file"/></svg>Claims workspace</button>
+        <button data-page="reviewer"><svg class="icon"><use href="#i-review"/></svg>Review queue</button>
+        <button data-page="chat"><svg class="icon"><use href="#i-chat"/></svg>Knowledge chat</button>
+        <button data-page="tracking"><svg class="icon"><use href="#i-track"/></svg>Workflow tracking</button>
+      </nav>
+      <div class="sidebar-tools" id="sidebar-tools" hidden>
+        <button class="reset-button" id="reset-open" type="button">Reset workflow database</button>
+      </div>
+    </aside>
+    <button class="scrim" id="scrim" aria-label="Close navigation" hidden></button>
+    <div class="main-shell">
+      <header class="topbar">
+        <button class="menu-button" id="menu-button" aria-label="Open navigation" aria-expanded="false"><svg class="icon"><use href="#i-menu"/></svg></button>
+        <div class="breadcrumb"><span>Workspace</span><span class="crumb-divider">/</span><strong id="crumb">Overview</strong></div>
+        <span class="connection" id="connection"><i></i>Connecting</span>
+      </header>
+      <main id="content" tabindex="-1" aria-live="polite"><div class="loading">Opening workspace…</div></main>
+      <footer class="footer"><span>KnowledgeHub · Claims operations</span><span>Preliminary assessments require human review</span></footer>
+    </div>
+  </div>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <dialog id="reset-dialog" class="reset-dialog">
+    <form id="reset-form">
+      <h2>Reset local workspace</h2>
+      <p>This permanently clears saved assessments, review decisions and graph checkpoints. Claim source files and the vector index are kept.</p>
+      <label for="reset-confirm">Type RESET to confirm</label>
+      <input id="reset-confirm" autocomplete="off" required>
+      <p id="reset-error" class="reset-error" role="alert"></p>
+      <div class="actions">
+        <button class="button" id="reset-cancel" type="button">Cancel</button>
+        <button class="button danger" id="reset-submit" type="submit" disabled>Reset workspace</button>
+      </div>
+    </form>
+  </dialog>
+  <template id="hero-art">
+    <svg class="hero-art" viewBox="0 0 400 240" aria-hidden="true">
+      <defs>
+        <linearGradient id="layer-top" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#b7ffdd"/><stop offset="1" stop-color="#44caa7"/></linearGradient>
+        <linearGradient id="layer-side" x1="0" x2="1"><stop stop-color="#247c79"/><stop offset="1" stop-color="#42b39c"/></linearGradient>
+        <pattern id="art-grid" width="23" height="23" patternUnits="userSpaceOnUse"><path d="M23 0H0V23" fill="none" stroke="#7ed9c5" stroke-opacity=".17"/></pattern>
+      </defs>
+      <rect width="400" height="240" fill="url(#art-grid)"/>
+      <g fill="none" stroke="#8de6ce" stroke-opacity=".3"><ellipse cx="210" cy="151" rx="157" ry="65"/><ellipse cx="210" cy="151" rx="130" ry="53"/></g>
+      <g class="art-layers" stroke-linejoin="round">
+        <path d="m94 153 111-53 113 53-112 54z" fill="#2c827b" stroke="#78d3b8"/>
+        <path d="m94 153 112 54 112-54v12l-112 54-112-54z" fill="url(#layer-side)"/>
+        <path d="m94 122 111-53 113 53-112 54z" fill="#49b69b" stroke="#9df1d1"/>
+        <path d="m94 122 112 54 112-54v12l-112 54-112-54z" fill="url(#layer-side)"/>
+        <path d="m94 88 111-53 113 53-112 54z" fill="url(#layer-top)" stroke="#c7ffe4"/>
+        <path d="m94 88 112 54 112-54v12l-112 54-112-54z" fill="url(#layer-side)"/>
+        <g fill="none" stroke="#247e70" stroke-width="2.5"><path d="m164 88 40-19 42 19-41 20z"/><path d="m179 88 26 12 26-12M190 82l28 13"/></g>
+      </g>
+      <g fill="#b6ffe3"><circle cx="53" cy="116" r="3"/><circle cx="350" cy="93" r="3"/><circle cx="339" cy="183" r="2"/></g>
+    </svg>
+  </template>
+</body>
+</html>

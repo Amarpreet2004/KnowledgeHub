@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KnowledgeHub | Presentation guide</title>
+<style>
+:root{color-scheme:light;--ink:#163249;--muted:#50677a;--teal:#126b73;--line:#d8e4e9;--paper:#fff;--bg:#edf4f6}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+header{background:linear-gradient(120deg,#12334c,#176b78);color:white;padding:3rem max(5vw,1.2rem)}
+header small,.eyebrow{font-weight:700;letter-spacing:.14em;font-size:.76rem}h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.1;margin:.5rem 0}h2,h3{line-height:1.25}
+main{max-width:1100px;margin:auto;padding:1.5rem}nav,.tabs{display:flex;gap:.5rem;flex-wrap:wrap}
+button,a{font:inherit}button{cursor:pointer;border:1px solid var(--line);background:white;color:var(--ink);border-radius:10px;padding:.65rem .9rem}
+button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}a{color:var(--teal)}
+section{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:1.5rem;margin:1.3rem 0}
+.flow{display:flex;align-items:stretch;gap:.45rem;flex-wrap:wrap;margin:1.2rem 0}
+.node{flex:1 1 125px;text-align:left;border-top:4px solid #36a49e;min-height:76px}
+.arrow{align-self:center;color:var(--teal);font-weight:700}.detail{background:#edf7f6;border-left:4px solid var(--teal);padding:1rem;border-radius:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}.card{border:1px solid var(--line);padding:1rem;border-radius:12px}
+.muted{color:var(--muted)}code{background:#e9f1f4;padding:.12rem .3rem;border-radius:4px}summary{cursor:pointer;font-weight:650}li{margin:.35rem 0}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #d18c25;outline-offset:3px}
+@media print{body{background:white}nav,.tabs,.arrow{display:none}section{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><small>KNOWLEDGEHUB / PROJECT WALKTHROUGH</small><h1>Claims Assessment</h1><p>Explore the architecture, follow a claim and explain the engineering choices.</p></header>
+<main>
+<nav aria-label="Guide sections"><a href="#flows">Workflows</a><a href="#stack">Technology</a><a href="#people">People</a><a href="#cases">Case studies</a><a href="#demo">Demo</a><a href="#limits">Limitations</a></nav>
+<section id="flows">
+<div class="eyebrow">01 / SYSTEM FLOWS</div><h2>Explore the workflow</h2>
+<p class="muted">Choose a workflow, then select a step to inspect its responsibility.</p>
+<div class="tabs" id="tabs"></div><h3 id="flow-title"></h3><div class="flow" id="flow"></div>
+<div class="detail" id="detail" aria-live="polite"></div>
+</section>
+<section id="stack"><div class="eyebrow">02 / TECHNOLOGY</div><h2>Why these components?</h2>
+<div class="grid">
+<div class="card"><h3>HTML/CSS/JavaScript + FastAPI</h3><p>Interactive workspace and typed HTTP routes keep the interface separate from the assessment service.</p></div>
+<div class="card"><h3>LangGraph + LangChain</h3><p>Graph state and review interrupts coordinate specialists. Chains and retrievers connect models to source material.</p></div>
+<div class="card"><h3>Gemini + Chroma</h3><p>Gemini generates structured responses and embeddings. Chroma persists vectors for semantic similarity search.</p></div>
+<div class="card"><h3>BM25 + SQLite</h3><p>BM25 finds exact terms. SQLite stores local review events and graph checkpoints.</p></div>
+</div></section>
+<section id="people"><div class="eyebrow">03 / PEOPLE</div><h2>Explore each perspective</h2>
+<div class="tabs" id="people-tabs"></div><div class="detail" id="people-detail" aria-live="polite"></div>
+<p class="muted">Officer and reviewer are application roles. Research is available to either role. Operators work through the CLI and configuration.</p>
+<a href="PERSONAS_AND_CASE_STUDIES.md">Read the full person-based guide</a></section>
+<section id="cases"><div class="eyebrow">04 / CASE STUDIES</div><h2>Inspect the eight training cases</h2>
+<p>Open a case to see what to demonstrate and the expected recommendation. The offline runner checks these cases with the model disabled.</p>
+<div id="case-list"></div><p><a href="CASE_STUDY_RESULTS.md">View recorded test results</a></p></section>
+<section id="demo"><div class="eyebrow">05 / DEMONSTRATION</div><h2>Interview walkthrough</h2>
+<ol><li>Open the officer workspace and load <code>CLM-1004</code>.</li><li>Run the assessment and explain coverage, evidence and the indicative estimate.</li><li>Send the draft for review. Switch to the reviewer workspace in local mode.</li><li>Record a decision and inspect the tracking history.</li><li>Ask the knowledge assistant about a policy and inspect its citations.</li></ol>
+<details><summary>What happens when evidence is missing?</summary><p>Try CLM-1003. The checklist identifies missing evidence and the coordinator recommends requesting information. A reviewer still records the decision.</p></details>
+<details><summary>Why use both dense and lexical search?</summary><p>Dense retrieval matches meaning across different wording. BM25 helps with exact policy IDs and terms. Weighted reciprocal rank fusion combines their rankings.</p></details>
+<details><summary>Why retain a human review step?</summary><p>The model can misinterpret wording. The application prepares a preliminary report and pauses the graph until an authorised reviewer responds.</p></details>
+</section>
+<section id="limits"><div class="eyebrow">06 / LIMITATIONS</div><h2>Discuss the boundaries</h2>
+<ul><li>Identity headers require a trusted gateway. Local role switching is for demonstrations.</li><li>Source quote checks do not prove every claim in a generated answer.</li><li>Chat memory is process-local. SQLite and Chroma are local stores.</li><li>Scanned PDFs need OCR. Changing the embedding model requires rebuilding the index.</li><li>All supplied records are synthetic. Production use requires security, privacy and domain review.</li></ul>
+</section>
+</main>
+<script>
+const flows = {
+  "Architecture":[
+    ["Workspace","The browser workspace presents claim lookup, review, chat and tracking screens."],
+    ["API","FastAPI validates requests and checks the role supplied by the trusted gateway."],
+    ["LangGraph","Coordinates policy and evidence specialists and pauses for a reviewer."],
+    ["JSON records","Claims, policy schedules, rules and rates are read from reference files."],
+    ["SQLite","Stores review requests, decision events and LangGraph checkpoints."],
+    ["Chroma","Persists chunk vectors and metadata. BM25 uses authorised chunks for lexical search."],
+    ["Gemini","Provides chat responses and document and query embeddings."]
+  ],
+  "Ingestion":[
+    ["PDFs","Registered PDFs are selected from document metadata. TXT mirrors are excluded."],
+    ["Extract","pypdf extracts text per page and retains the one-based page number."],
+    ["Chunk","Recursive splitting creates overlapping chunks. SHA-256 IDs support repeatable upserts."],
+    ["Embed","Gemini generates vectors for chunk text using the configured embedding model."],
+    ["Index","Chroma persists vectors and metadata for role-filtered search."]
+  ],
+  "Retrieval":[
+    ["Question","The question and bounded follow-up context form the search query."],
+    ["Access","The role determines which document access levels can be searched."],
+    ["Search","Dense similarity and BM25 retrieve authorised chunks."],
+    ["Fusion","LangChain combines ranked results with weighted reciprocal rank fusion."],
+    ["Answer","Gemini returns a structured answer. Local checks verify cited IDs and quotations or abstain."]
+  ],
+  "Assessment":[
+    ["Claim","Load the structured claim by ID."],
+    ["Checks","Apply policy-date and coverage rules. Calculate an indicative repair estimate when supported."],
+    ["Supervisor","A typed routing response is checked. Both specialists remain mandatory."],
+    ["Specialists","Policy and evidence specialists interpret retrieved excerpts. Evidence requirements are computed from the training data."],
+    ["Coordinator","Combine findings and recommend human review or more information."],
+    ["Review","The graph pauses. The officer submits the draft and a reviewer records a decision."]
+  ]
+};
+const tabs=document.querySelector("#tabs"), flow=document.querySelector("#flow"), detail=document.querySelector("#detail");
+function showFlow(name){
+  for(const button of tabs.children) button.setAttribute("aria-pressed",String(button.textContent===name));
+  document.querySelector("#flow-title").textContent=name;
+  flow.replaceChildren();
+  flows[name].forEach(([title,description],index)=>{
+    if(index && name!=="Architecture"){const arrow=document.createElement("span");arrow.className="arrow";arrow.textContent="→";arrow.setAttribute("aria-hidden","true");flow.append(arrow)}
+    const button=document.createElement("button");button.className="node";button.textContent=(index+1)+". "+title;
+    button.onclick=()=>{for(const node of flow.querySelectorAll("button"))node.setAttribute("aria-pressed",String(node===button));detail.textContent=description};
+    flow.append(button);
+  });
+  flow.querySelector("button").click();
+}
+Object.keys(flows).forEach(name=>{const button=document.createElement("button");button.textContent=name;button.onclick=()=>showFlow(name);tabs.append(button)});
+showFlow("Architecture");
+const people={
+  "Officer":"Look up a claim, run checks, inspect findings and submit the draft. Use chat and tracking for research and history.",
+  "Reviewer":"Inspect the pending queue and findings. Approve the draft, override with a reason or request information. Review the saved decision in tracking.",
+  "Researcher":"Either role can ask a source-grounded question, inspect citations, ask a follow-up and clear chat. Access depends on the role.",
+  "Operator":"Validate records, ingest PDFs, run evaluations and configure the trusted gateway. These are maintenance tasks."
+};
+const personTabs=document.querySelector("#people-tabs"), personDetail=document.querySelector("#people-detail");
+function showPerson(name){
+  for(const button of personTabs.children)button.setAttribute("aria-pressed",String(button.textContent===name));
+  personDetail.textContent=people[name];
+}
+Object.keys(people).forEach(name=>{const button=document.createElement("button");button.textContent=name;button.onclick=()=>showPerson(name);personTabs.append(button)});
+showPerson("Officer");
+const cases=[
+  ["CLM-1004 · Collision","Inspect the active policy and estimate. Expect needs_review and human_review."],
+  ["CLM-1003 · Photographs","Inspect missing photographs. Expect request_more_information."],
+  ["CLM-1005 · Policy period","Compare incident and policy dates. Expect not_covered and human_review."],
+  ["CLM-1002 · Third-party only","Inspect the own-vehicle rule. Expect not_covered and human_review."],
+  ["CLM-1008 · Theft","Inspect missing police-report and keys information. Expect request_more_information."],
+  ["CLM-1007 · Cancellation","Inspect the cancellation date. Expect not_covered and human_review."],
+  ["CLM-1009 · Mechanical failure","Inspect the breakdown rule. Expect not_covered and human_review."],
+  ["CLM-1010 · Fire","Inspect missing authority evidence. Expect request_more_information."]
+];
+for(const [title,description] of cases){
+  const item=document.createElement("details"), summary=document.createElement("summary"), body=document.createElement("p");
+  summary.textContent=title;body.textContent=description;item.append(summary,body);document.querySelector("#case-list").append(item);
+}
+</script>
+</body>
+</html>

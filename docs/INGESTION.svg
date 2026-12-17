@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 230" role="img" aria-labelledby="title desc">
+<title id="title">Document ingestion</title><desc id="desc">Registered PDF pages become searchable chunks</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#368d91"/></marker></defs>
+<rect width="1000" height="230" rx="18" fill="#f1f6f7"/>
+<text x="36" y="40" font-family="Segoe UI,Arial" font-size="23" font-weight="700" fill="#163249">Document ingestion</text>
+<text x="36" y="65" font-family="Segoe UI,Arial" font-size="14" fill="#50677a">Registered PDF pages become searchable chunks</text>
+<path d="M193 143 H222" fill="none" stroke="#368d91" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M387 143 H416" fill="none" stroke="#368d91" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M581 143 H610" fill="none" stroke="#368d91" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M775 143 H804" fill="none" stroke="#368d91" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="28" y="112" width="165" height="62" rx="12" fill="#ffffff" stroke="#b8cdd3"/>
+<text x="110.5" y="137" text-anchor="middle" font-family="Segoe UI,Arial" font-size="16" font-weight="700" fill="#163249">PDF pages</text>
+<text x="110.5" y="157" text-anchor="middle" font-family="Segoe UI,Arial" font-size="12" fill="#50677a">pypdf</text>
+<rect x="222" y="112" width="165" height="62" rx="12" fill="#ffffff" stroke="#b8cdd3"/>
+<text x="304.5" y="137" text-anchor="middle" font-family="Segoe UI,Arial" font-size="16" font-weight="700" fill="#163249">Chunking</text>
+<text x="304.5" y="157" text-anchor="middle" font-family="Segoe UI,Arial" font-size="12" fill="#50677a">Overlap + IDs</text>
+<rect x="416" y="112" width="165" height="62" rx="12" fill="#e2f2ef" stroke="#b8cdd3"/>
+<text x="498.5" y="137" text-anchor="middle" font-family="Segoe UI,Arial" font-size="16" font-weight="700" fill="#163249">Embeddings</text>
+<text x="498.5" y="157" text-anchor="middle" font-family="Segoe UI,Arial" font-size="12" fill="#50677a">Gemini</text>
+<rect x="610" y="112" width="165" height="62" rx="12" fill="#e8eefb" stroke="#b8cdd3"/>
+<text x="692.5" y="137" text-anchor="middle" font-family="Segoe UI,Arial" font-size="16" font-weight="700" fill="#163249">Chroma</text>
+<text x="692.5" y="157" text-anchor="middle" font-family="Segoe UI,Arial" font-size="12" fill="#50677a">Persistent index</text>
+<rect x="804" y="112" width="165" height="62" rx="12" fill="#ffffff" stroke="#b8cdd3"/>
+<text x="886.5" y="137" text-anchor="middle" font-family="Segoe UI,Arial" font-size="16" font-weight="700" fill="#163249">Search</text>
+<text x="886.5" y="157" text-anchor="middle" font-family="Segoe UI,Arial" font-size="12" fill="#50677a">Role filter</text>
+</svg>

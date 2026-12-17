@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 480" role="img" aria-labelledby="title desc">
+<title id="title">System architecture</title><desc id="desc">Identity headers come from a trusted gateway in deployment. Arrows show service dependencies.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#368d91"/></marker></defs>
+<rect width="1000" height="480" rx="18" fill="#f1f6f7"/>
+<text x="36" y="40" font-family="Segoe UI,Arial" font-size="23" font-weight="700" fill="#163249">System architecture</text>
+<text x="36" y="65" font-family="Segoe UI,Arial" font-size="14" fill="#50677a">Identity headers come from a trusted gateway in deployment. Arrows show service dependencies.</text>
+<path d="M138 270 V172" fill="none" stroke="#368d91" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M241 141 H280" fill="none" stroke="#368d91" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M485 141 H524" fill="none" stroke="#368d91" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M729 141 H768" fill="none" stroke="#368d91" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M382 110 V92 H870 V110" fill="none" stroke="#368d91" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M382 172 V270" fill="none" stroke="#368d91" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M626 172 V270" fill="none" stroke="#368d91" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M870 172 V270" fill="none" stroke="#368d91" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M768 155 H746 V416 H729" fill="none" stroke="#368d91" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M973 141 H987 V416 H973" fill="none" stroke="#368d91" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="36" y="110" width="205" height="62" rx="12" fill="#ffffff" stroke="#b8cdd3"/>
+<text x="138.5" y="135" text-anchor="middle" font-family="Segoe UI,Arial" font-size="16" font-weight="700" fill="#163249">Workspace</text>
+<text x="138.5" y="155" text-anchor="middle" font-family="Segoe UI,Arial" font-size="12" fill="#50677a">HTML / CSS / JS</text>
+<rect x="280" y="110" width="205" height="62" rx="12" fill="#ffffff" stroke="#b8cdd3"/>
+<text x="382.5" y="135" text-anchor="middle" font-family="Segoe UI,Arial" font-size="16" font-weight="700" fill="#163249">API</text>
+<text x="382.5" y="155" text-anchor="middle" font-family="Segoe UI,Arial" font-size="12" fill="#50677a">FastAPI routes</text>
+<rect x="524" y="110" width="205" height="62" rx="12" fill="#e2f2ef" stroke="#b8cdd3"/>
+<text x="626.5" y="135" text-anchor="middle" font-family="Segoe UI,Arial" font-size="16" font-weight="700" fill="#163249">Assessment</text>
+<text x="626.5" y="155" text-anchor="middle" font-family="Segoe UI,Arial" font-size="12" fill="#50677a">LangGraph + Python tools</text>
+<rect x="768" y="110" width="205" height="62" rx="12" fill="#e2f2ef" stroke="#b8cdd3"/>
+<text x="870.5" y="135" text-anchor="middle" font-family="Segoe UI,Arial" font-size="16" font-weight="700" fill="#163249">Retrieval</text>
+<text x="870.5" y="155" text-anchor="middle" font-family="Segoe UI,Arial" font-size="12" fill="#50677a">LangChain RAG</text>
+<rect x="36" y="270" width="205" height="62" rx="12" fill="#ffffff" stroke="#b8cdd3"/>
+<text x="138.5" y="295" text-anchor="middle" font-family="Segoe UI,Arial" font-size="16" font-weight="700" fill="#163249">Identity gateway</text>
+<text x="138.5" y="315" text-anchor="middle" font-family="Segoe UI,Arial" font-size="12" fill="#50677a">Verified role and user ID</text>
+<rect x="280" y="270" width="205" height="62" rx="12" fill="#e8eefb" stroke="#b8cdd3"/>
+<text x="382.5" y="295" text-anchor="middle" font-family="Segoe UI,Arial" font-size="16" font-weight="700" fill="#163249">Review database</text>
+<text x="382.5" y="315" text-anchor="middle" font-family="Segoe UI,Arial" font-size="12" fill="#50677a">SQLite events + checkpoints</text>
+<rect x="524" y="270" width="205" height="62" rx="12" fill="#e8eefb" stroke="#b8cdd3"/>
+<text x="626.5" y="295" text-anchor="middle" font-family="Segoe UI,Arial" font-size="16" font-weight="700" fill="#163249">Reference files</text>
+<text x="626.5" y="315" text-anchor="middle" font-family="Segoe UI,Arial" font-size="12" fill="#50677a">JSON claims and rules</text>
+<rect x="768" y="270" width="205" height="62" rx="12" fill="#e8eefb" stroke="#b8cdd3"/>
+<text x="870.5" y="295" text-anchor="middle" font-family="Segoe UI,Arial" font-size="16" font-weight="700" fill="#163249">Vector database</text>
+<text x="870.5" y="315" text-anchor="middle" font-family="Segoe UI,Arial" font-size="12" fill="#50677a">Chroma chunks + vectors</text>
+<rect x="524" y="385" width="205" height="62" rx="12" fill="#ffffff" stroke="#b8cdd3"/>
+<text x="626.5" y="410" text-anchor="middle" font-family="Segoe UI,Arial" font-size="16" font-weight="700" fill="#163249">Lexical search</text>
+<text x="626.5" y="430" text-anchor="middle" font-family="Segoe UI,Arial" font-size="12" fill="#50677a">BM25 over allowed chunks</text>
+<rect x="768" y="385" width="205" height="62" rx="12" fill="#e2f2ef" stroke="#b8cdd3"/>
+<text x="870.5" y="410" text-anchor="middle" font-family="Segoe UI,Arial" font-size="16" font-weight="700" fill="#163249">Model provider</text>
+<text x="870.5" y="430" text-anchor="middle" font-family="Segoe UI,Arial" font-size="12" fill="#50677a">Gemini chat + embeddings</text>
+</svg>
