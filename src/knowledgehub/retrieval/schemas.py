@@ -18,6 +18,14 @@ class GroundedAnswer(BaseModel):
     citations: list[AnswerCitation] = Field(default_factory=list)
 
 
+class SelectedEvidenceAnswer(BaseModel):
+    """An answer that selects passage IDs supplied by the application."""
+    model_config = ConfigDict(extra="forbid")
+    answer: str
+    abstained: bool
+    evidence_ids: list[str] = Field(default_factory=list)
+
+
 class SpecialistCitation(BaseModel):
     model_config = ConfigDict(extra="forbid")
     document_id: str

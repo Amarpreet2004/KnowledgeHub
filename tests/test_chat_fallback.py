@@ -11,10 +11,64 @@ from knowledgehub.api.main import app
 from knowledgehub.core.exceptions import PermissionDeniedError
 from knowledgehub.retrieval.rag import RAGService
 from knowledgehub.retrieval.local_search import local_answer
-from knowledgehub.retrieval.schemas import AnswerCitation, GroundedAnswer
+from knowledgehub.retrieval.schemas import AnswerCitation, GroundedAnswer, SelectedEvidenceAnswer
 
 
 class ChatFallbackTests(unittest.TestCase):
+    def test_invalid_quote_recovers_with_authorised_source_ids(self):
+        document = Document(
+            page_content="The policy covers accidental damage subject to exclusions.",
+            metadata={"document_id": "POL-001", "page": 1, "chunk_id": "one",
+                      "source_type": "policy", "access_level": "shared"},
+        )
+        restricted = Document(
+            page_content="Restricted reviewer information.",
+            metadata={"document_id": "PRIVATE", "page": 1, "access_level": "claims_reviewer"},
+        )
+        initial = GroundedAnswer(answer="Unverified answer", abstained=False, citations=[
+            AnswerCitation(document_id="POL-001", page=1, quote="Every loss is covered")
+        ])
+        def select(prompt):
+            self.assertNotIn("Restricted reviewer information", str(prompt))
+            return SelectedEvidenceAnswer(answer="Accidental damage is subject to exclusions.",
+                                          abstained=False, evidence_ids=["S1"])
+        model = type("SampleModel", (), {
+            "with_structured_output": lambda self, schema: RunnableLambda(
+                select if schema is SelectedEvidenceAnswer else lambda _: initial
+            )
+        })()
+        service = RAGService(vector_store=object())
+        with patch.object(service, "build_retriever", return_value=RunnableLambda(lambda _: [document, restricted])), \
+             patch("knowledgehub.retrieval.rag.get_chat_model", return_value=model), \
+             patch("knowledgehub.retrieval.rag.with_gemini_retry", side_effect=lambda chain: chain):
+            result = service.answer("What damage is covered?", "claims_officer")
+        self.assertEqual(result["mode"], "source_id_recovery")
+        self.assertEqual(result["citations"][0]["quoted_text"], document.page_content)
+        self.assertNotIn("Unverified answer", result["answer"])
+
+    def test_unknown_recovery_ids_keep_excerpt_fallback(self):
+        document = Document(
+            page_content="The checklist requires accident photographs for review.",
+            metadata={"document_id": "SOP-002", "page": 1, "access_level": "shared"},
+        )
+        initial = GroundedAnswer(answer="Unverified answer", abstained=False, citations=[
+            AnswerCitation(document_id="SOP-002", page=1, quote="No photographs needed")
+        ])
+        model = type("SampleModel", (), {
+            "with_structured_output": lambda self, schema: RunnableLambda(
+                lambda _: SelectedEvidenceAnswer(answer="Unverified answer", abstained=False,
+                                                 evidence_ids=["S999"])
+                if schema is SelectedEvidenceAnswer else initial
+            )
+        })()
+        service = RAGService(vector_store=object())
+        with patch.object(service, "build_retriever", return_value=RunnableLambda(lambda _: [document])), \
+             patch("knowledgehub.retrieval.rag.get_chat_model", return_value=model), \
+             patch("knowledgehub.retrieval.rag.with_gemini_retry", side_effect=lambda chain: chain):
+            result = service.answer("What photographs are required?", "claims_officer")
+        self.assertEqual(result["mode"], "verified_excerpts")
+        self.assertNotIn("Unverified answer", result["answer"])
+
     def test_comprehensive_policy_question_returns_policy_passages(self):
         result = local_answer("What does the comprehensive motor policy cover?", "claims_officer")
         self.assertFalse(result["abstained"])
