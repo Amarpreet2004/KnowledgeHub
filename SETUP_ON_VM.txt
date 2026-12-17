@@ -1,0 +1,70 @@
+KNOWLEDGEHUB - WINDOWS VM SETUP
+==============================
+
+These steps assume you have already cloned the GitHub repository onto the VM.
+Run the commands in PowerShell from the cloned project folder.
+
+1. CHECK PYTHON
+
+Install Python 3.11 or newer if it is missing. Then run:
+
+    python --version
+
+2. CREATE THE VIRTUAL ENVIRONMENT
+
+    python -m venv .venv
+    .\.venv\Scripts\python.exe -m pip install --upgrade pip
+
+3. INSTALL PROJECT DEPENDENCIES
+
+    .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+    .\.venv\Scripts\python.exe -m pip install -e . --no-deps
+    .\.venv\Scripts\python.exe -m pip check
+
+4. CONFIGURE GEMINI
+
+    Copy-Item .env.example .env
+    notepad .env
+
+Set GEMINI_API_KEY to your own valid key in the private .env file.
+Save and close Notepad. Never commit or share the .env file or API key.
+The .env file is excluded from Git by .gitignore.
+
+5. VALIDATE DATA AND BUILD THE SEARCH INDEX
+
+    .\.venv\Scripts\python.exe -m knowledgehub.cli validate-data
+    .\.venv\Scripts\python.exe scripts/check_gemini.py
+    .\.venv\Scripts\python.exe -m knowledgehub.cli ingest
+
+Gemini access and an internet connection are required for embeddings and
+generation. The diagnostic uses invented text. Ingestion sends the project
+document chunks to the configured embedding provider and may incur usage costs.
+The index is stored locally under data/chroma.
+
+6. START KNOWLEDGEHUB
+
+    .\Start-KnowledgeHub.cmd
+
+Open the browser address printed in PowerShell. Keep the console open.
+Press Ctrl+C in the console to stop the server.
+
+7. TEST THE WORKSPACE
+
+Open Claims workspace and select CLM-1004. Run the assessment, inspect the
+draft and send it for review. Open Review queue and record a decision.
+Open Workflow tracking to check the saved outcome.
+
+Open Knowledge chat and ask:
+    What does the comprehensive motor policy cover?
+
+Check the answer and its source citations. If Gemini or the index is
+unavailable, the chat may show matching source excerpts instead.
+
+8. OPTIONAL LOCAL TESTS
+
+    .\.venv\Scripts\python.exe -m unittest discover -s tests -v
+    .\.venv\Scripts\python.exe -m knowledgehub.cli evaluate-tools
+
+If startup fails, check the Python installation, dependency installation,
+private .env settings and network access. If a port is already in use,
+the launcher selects another available port. Use the printed address.
