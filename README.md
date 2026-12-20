@@ -14,7 +14,7 @@ Claims officers need to reconcile policy dates, coverage wording, evidence requi
 - Provide source-grounded chat and record reviewer decisions.
 
 ### Scope and use cases
-Officers look up a claim, generate a draft and submit it for review. Reviewers inspect pending reports and record a decision. Both roles can research authorised references and inspect workflow history. All records and policy wording are synthetic. The system does not settle claims or authorise repairs.
+Officers use the claims workspace and knowledge chat to prepare and submit drafts. Reviewers use the review queue and workflow tracking to record and inspect decisions. Both roles have their own overview. All records and policy wording are synthetic. The system does not settle claims or authorise repairs.
 
 ## 2. System architecture
 
@@ -22,9 +22,9 @@ Officers look up a claim, generate a draft and submit it for review. Reviewers i
 
 ```mermaid
 flowchart LR
-  U[Officer / reviewer] --> G[Trusted identity gateway]
-  G --> UI[HTML/CSS/JavaScript workspace]
-  UI --> API[FastAPI routes]
+  U[Officer / reviewer] --> UI[HTML/CSS/JavaScript workspace]
+  UI --> A[Local session or trusted identity gateway]
+  A --> API[FastAPI routes]
   API --> W[LangGraph assessment]
   API --> R[RAG service]
   W --> T[Python business tools]
@@ -118,9 +118,9 @@ The supervisor uses a typed model response to describe routing. Both specialists
 
 The officer first generates a draft, then explicitly sends it to the reviewer queue. A reviewer can approve the preliminary assessment, override it with a reason, or request information. Review events are saved in SQLite. Tracking shows saved outputs and decisions; it is not a timestamped execution trace of every agent. The streaming endpoint emits safe step names and interrupt events.
 
-The Claims workspace lists unassessed claims in a dropdown and also accepts a claim ID. Once an assessment is generated, the claim is removed from that list. An unsubmitted draft can be reopened to send it for review. Submitted and decided claims cannot be assessed again or changed through the review endpoint. Workflow tracking displays the recorded reviewer outcome alongside the original coverage rule result. Approval applies to the preliminary assessment and does not rewrite the underlying rule result or settle the claim.
+The Claims workspace starts with a claim ID search, followed by the Claim mailbox. Click a card to open an unassessed claim or continue an unsubmitted draft. A draft can also be opened by its claim ID. Once a claim is submitted, it leaves the mailbox and cannot be assessed again. Submitted and decided claims cannot be assessed again or changed through the review endpoint. Workflow tracking displays the recorded reviewer outcome alongside the original coverage rule result. Approval applies to the preliminary assessment and does not rewrite the underlying rule result or settle the claim.
 
-For local demonstrations, **Reset workflow database** in the sidebar clears saved assessments, review decisions and graph checkpoints after you type `RESET`. This cannot be undone. It preserves the source claim files and the Chroma index. The reset endpoint is disabled outside local, development and test modes, and refuses to reset while an assessment or decision is in progress.
+For local demonstrations, a reviewer can use **Reset workflow database** in the sidebar clears saved assessments, review decisions and graph checkpoints after you type `RESET`. This cannot be undone. It preserves the source claim files and the Chroma index. The reset endpoint is disabled outside local, development and test modes, and refuses to reset while an assessment or decision is in progress.
 
 ## 7. Business rules and estimates
 
@@ -171,14 +171,24 @@ Set `GEMINI_API_KEY` in the private `.env` file. Check that the configured chat 
 .\.venv\Scripts\python.exe -m uvicorn knowledgehub.api.main:app --host 127.0.0.1 --port 8000
 ```
 
-Open http://127.0.0.1:8000/ in your browser. FastAPI serves the HTML, CSS and JavaScript workspace and its API from the same address. No second frontend process is needed. The API documentation is at http://127.0.0.1:8000/docs. Use CLM-1004 for a standard demonstration and CLM-1003 for missing evidence. In local mode, opening Claims workspace or Review queue automatically selects the corresponding demonstration role. If the old server is already running, stop it with Ctrl+C and start it again to load the new interface.
+Open http://127.0.0.1:8000/ in your browser. FastAPI serves the HTML, CSS and JavaScript workspace and its API from the same address. No second frontend process is needed. The API documentation is at http://127.0.0.1:8000/docs. Use CLM-1004 for a standard demonstration and CLM-1003 for missing evidence. Sign in on the shared login page using one of these local demonstration accounts.
+
+| Role | Username | Password | Workspace pages |
+|---|---|---|---|
+| Claims Officer | `officer` | `Officer123!` | Overview, Claims workspace, Knowledge chat |
+| Claims Reviewer | `reviewer` | `Reviewer123!` | Overview, Review queue, Workflow tracking |
+
+Use **Sign out** to switch accounts. To test the full flow, sign in as the officer, submit a draft for review, sign out, and sign in as the reviewer. If the old server is already running, stop it with Ctrl+C and start it again to load the new interface.
 
 ## 10. API and security
 
 | Route | Purpose |
 |---|---|
+| `POST /auth/login` | Start a local demo session with a username and password |
+| `POST /auth/logout` | Revoke the local session |
+| `GET /workspace/context` | Current role and workspace information |
 | `GET /health` | Service health |
-| `GET /claims/available` | Unassessed claims for the officer dropdown |
+| `GET /claims/available` | Unassessed claims for the officer mailbox |
 | `GET /claims/drafts` | Officer drafts awaiting submission |
 | `GET /claims/{claim_id}/draft` | Reopen an unsubmitted draft |
 | `GET /claims/{claim_id}` | Claim details |
@@ -191,7 +201,9 @@ Open http://127.0.0.1:8000/ in your browser. FastAPI serves the HTML, CSS and Ja
 | `POST /workspace/reset` | Clear local workflow records and checkpoints after confirmation |
 | `POST /chat` and `POST /chat/clear` | Grounded chat and session clearing |
 
-The API trusts role and user headers. Production deployment needs a trusted authentication gateway that strips client-supplied identity headers and injects verified values. Set `CLAIMS_ENV=production` and restrict direct access to the API behind the gateway. The gateway must forward authenticated identity for both workspace and API requests. Automatic role selection in local mode is for development. The tracking endpoint returns all saved reports to either role. Add record-level authorisation before using sensitive real data.
+Local mode uses the sample accounts above and an eight-hour server-side session with an HttpOnly, SameSite=Strict cookie. The API ignores identity headers in local mode and checks the session role for each protected operation. Sessions are held in memory and end when the server restarts. The reviewer can reset the local workflow after confirming.
+
+The sample passwords are public and are intended only for local demonstrations. Do not expose local mode to untrusted networks. Production deployment needs a trusted authentication gateway that strips client-supplied identity headers and injects verified values. Set `CLAIMS_ENV=production` and restrict direct access to the API behind the gateway. The gateway must forward authenticated identity for both workspace and API requests. Local demo login is disabled in production. Add record-level authorisation and production identity management before using sensitive real data.
 
 ## 11. Evaluation and verification
 
@@ -223,7 +235,7 @@ Troubleshooting examples are illustrative unless marked as observed in the revie
 | Knowledge researcher | Ask role-scoped questions, inspect citations and clear chat history. |
 | Developer or operator | Validate data, ingest documents, run evaluations and configure deployment. |
 
-Both application roles can use chat and tracking. The researcher is a usage perspective, and the operator has no dedicated UI role. The [person-based guide](docs/PERSONAS_AND_CASE_STUDIES.md) maps workflows to actions and expected results. The [case study results](docs/CASE_STUDY_RESULTS.md) record eight offline scenarios.
+The officer can use knowledge chat and the reviewer can use workflow tracking. The researcher is a usage perspective, and the operator has no dedicated UI role. The [person-based guide](docs/PERSONAS_AND_CASE_STUDIES.md) maps workflows to actions and expected results. The [case study results](docs/CASE_STUDY_RESULTS.md) record eight offline scenarios.
 
 ```powershell
 .\.venv\Scripts\python.exe scripts/run_case_studies.py

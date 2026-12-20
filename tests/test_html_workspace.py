@@ -21,11 +21,18 @@ class HtmlWorkspaceTests(unittest.TestCase):
                 home = client.get("/")
                 self.assertEqual(home.status_code, 200)
                 self.assertIn("KnowledgeHub", home.text)
+                self.assertIn("workspace.js?v=5.2", home.text)
+                self.assertEqual(home.headers.get("cache-control"), "no-store")
                 for asset in ("workspace.css", "workspace.js", "favicon.svg"):
                     response = client.get("/workspace-assets/" + asset)
                     self.assertEqual(response.status_code, 200)
+                    self.assertEqual(response.headers.get("cache-control"), "no-store")
                     self.assertGreater(len(response.content), 100)
-                self.assertEqual(client.get("/workspace/context").json(), {"local": True, "role": None, "revision": 4})
+                self.assertEqual(client.get("/workspace/context").status_code, 401)
+                login = client.post("/auth/login", json={"username": "officer", "password": "Officer123!"})
+                self.assertEqual(login.status_code, 200)
+                self.assertEqual(client.get("/workspace/context").json(),
+                                 {"local": True, "role": "claims_officer", "username": "officer", "revision": 5})
 
     def test_production_context_requires_gateway_identity(self):
         with patch.dict(os.environ, {"ENVIRONMENT": "production", "CLAIMS_ENV": "production"}):
@@ -36,7 +43,7 @@ class HtmlWorkspaceTests(unittest.TestCase):
                 self.assertEqual(client.get("/workspace/context", headers=headers).status_code, 403)
                 headers["X-Authenticated-User-ID"] = "reviewer-1"
                 response = client.get("/workspace/context", headers=headers)
-                self.assertEqual(response.json(), {"local": False, "role": "claims_reviewer", "revision": 4})
+                self.assertEqual(response.json(), {"local": False, "role": "claims_reviewer", "username": "reviewer-1", "revision": 5})
 
 
 if __name__ == "__main__":

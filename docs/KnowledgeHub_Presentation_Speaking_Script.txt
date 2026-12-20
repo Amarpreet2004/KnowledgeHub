@@ -1,0 +1,109 @@
+KNOWLEDGEHUB - SIMPLE SPEAKING SCRIPT
+For the 8-slide Business Review PDF
+
+SLIDE 1 - KNOWLEDGEHUB
+
+Good morning everyone. Today I will present KnowledgeHub, a motor insurance
+claims assessment project.
+
+The project helps claims officers check claim details, policy rules and
+evidence in one place. It also gives reviewers a clear report to inspect.
+Our scope is preliminary assessment and policy research. A human reviewer
+records the decision. Payments and repair authorisation are outside the scope.
+
+Next, I will show how the main parts connect.
+
+SLIDE 2 - HIGH LEVEL SYSTEM ARCHITECTURE
+
+The user starts in the web workspace. We use HTML, CSS and JavaScript for
+the screens. FastAPI receives the request and sends it to the right service.
+
+For claim assessment, LangGraph runs the workflow. For policy questions,
+the knowledge service searches the documents and uses Gemini to answer.
+JSON files hold claim facts and rules. Chroma stores document vectors.
+SQLite stores review records and checkpoints.
+
+This setup keeps the main parts easy to inspect and maintain.
+Now let us look at the implementation steps.
+
+SLIDE 3 - IMPLEMENTATION WORKFLOW
+
+First, we read the PDF documents with pypdf and keep their page numbers.
+Next, we split the text into smaller chunks. Gemini creates embeddings,
+which are number representations of text. Chroma stores them for search.
+
+When a user sends a request, FastAPI checks it and routes it. Python tools
+check the rules and calculate estimates. LangGraph coordinates the claim
+steps, and RAG searches the documents. The result is returned to the screen.
+Review records are saved in SQLite.
+
+Next, I will explain how the document search works.
+
+SLIDE 4 - RAG ARCHITECTURE
+
+RAG means Retrieval Augmented Generation. It helps Gemini answer using
+relevant documents.
+
+First, the system checks which documents the user's role can access.
+Dense search looks for similar meaning. BM25 looks for matching words,
+such as a policy ID. Rank fusion combines both lists of results.
+
+Gemini uses the selected passages to answer. The system checks the quoted
+text and page references. If a quote fails the check, the system can try
+again using numbered passages. If it still cannot verify the answer,
+it shows matching source excerpts.
+
+Now I will explain how claim assessment moves through the graph.
+
+SLIDE 5 - LANGGRAPH ARCHITECTURE
+
+LangGraph controls the order of the claim assessment steps.
+It loads the claim and runs the coverage and estimate checks.
+The supervisor sends work to the policy and evidence specialists.
+
+The coordinator brings their findings together. The graph then pauses
+for human review. SQLite saves the checkpoint. When the reviewer records
+a decision, the same workflow resumes.
+
+This makes it easier to follow the assessment from start to review.
+Next, I will show what each role does.
+
+SLIDE 6 - ROLE BASED WORKFLOW
+
+The claims officer selects an available claim, runs the assessment and
+checks the draft. The officer then sends it to the review queue.
+
+The claims reviewer opens the report and checks the evidence and sources.
+The reviewer can approve, override with a reason, or request more information.
+The outcome appears in Workflow tracking.
+
+An assessed claim leaves the available list. Completed decisions are locked.
+Let us see this with a sample claim.
+
+SLIDE 7 - USE CASE: CLAIMS OFFICER
+
+Our example is CLM-1004. The claim is about front bumper damage after
+a low speed collision. The vehicle is a hatchback and the severity is moderate.
+
+The officer selects the claim and runs the assessment. The system checks
+the policy, evidence and indicative repair estimate. The officer opens
+the draft to inspect the findings and citations, then sends it for review.
+
+The request is now waiting for the reviewer.
+
+SLIDE 8 - USE CASE: CLAIMS REVIEWER
+
+The reviewer opens the pending CLM-1004 report. They check the policy
+finding, evidence and estimate. They then record a decision.
+
+For this example, if the reviewer approves the assessment, Workflow tracking
+shows Reviewer Approved. The original coverage result stays in the details.
+The approval does not authorise a payment or repair.
+
+That is the full KnowledgeHub flow, from claim selection to a recorded
+human decision. Thank you. I am happy to take questions.
+
+QUICK REMINDER
+
+Point to the arrows as you explain each diagram. Pause briefly before moving
+to the next slide. If you run short of time, focus on slides 1, 2, 4, 7 and 8.

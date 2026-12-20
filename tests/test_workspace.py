@@ -11,6 +11,7 @@ from fastapi.testclient import TestClient
 from knowledgehub.config.settings import get_settings
 from knowledgehub.services.data_repository import DataRepository
 from knowledgehub.tools.claims_tools import ClaimsTools
+from auth_helpers import demo_session_headers
 
 
 class WorkspaceTests(unittest.TestCase):
@@ -18,6 +19,7 @@ class WorkspaceTests(unittest.TestCase):
         self.temp_dir = tempfile.TemporaryDirectory()
         self.environment = patch.dict(os.environ, {
             "SQLITE_DATABASE_PATH": str(Path(self.temp_dir.name) / "workspace.sqlite3"),
+            "ENVIRONMENT": "local", "CLAIMS_ENV": "local",
             "GEMINI_API_KEY": "",
             "LANGSMITH_TRACING": "false",
         })
@@ -40,10 +42,10 @@ class WorkspaceTests(unittest.TestCase):
     def test_review_lifecycle_without_model(self):
         from knowledgehub.api.main import app
 
-        officer = {"X-Authenticated-Role": "claims_officer"}
-        reviewer = {"X-Authenticated-Role": "claims_reviewer"}
+        officer = demo_session_headers("officer")
+        reviewer = demo_session_headers("reviewer")
         with TestClient(app) as client:
-            self.assertEqual(client.get("/claims/CLM-1004").status_code, 403)
+            self.assertEqual(client.get("/claims/CLM-1004").status_code, 401)
             draft = client.post("/claims/CLM-1004/assessment", headers=officer)
             self.assertEqual(draft.status_code, 200, draft.text)
             request_id = draft.json()["request_id"]

@@ -8,8 +8,8 @@ networks without integrating the organisation's identity provider.
 import json
 from pathlib import Path
 from uuid import uuid4
-from fastapi import FastAPI, Header, HTTPException
-from fastapi.responses import FileResponse, StreamingResponse
+from fastapi import FastAPI, Header, HTTPException, Request
+from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from knowledgehub.config.settings import get_settings
 from pydantic import BaseModel, Field
@@ -20,6 +20,9 @@ from knowledgehub.agents.streaming import stream_assessment
 from knowledgehub.infrastructure.sqlite_store import ReviewStore
 from knowledgehub.infrastructure.chat_memory import chat_history
 from knowledgehub.core.exceptions import KnowledgeHubError
+from knowledgehub.core.local_auth import (
+    COOKIE_NAME, SESSION_SECONDS, authenticate, revoke_session, session_identity,
+)
 from knowledgehub.domain.models import ReviewerDecision as ReviewerDecisionModel
 
 app = FastAPI(
@@ -28,7 +31,7 @@ app = FastAPI(
 )
 
 WORKSPACE_FILES = Path(__file__).resolve().parents[1] / "web"
-WORKSPACE_REVISION = 4
+WORKSPACE_REVISION = 5
 app.mount("/workspace-assets", StaticFiles(directory=WORKSPACE_FILES, check_dir=False), name="workspace-assets")
 
 
@@ -37,24 +40,82 @@ def workspace_home():
     return FileResponse(WORKSPACE_FILES / "index.html")
 
 
+@app.middleware("http")
+async def authenticate_workspace(request: Request, call_next):
+    path = request.url.path
+    public = path in {"/", "/health", "/auth/login", "/auth/logout", "/docs", "/openapi.json"} or path.startswith("/workspace-assets/")
+    if local_workspace_enabled():
+        if request.method not in {"GET", "HEAD", "OPTIONS"}:
+            origin = request.headers.get("origin")
+            if origin and origin != f"{request.url.scheme}://{request.url.netloc}":
+                return JSONResponse({"detail": "Cross-origin requests are not allowed."}, status_code=403)
+        if not public:
+            identity = session_identity(request.cookies.get(COOKIE_NAME))
+            if not identity:
+                return JSONResponse({"detail": "Please sign in to continue."}, status_code=401)
+            # Local identity comes only from the session, even if a client sends headers.
+            headers = [(key, value) for key, value in request.scope["headers"]
+                       if key.lower() not in {b"x-authenticated-role", b"x-authenticated-user-id"}]
+            headers.extend([(b"x-authenticated-role", identity["role"].encode()),
+                            (b"x-authenticated-user-id", identity["username"].encode())])
+            request.scope["headers"] = headers
+    elif not public:
+        role = request.headers.get("x-authenticated-role")
+        user = request.headers.get("x-authenticated-user-id")
+        if role not in {"claims_officer", "claims_reviewer"} or not user:
+            return JSONResponse({"detail": "Trusted gateway identity required."}, status_code=403)
+    response = await call_next(request)
+    if path in {"/", "/workspace/context"} or path.startswith("/workspace-assets/"):
+        # The login screen and API must stay in sync after a server update.
+        response.headers["Cache-Control"] = "no-store"
+    return response
+
+
+class LoginRequest(BaseModel):
+    username: str = Field(min_length=1, max_length=80)
+    password: str = Field(min_length=1, max_length=256)
+
+
+@app.post("/auth/login")
+def login(payload: LoginRequest, request: Request):
+    if not local_workspace_enabled():
+        raise HTTPException(status_code=403, detail="Sign in through the trusted gateway.")
+    try:
+        result = authenticate(payload.username.strip().lower(), payload.password,
+                              request.client.host if request.client else "local")
+    except ValueError as exc:
+        raise HTTPException(status_code=429, detail=str(exc))
+    if not result:
+        raise HTTPException(status_code=401, detail="Incorrect username or password.")
+    token, identity = result
+    revoke_session(request.cookies.get(COOKIE_NAME))
+    response = JSONResponse(identity)
+    response.set_cookie(COOKIE_NAME, token, max_age=SESSION_SECONDS, httponly=True,
+                        samesite="strict", secure=request.url.scheme == "https", path="/")
+    response.headers["Cache-Control"] = "no-store"
+    return response
+
+
+@app.post("/auth/logout")
+def logout(request: Request):
+    if not local_workspace_enabled():
+        raise HTTPException(status_code=403, detail="Sign out through the trusted gateway.")
+    revoke_session(request.cookies.get(COOKIE_NAME))
+    response = JSONResponse({"signed_out": True})
+    response.delete_cookie(COOKIE_NAME, path="/", samesite="strict")
+    response.headers["Cache-Control"] = "no-store"
+    return response
+
+
 @app.get("/workspace/context")
 def workspace_context(
     x_authenticated_role: str | None = Header(default=None),
     x_authenticated_user_id: str | None = Header(default=None),
 ):
     """Describe the UI mode. Production identity must come from a trusted gateway."""
-    settings = get_settings()
-    local = settings.environment in {"local", "development", "test"} and settings.claims_env in {
-        "local", "development", "test"
-    }
-    if x_authenticated_role is not None:
-        require_role(x_authenticated_role)
-        if not local and not x_authenticated_user_id:
-            raise HTTPException(status_code=403, detail="Authenticated user ID required")
-        return {"local": False, "role": x_authenticated_role, "revision": WORKSPACE_REVISION}
-    if not local:
-        raise HTTPException(status_code=403, detail="Trusted gateway identity required")
-    return {"local": True, "role": None, "revision": WORKSPACE_REVISION}
+    require_role(x_authenticated_role)
+    return {"local": local_workspace_enabled(), "role": x_authenticated_role,
+            "username": x_authenticated_user_id, "revision": WORKSPACE_REVISION}
 
 
 class ReviewerDecisionRequest(BaseModel):
@@ -78,6 +139,11 @@ class ResetWorkspaceRequest(BaseModel):
 def require_officer(role):
     if require_role(role) != "claims_officer":
         raise HTTPException(status_code=403, detail="Claims officer role required")
+
+
+def require_reviewer(role):
+    if require_role(role) != "claims_reviewer":
+        raise HTTPException(status_code=403, detail="Claims reviewer role required")
 
 
 def checked_claim(claim_id):
@@ -140,7 +206,7 @@ def reset_workspace(
     x_authenticated_role: str | None = Header(default=None),
     x_authenticated_user_id: str = Header(...),
 ):
-    require_role(x_authenticated_role)
+    require_reviewer(x_authenticated_role)
     if not local_workspace_enabled():
         raise HTTPException(status_code=403, detail="Reset is available in local mode only.")
     if payload.confirmation != "RESET":
@@ -158,7 +224,8 @@ def chat(
     x_authenticated_role: str | None = Header(default=None),
     x_authenticated_user_id: str = Header(...),
 ):
-    role = require_role(x_authenticated_role)
+    require_officer(x_authenticated_role)
+    role = x_authenticated_role
     history = chat_history.get(x_authenticated_user_id, role, payload.session_id)
     try:
         result = RAGService().answer(
@@ -188,16 +255,17 @@ def clear_chat(
     x_authenticated_role: str | None = Header(default=None),
     x_authenticated_user_id: str = Header(...),
 ):
-    role = require_role(x_authenticated_role)
+    require_officer(x_authenticated_role)
+    role = x_authenticated_role
     chat_history.clear(x_authenticated_user_id, role, payload.session_id)
     return {"session_id": payload.session_id, "cleared": True}
 
 
 @app.get("/claims/{claim_id}")
 def claim_details(claim_id: str, x_authenticated_role: str | None = Header(default=None)):
-    role = require_role(x_authenticated_role)
+    require_officer(x_authenticated_role)
     claim = checked_claim(claim_id)
-    if role == "claims_officer" and claim_id in ReviewStore().claim_states():
+    if claim_id in ReviewStore().claim_states():
         raise HTTPException(status_code=409, detail="This claim already has an assessment. Use workflow tracking or the draft list.")
     return claim
 
@@ -287,7 +355,7 @@ def pending_review_requests(x_authenticated_role: str | None = Header(default=No
 @app.get("/workflow/tracking")
 def workflow_tracking(x_authenticated_role: str | None = Header(default=None)):
     """List generated assessments and reviewer decisions for tracking."""
-    require_role(x_authenticated_role)
+    require_reviewer(x_authenticated_role)
     return ReviewStore().list_workflow_tracking()
 
 

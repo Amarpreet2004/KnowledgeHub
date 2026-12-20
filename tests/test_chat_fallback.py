@@ -8,6 +8,7 @@ from langchain_core.documents import Document
 from langchain_core.runnables import RunnableLambda
 
 from knowledgehub.api.main import app
+from auth_helpers import demo_session_headers
 from knowledgehub.core.exceptions import PermissionDeniedError
 from knowledgehub.retrieval.rag import RAGService
 from knowledgehub.retrieval.local_search import local_answer
@@ -109,8 +110,7 @@ class ChatFallbackTests(unittest.TestCase):
             with TestClient(app) as client:
                 response = client.post(
                     "/chat",
-                    headers={"X-Authenticated-Role": "claims_officer",
-                             "X-Authenticated-User-ID": "test-user"},
+                    headers=demo_session_headers("officer"),
                     json={"session_id": "fallback-test-session",
                           "question": "What evidence is required for a motor claim?"},
                 )

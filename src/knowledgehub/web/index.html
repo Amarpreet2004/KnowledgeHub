@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#102a36">
   <title>KnowledgeHub | Claims workspace</title>
-  <link rel="icon" type="image/svg+xml" href="/workspace-assets/favicon.svg">
-  <link rel="stylesheet" href="/workspace-assets/workspace.css">
-  <script src="/workspace-assets/workspace.js" defer></script>
+  <link rel="icon" type="image/svg+xml" href="/workspace-assets/favicon.svg?v=5.2">
+  <link rel="stylesheet" href="/workspace-assets/workspace.css?v=5.2">
+  <script src="/workspace-assets/workspace.js?v=5.3" defer></script>
 </head>
 <body>
   <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -22,7 +22,38 @@
     <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5z"/></symbol>
     <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
   </svg>
-  <div class="app-shell">
+  <section class="login-screen" id="login-screen" aria-labelledby="login-title">
+    <div class="login-intro">
+      <div class="login-brand"><span class="brand-mark"><svg class="icon"><use href="#i-mark"/></svg></span> KnowledgeHub</div>
+      <div class="login-intro-copy">
+        <div class="eyebrow">Claims intelligence</div>
+        <h1>Claims workspace</h1>
+        <p>Review claim evidence, find policy guidance and manage human review in one workspace.</p>
+        <div class="login-visual" aria-hidden="true"><span>Claim evidence</span><span>Policy checks</span><span>Human review</span></div>
+      </div>
+    </div>
+    <div class="login-panel">
+      <div class="login-form-wrap">
+        <div class="eyebrow">Secure workspace</div>
+        <h2 id="login-title">Sign in</h2>
+        <p class="muted">Use your officer or reviewer account to continue.</p>
+        <p id="login-status" class="login-status" role="status">Connecting to workspace…</p>
+        <button id="connection-retry" class="button small" type="button" hidden>Retry connection</button>
+        <form id="login-form" hidden>
+          <div class="field"><label for="login-username">Username</label><input id="login-username" name="username" autocomplete="username" required maxlength="80"></div>
+          <div class="field"><label for="login-password">Password</label><input id="login-password" name="password" type="password" autocomplete="current-password" required maxlength="256"></div>
+          <p id="login-error" class="login-error" role="alert" hidden></p>
+          <button class="button primary" type="submit">Sign in <svg class="icon"><use href="#i-arrow"/></svg></button>
+        </form>
+        <details class="demo-accounts" id="demo-accounts" hidden>
+          <summary>Sample accounts for local testing</summary>
+          <p>Claims Officer <strong>officer</strong> / <strong>Officer123!</strong></p>
+          <p>Claims Reviewer <strong>reviewer</strong> / <strong>Reviewer123!</strong></p>
+        </details>
+      </div>
+    </div>
+  </section>
+  <div class="app-shell" hidden>
     <aside class="sidebar" id="sidebar" aria-label="Main navigation">
       <a class="brand" href="#overview" data-page="overview">
         <span class="brand-mark"><svg class="icon"><use href="#i-mark"/></svg></span>
@@ -45,7 +76,8 @@
       <header class="topbar">
         <button class="menu-button" id="menu-button" aria-label="Open navigation" aria-expanded="false"><svg class="icon"><use href="#i-menu"/></svg></button>
         <div class="breadcrumb"><span>Workspace</span><span class="crumb-divider">/</span><strong id="crumb">Overview</strong></div>
-        <span class="connection" id="connection"><i></i>Connecting</span>
+        <div class="account-controls"><span class="connection" id="connection"><i></i>Connecting</span>
+          <span class="account-name" id="account-name"></span><button class="button small" id="logout" type="button" hidden>Sign out</button></div>
       </header>
       <main id="content" tabindex="-1" aria-live="polite"><div class="loading">Opening workspace…</div></main>
       <footer class="footer"><span>KnowledgeHub · Claims operations</span><span>Preliminary assessments require human review</span></footer>
